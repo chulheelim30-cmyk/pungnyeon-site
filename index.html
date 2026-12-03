@@ -105,6 +105,19 @@ footer a{text-underline-offset:3px}footer .lk{display:flex;flex-wrap:wrap;gap:6p
 <div class="card"><span class="lab">아이디어</span><h3>굿즈</h3><p>캐릭터가 자리 잡은 뒤 천천히.</p></div>
 <div class="card"><span class="lab">아이디어</span><h3>더 많은 유틸리티</h3><p>생활 속 작은 계산·정리 도구를 계속 넓혀 갑니다.</p></div></div></div></section>
 
+<section id="rank" style="background:var(--bg)"><div class="wrap"><span class="lab">전체 랭킹</span><h2>풍년 게임 랭킹</h2><p>게임 안에서는 친구끼리만 겨루고, 전체 순위는 여기서만 볼 수 있어요. 닉네임을 정하고 게임을 해 보세요.</p>
+<div class="tabs" id="rk-p"><button class="on" data-p="week">이번 주</button><button data-p="all">역대</button></div>
+<div class="tabs" id="rk-g"></div>
+<div class="card" style="padding:14px 18px"><ol id="rk-l" style="list-style:none;margin:0;padding:0"></ol></div>
+<p style="font-size:13px;opacity:.7">이번 주 순위는 매주 월요일 0시(한국)에 새로 시작해요. 신고가 모이거나 부적절한 닉네임은 가려져요.</p></div></section>
+<script>(function(){var U='https://guwnuaeainixryxdxids.supabase.co/rest/v1/rpc/pung_board',K='sb_publishable_hv3vbXs_oAme0P-Dbcus2Q_1p5u90SN',G=[['pungadventure','풍년이의 모험'],['dessertpung','디저트풍'],['stonetower','소원 돌탑'],['hapchyeoten','텐풍'],['blockpung','블락풍'],['jellystack','젤리풍'],['jumppung','점프풍'],['omokpung','오목풍'],['ddeokpung','떡풍'],['bangulpung','방울풍'],['taengtaengpung','탱탱풍'],['dotpung','도트풍'],['miklpung','미끌풍']],g='pungadventure',p='week';
+var gb=document.getElementById('rk-g'),pb=document.getElementById('rk-p'),ol=document.getElementById('rk-l');
+G.forEach(function(x){var b=document.createElement('button');b.textContent=x[1];b.dataset.g=x[0];if(x[0]===g)b.className='on';gb.appendChild(b)});
+function esc(t){return String(t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function load(){ol.innerHTML='<li style="padding:10px 0;opacity:.7">불러오는 중…</li>';fetch(U,{method:'POST',headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json'},body:JSON.stringify({p_game:g,p_period:p,p_me:null,p_limit:20})}).then(function(r){return r.json()}).then(function(d){var t=(d&&d.top)||[];if(!t.length){ol.innerHTML='<li style="padding:10px 0">아직 기록이 없어요. 첫 번째 주인공이 되어 보세요!</li>';return}var md=['🥇','🥈','🥉'];ol.innerHTML=t.map(function(r,i){return '<li style="display:flex;gap:10px;padding:8px 0;border-bottom:2px dashed rgba(0,0,0,.12);font-weight:700"><span style="width:36px">'+(md[i]||r.rank)+'</span><span style="flex:1">'+esc(r.nick)+'</span><span>'+Number(r.score).toLocaleString('ko-KR')+'</span></li>'}).join('')}).catch(function(){ol.innerHTML='<li style="padding:10px 0">지금은 순위를 불러오지 못했어요. 잠시 뒤 다시 시도해 주세요.</li>'})}
+gb.onclick=function(e){var b=e.target.closest('button');if(!b)return;g=b.dataset.g;[].forEach.call(gb.children,function(c){c.className=c===b?'on':''});load()};
+pb.onclick=function(e){var b=e.target.closest('button');if(!b)return;p=b.dataset.p;[].forEach.call(pb.children,function(c){c.className=c===b?'on':''});load()};
+load()})();</script>
 <section id="studio" class="note" style="padding:72px 0"><div class="wrap in"><div><span class="lab">스튜디오 노트</span><h2>우리가 직접 만드는 이유</h2><div class="kw"><span>#직접기획</span><span>#직접제작</span><span>#직접배포</span><span>#재미와쓸모</span></div></div>
 <div><p>누가 시켜서가 아니라, 만들고 싶어서 만듭니다. 풍년은 의뢰를 받아 만드는 곳이 아니라 우리 손으로 기획하고 그리고 코딩해 직접 내놓는 곳이에요.</p><p>그 시작에는 2015년 호수공원에서 만난 고양이 풍년이가 있습니다. 낯선 모든 존재를 사랑했던 풍년이가 지금은 꿈속에서 모험하며 친구들을 만나고 있어요. 그 모험을 함께 걷는 게임이 풍년이의 모험입니다.</p><p>재미 있는 것, 쓸모 있는 것. 이 두 가지를 계속 만들겠습니다.</p></div></div></section>
 
