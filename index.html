@@ -118,7 +118,7 @@ function load(){ol.innerHTML='<li style="padding:10px 0;opacity:.7">불러오는
 gb.onclick=function(e){var b=e.target.closest('button');if(!b)return;g=b.dataset.g;[].forEach.call(gb.children,function(c){c.className=c===b?'on':''});load()};
 pb.onclick=function(e){var b=e.target.closest('button');if(!b)return;p=b.dataset.p;[].forEach.call(pb.children,function(c){c.className=c===b?'on':''});load()};
 load()})();</script>
-<section id="coloring" style="background:var(--lemon);border-block:4px solid var(--ink)"><div class="wrap"><span class="lab" style="background:#fff">클리어 보상</span><h2>풍년이의 모험 컬러링북</h2>
+<section id="coloring" hidden style="display:none;background:var(--lemon);border-block:4px solid var(--ink)"><div class="wrap"><span class="lab" style="background:#fff">클리어 보상</span><h2>풍년이의 모험 컬러링북</h2>
 <p>풍년이의 모험 <b>50단계를 모두 깨면</b> 보스 50친구 도안 PDF를 받을 수 있어요. 게임 엔딩 화면에 나오는 <b>클리어 코드</b>를 아래에 넣어 주세요. 오픈 기념 <b>선착순 100명</b>은 번호가 새겨진 인증서도 받아요!</p>
 <div class="card" style="padding:16px 18px;max-width:520px"><input id="cb-in" placeholder="클리어 코드 (예: PUNG-ABC123)" maxlength="16" autocomplete="off" style="width:100%;box-sizing:border-box;font:700 18px inherit;padding:12px;border:3px solid var(--ink);border-radius:12px;margin-bottom:10px"><button class="btn" id="cb-go" style="width:100%">컬러링북 받기</button><div id="cb-out" style="margin-top:12px;font-weight:700"></div></div>
 <p style="font-size:13px;opacity:.7">클리어 코드는 게임 안 엔딩(50단계 보스 클리어 후)에서 자동으로 받아요. 개인정보는 받지 않아요.</p></div></section>
