@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>기록·데이터 삭제 요청 · 풍년 게임</title>
+<link rel="canonical" href="https://pungnyeon.kr/delete/">
+<link rel="icon" href="/favicon.svg">
+<style>
+:root{--bg:#FFFDF7;--ink:#121212;--lemon:#FACC15}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Sans KR',system-ui,sans-serif;line-height:1.7;word-break:keep-all}
+main{max-width:720px;margin:0 auto;padding:28px 20px 64px}
+h1{font-size:28px;letter-spacing:-.02em;margin:10px 0 4px}
+h2{font-size:19px;margin:30px 0 8px}
+p,li{font-size:15px}
+.box{background:#fff;border:3px solid var(--ink);border-radius:16px;padding:16px 18px;box-shadow:4px 4px 0 var(--ink)}
+a{color:inherit}
+label{display:block;font-weight:700;font-size:14px;margin:10px 0 4px}
+input,select,textarea{width:100%;box-sizing:border-box;font:15px 'Noto Sans KR',sans-serif;border:2px solid var(--ink);border-radius:10px;padding:9px;background:#fff;color:var(--ink)}
+textarea{height:80px}
+button{margin-top:14px;font:900 15px 'Noto Sans KR',sans-serif;border:3px solid var(--ink);border-radius:99px;padding:10px 22px;background:var(--lemon);box-shadow:4px 4px 0 var(--ink);cursor:pointer;color:var(--ink)}
+#m{font-weight:700;margin-top:10px;min-height:22px}
+small{opacity:.7}
+</style>
+</head>
+<body>
+<main>
+<a href="/">← 풍년 홈</a>
+<h1>기록·데이터 삭제 요청</h1>
+<p><small>풍년(대표 임철희) · 적용: 디저트풍, 소원 돌탑, 텐풍, 풍년이의 모험 등 풍년의 모든 게임 · 시행일 2026년 12월 15일</small></p>
+
+<p>풍년 게임은 <b>회원가입이 없습니다.</b> 그래서 지울 "계정"은 따로 없고, 아래 기록만 지우면 됩니다.</p>
+
+<h2>1. 게임 안에서 바로 지우기 (가장 빠름)</h2>
+<div class="box">
+<ul>
+<li><b>닉네임 랭킹 기록:</b> 게임 안 <b>랭킹 &gt; 설정 &gt; 내 랭킹 기록 모두 지우기</b>를 누르면 서버에서 바로 지워집니다.</li>
+<li><b>기기에 저장된 게임 기록</b>(최고 점수, 설정, 진행 기록): 앱을 삭제하면 함께 지워집니다. 웹으로 했다면 브라우저의 사이트 데이터를 지우면 됩니다.</li>
+</ul>
+</div>
+
+<h2>2. 게임을 지웠거나 안에서 지울 수 없을 때</h2>
+<p>아래 양식으로 요청해 주세요. 확인 뒤 <b>7일 이내</b>에 지웁니다. 답장을 원하면 이메일을 적어 주세요.</p>
+<div class="box">
+<label for="g">게임</label>
+<select id="g"><option>디저트풍</option><option>소원 돌탑</option><option>텐풍</option><option>풍년이의 모험</option><option>그 밖의 풍년 게임</option></select>
+<label for="n">랭킹에서 쓴 닉네임</label>
+<input id="n" maxlength="40" placeholder="예: 풍년이팬">
+<label for="w">지울 내용 (선택)</label>
+<textarea id="w" maxlength="400" placeholder="예: 랭킹 기록과 보낸 의견 모두 지워 주세요"></textarea>
+<label for="e">답장 받을 이메일 (선택)</label>
+<input id="e" type="email" maxlength="120">
+<button id="s" type="button">삭제 요청 보내기</button>
+<div id="m"></div>
+</div>
+<p>메일로도 받습니다. 받는 주소는 <a href="/privacy/">개인정보처리방침</a> 9항의 개인정보 보호책임자 이메일이에요. 제목에 "풍년 게임 기록 삭제 요청", 본문에 게임 이름과 닉네임을 적어 주세요.</p>
+
+<h2>3. 지워지는 정보</h2>
+<ul>
+<li>닉네임, 게임별 점수·플레이 횟수, 무작위 기기 식별값, 복구 비밀번호(해시값)</li>
+<li>보낸 의견 내용과 답장 이메일</li>
+</ul>
+<p>삭제는 되돌릴 수 없습니다. 익명 이용 통계는 이름·연락처 없이 무작위 값으로만 저장되어 특정인을 찾을 수 없으며, 1년 뒤 자동으로 지워집니다. 광고 정보는 Google이 처리하며, 기기 설정에서 광고 ID를 삭제·재설정할 수 있습니다.</p>
+
+<h2>4. 보관하는 정보</h2>
+<p>풍년 게임은 유료 결제 기능이 없어 법령에 따라 따로 보관하는 정보가 없습니다.</p>
+
+<hr style="margin:36px 0;border:0;border-top:2px solid var(--ink)">
+<h2 lang="en">Data deletion (English)</h2>
+<p lang="en">Pungnyeon games have no accounts. To delete your nickname leaderboard records, open <b>Leaderboard &gt; Settings &gt; Delete all my records</b> in the game. Uninstalling the app removes all data stored on your device. If you can no longer open the game, use the form above, or email the privacy officer listed in section 9 of our <a href="/privacy/">Privacy Policy</a> with the game name and your nickname. We delete the nickname, scores, play counts, random device ID, recovery password hash and any feedback you sent within 7 days. Deletion cannot be undone.</p>
+</main>
+<script>
+(function(){var busy=false,m=document.getElementById('m');
+function did(){try{var d=localStorage.getItem('pn_site_did');if(!d){d='s'+Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem('pn_site_did',d)}return d}catch(e){return 'nostore'}}
+document.getElementById('s').onclick=async function(){if(busy)return;var g=document.getElementById('g').value,n=document.getElementById('n').value.trim(),w=document.getElementById('w').value.trim(),e=document.getElementById('e').value.trim();
+if(!n&&!e){m.textContent='닉네임이나 이메일 중 하나는 적어 주세요.';return}busy=true;m.textContent='보내는 중…';
+var body='[삭제요청] 게임: '+g+' / 닉네임: '+(n||'-')+(w?' / 내용: '+w:'');
+try{var r=await fetch('https://guwnuaeainixryxdxids.supabase.co/rest/v1/rpc/pung_feedback_send',{method:'POST',headers:{'Content-Type':'application/json',apikey:'sb_publishable_hv3vbXs_oAme0P-Dbcus2Q_1p5u90SN'},body:JSON.stringify({p_game:'delete-request',p_kind:'etc',p_body:body,p_contact:e||null,p_device:did(),p_app_ver:'site-1',p_platform:'web',p_ua:navigator.userAgent.slice(0,200)})});var j=await r.json();
+m.textContent=(j&&j.ok)?'요청을 받았어요. 7일 이내에 지울게요.':'못 보냈어요. 개인정보처리방침의 메일 주소로 보내 주세요.'}catch(x){m.textContent='못 보냈어요. 개인정보처리방침의 메일 주소로 보내 주세요.'}busy=false}})();
+</script>
+</body>
+</html>
