@@ -190,7 +190,7 @@ function walk(n,f){var w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT);var t
 function apply(l){lang=l;document.documentElement.lang=l;walk(document.body,function(t){var o=orig.get(t);if(o===undefined){o=t.nodeValue;orig.set(t,o)}var k=o.trim();if(l==='en'&&EN[k]!==undefined){t.nodeValue=o.replace(k,EN[k])}else{t.nodeValue=o}});
 document.title=l==='en'?EN_T:KO_T;document.getElementById('lg').textContent=l==='en'?'KO':'EN';try{localStorage.setItem('pl',l)}catch(e){}}
 document.getElementById('lg').onclick=function(){apply(lang==='ko'?'en':'ko')};
-var s=null;try{s=localStorage.getItem('pl')}catch(e){}if(s!=='ko'&&s!=='en'){s=/^ko/i.test(navigator.language||'ko')?'ko':'en'}if(s==='en')apply('en')})();
+var q=new URLSearchParams(location.search).get('lang'),s=null;try{s=localStorage.getItem('pl')}catch(e){}if(q==='ko'||q==='en')s=q;if(s!=='ko'&&s!=='en')s='en';apply(s)})();
 </script>
 </body>
 </html>
