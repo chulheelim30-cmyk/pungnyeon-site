@@ -159,13 +159,13 @@ else{m.textContent=(j&&j.reason==='limit')?(en?'Too many today. Try again tomorr
 function apply(l){lang=l;document.documentElement.lang=l;walk(document.body,function(t){var o=orig.get(t);if(o===undefined){o=t.nodeValue;orig.set(t,o)}var k=o.trim();if(l==='en'&&EN[k]!==undefined){t.nodeValue=o.replace(k,EN[k])}else{t.nodeValue=o}});
 document.title=l==='en'?EN['풍년 PUNGNYEON — 직접 만들고 직접 내놓는 앱·게임 스튜디오']:'풍년 PUNGNYEON — 직접 만들고 직접 내놓는 앱·게임 스튜디오';var b=document.getElementById('lg');b.textContent=l==='en'?'KO':'EN';document.querySelectorAll('a[href^="/about/"]').forEach(function(a){a.setAttribute('href','/about/?lang='+l)});try{localStorage.setItem('pl',l)}catch(e){}}
 document.getElementById('lg').onclick=function(){apply(lang==='ko'?'en':'ko')};new MutationObserver(function(ms){if(lang!=='en')return;ms.forEach(function(m){m.addedNodes.forEach(function(n){var f=function(t){if(orig.get(t)!==undefined)return;var o=t.nodeValue;orig.set(t,o);var k=o.trim();if(EN[k]!==undefined)t.nodeValue=o.replace(k,EN[k])};if(n.nodeType===3){var p=n.parentNode&&n.parentNode.nodeName;if(p!=='SCRIPT'&&p!=='STYLE')f(n)}else if(n.nodeType===1)walk(n,f)})})}).observe(document.body,{childList:true,subtree:true});var s=null;try{s=localStorage.getItem('pl')}catch(e){}if(s!=='ko'&&s!=='en'){var L=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'ko']);s='en'}if(s==='en')apply('en')})();</script><script>
-/* 홈 방문 기록(비공개 통계): site='home'. 이름·IP 저장 안 함, ?me=1 기기·자동화 브라우저 제외, ?pe=test는 test 표시 */
+/* 홈 방문 기록(비공개 통계): site='pung', meta.g='home'. 이름·IP 저장 안 함, ?me=1 기기·자동화 브라우저 제외, ?pe=test는 test 표시 */
 (function(){try{var q=new URLSearchParams(location.search),L=localStorage;
 if(q.get('me')==='1')L.setItem('pl_me','1');if(L.getItem('pl_me')==='1'||navigator.webdriver)return;
 var src=q.get('src');if(!(src&&/^[a-z0-9_-]{1,20}$/i.test(src))){var r=document.referrer;src=r?(function(){try{var h=new URL(r).hostname;return h===location.hostname?'internal':h}catch(e){return 'direct'}})():'direct'}
 var vid=L.getItem('pl_vid'),n=0;if(!vid){vid=Math.random().toString(36).slice(2)+Date.now().toString(36);L.setItem('pl_vid',vid);n=1}
-var meta={p:location.pathname,n:n};if(q.get('pe')==='test')meta.test=1;
-fetch('https://guwnuaeainixryxdxids.supabase.co/rest/v1/page_events',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',apikey:'sb_publishable_hv3vbXs_oAme0P-Dbcus2Q_1p5u90SN',Prefer:'return=minimal'},body:JSON.stringify({site:'home',event:'visit',vid:vid,src:src,mobile:/Mobi|Android/i.test(navigator.userAgent),meta:meta})}).catch(function(){})}catch(e){}})();
+var meta={g:'home',p:location.pathname,n:n};if(q.get('pe')==='test')meta.test=1;
+fetch('https://guwnuaeainixryxdxids.supabase.co/rest/v1/page_events',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',apikey:'sb_publishable_hv3vbXs_oAme0P-Dbcus2Q_1p5u90SN',Prefer:'return=minimal'},body:JSON.stringify({site:'pung',event:'visit',vid:vid,src:src,mobile:/Mobi|Android/i.test(navigator.userAgent),meta:meta})}).catch(function(){})}catch(e){}})();
 </script>
 <script>
 /* 유입 출처 이어주기: 홈 주소의 ?src=(tt·yt·ig 등)를 게임 링크에 붙여 게임 쪽 유입 집계로 넘김 */
