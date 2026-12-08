@@ -9,7 +9,7 @@
 <meta property="og:url" content="https://pungnyeon.kr/yeoncha/">
 <meta property="og:image" content="https://pungnyeon.kr/img/og.jpg">
 <link rel="icon" href="/favicon.svg">
-<meta property="og:description" content="연차 며칠로 최대 며칠 쉴 수 있을까? 공휴일에 딱 붙는 날짜를 찾아 드려요.">
+<meta property="og:description" content="연차 며칠 몰아 쓰면 최장 며칠 연휴? 2027년 공휴일에 딱 붙는 날짜를 찾아 드려요.">
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#FFFDF7;--ink:#121212;--coral:#FF5A36;--blue:#2563EB;--lemon:#FACC15;--lime:#D9F99D;--sky:#BFDBFE}
@@ -41,6 +41,7 @@ h2{font:400 22px 'Black Han Sans';margin:22px 0 10px}
 .plan b{font-size:16px}
 .plan span{font-size:13px;color:#444}
 .plan .use{color:var(--coral);font-weight:700}
+.plan{cursor:pointer}.plan.on{background:var(--lime)}.plan.on .badge{background:var(--coral);color:#fff}
 .cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .mon{border:2px solid var(--ink);border-radius:12px;background:#fff;padding:8px}
 .mon h3{font:400 16px 'Black Han Sans';margin-bottom:4px}
@@ -84,7 +85,7 @@ h2{font:400 22px 'Black Han Sans';margin:22px 0 10px}
     <div class="sum" id="sum"></div>
     <div class="btns"><button class="btn" id="share">🔗 링크 보내기</button><button class="btn w" id="save">🖼️ 결과 카드 저장</button></div>
 
-    <h2>📌 추천 연차 계획</h2>
+    <h2>🏖️ 길게 쉬는 연휴 TOP 5</h2><p style="font-size:13px;color:#555;margin:-4px 0 10px">눌러 보면 달력에 표시돼요.</p>
     <div id="plans"></div>
 
     <h2>🗓️ 달력으로 보기</h2>
@@ -184,31 +185,47 @@ function freeBreaks(){
  return out;
 }
 function nameIn(o){var n=[];for(var i=o.s;i<=o.e;i++)if(holName[i]){var x=holName[i].replace(/^대체공휴일\((.*)\)$/,'$1');if(n.indexOf(x)<0)n.push(x)}return n.join('·')}
-var last=null;
+var last=null,tops=[],sel=0;
+function topLong(n,cnt){ // 겹치지 않는 긴 연휴 순위
+ var ws=windows(n);
+ ws.sort(function(a,b){if(b.len!==a.len)return b.len-a.len;return a.k-b.k});
+ var out=[],taken=new Array(DAYS).fill(false);
+ for(var j=0;j<ws.length&&out.length<cnt;j++){
+  var o=ws[j],clash=false;
+  for(var i=o.s;i<=o.e;i++)if(taken[i]){clash=true;break}
+  if(clash)continue;
+  for(i=o.s;i<=o.e;i++)taken[i]=true;out.push(o);
+ }
+ return out;
+}
 function run(){
  build();
- var r=plan(N),lg=longest(N),total=0;r.pick.forEach(function(o){total+=o.len});
- last={n:N,used:r.used,total:total,pick:r.pick,lg:lg};
+ tops=topLong(N,5);sel=0;
+ var sp=plan(N),spTotal=0;sp.pick.forEach(function(o){spTotal+=o.len});
+ var best=tops[0];
+ last={n:N,best:best,tops:tops};
  var sum=document.getElementById('sum');
- sum.innerHTML='<p>2027년 연차 <b>'+r.used+'일</b>을 이렇게 쓰면</p><div class="big">총 <em>'+total+'일</em> 쉬어요</div>'+
-  (lg?'<p>한 번에 몰아 쓰면 최장 <b>'+lg.len+'일</b> 연휴 ('+fmt(lg.s)+' ~ '+fmt(lg.e)+', 연차 '+lg.k+'일)</p>':'')+
-  (r.used<N?'<p style="margin-top:6px;font-size:12px">남은 연차 '+(N-r.used)+'일은 효율이 낮아 자유롭게 쓰시길 추천해요.</p>':'');
+ if(!best){sum.innerHTML='<p>연차 수를 늘려 보세요.</p>'}
+ else sum.innerHTML='<p>연차 <b>'+best.k+'일</b>을 한 번에 몰아 쓰면</p><div class="big">최장 <em>'+best.len+'일</em> 연휴</div>'+
+  '<p><b>'+fmt(best.s)+' ~ '+fmt(best.e)+'</b>'+(nameIn(best)?' · '+esc(nameIn(best)):'')+'</p>'+
+  '<p style="margin-top:6px">연차 쓰는 날: '+leaveDays(best).join(', ')+'</p>'+
+  (sp.pick.length>1?'<p style="margin-top:8px;font-size:12px;color:#444">참고: 연차를 하루씩 나눠 쓰면 '+sp.pick.length+'번의 연휴로 모두 '+spTotal+'일 쉬어요.</p>':'');
  sum.style.display='block';
  var pl=document.getElementById('plans');pl.innerHTML='';
- if(!r.pick.length)pl.innerHTML='<p class="free">연차 수를 늘려 보세요.</p>';
- r.pick.forEach(function(o){
-  var lv=[];for(var i=o.s;i<=o.e;i++)if(!off[i])lv.push(fmt(i));
+ tops.forEach(function(o,i){
   var nm=nameIn(o);
-  var d=document.createElement('div');d.className='plan';
-  d.innerHTML='<div class="badge">'+o.len+'일<small>쉼</small></div><b>'+fmt(o.s)+' ~ '+fmt(o.e)+(nm?' · '+esc(nm):'')+'</b><span><span class="use">연차 '+o.k+'일</span>: '+lv.join(', ')+'</span>';
+  var d=document.createElement('div');d.className='plan'+(i===0?' on':'');d.tabIndex=0;
+  d.innerHTML='<div class="badge">'+o.len+'일<small>'+(i===0?'최장':(i+1)+'위')+'</small></div><b>'+fmt(o.s)+' ~ '+fmt(o.e)+(nm?' · '+esc(nm):'')+'</b><span><span class="use">연차 '+o.k+'일</span>: '+leaveDays(o).join(', ')+'</span>';
+  d.onclick=function(){sel=i;pl.querySelectorAll('.plan').forEach(function(x,j){x.classList.toggle('on',j===i)});drawCal([o]);document.getElementById('cal').children[dt(o.s).getUTCMonth()].scrollIntoView({behavior:'smooth',block:'center'})};
   pl.appendChild(d);
  });
- drawCal(r.pick);
+ drawCal(best?[best]:[]);
  var fb=freeBreaks(),f=document.getElementById('free');
  f.innerHTML='연차 없이도 <b>'+fb.length+'번</b> 쉬어요.<br>'+fb.map(function(o){return '· '+fmt(o.s)+' ~ '+fmt(o.e)+' ('+o.len+'일'+(nameIn(o)?', '+esc(nameIn(o)):'')+')'}).join('<br>');
  document.getElementById('res').style.display='block';
  ls('yc_n',N);
 }
+function leaveDays(o){var lv=[];for(var i=o.s;i<=o.e;i++)if(!off[i])lv.push(fmt(i));return lv}
 function drawCal(pick){
  var lv={},rest={};
  pick.forEach(function(o){for(var i=o.s;i<=o.e;i++){if(!off[i])lv[i]=1;else rest[i]=1}});
@@ -235,7 +252,7 @@ document.getElementById('plus').onclick=function(){setN(N+1)};
 document.getElementById('go').onclick=function(){run();document.getElementById('sum').scrollIntoView({behavior:'smooth',block:'start'})};
 function link(){var q='?n='+N;if(!opt.labor)q+='&labor=0';if(!opt.sub)q+='&sub=0';if(!opt.jeheon)q+='&jeheon=0';return location.origin+location.pathname+q}
 document.getElementById('share').onclick=function(){
- if(!last)return;var t='2027년 연차 '+last.used+'일로 '+last.total+'일 쉬는 방법 🗓️';
+ if(!last)return;if(!last.best)return;var t='2027년 연차 '+last.best.k+'일로 '+last.best.len+'일 연속 쉬는 법 🏖️ ('+fmt(last.best.s)+'~'+fmt(last.best.e)+')';
  if(navigator.share)navigator.share({title:'2027 연차 최적화 달력',text:t,url:link()}).catch(function(){});
  else if(navigator.clipboard)navigator.clipboard.writeText(t+'\n'+link()).then(function(){toast('링크를 복사했어요')});
  else prompt('이 링크를 보내세요',link());
@@ -247,11 +264,14 @@ document.getElementById('save').onclick=function(){
  x.beginPath();x.roundRect?x.roundRect(70,150,940,1080,56):x.rect(70,150,940,1080);x.fill();x.stroke();
  x.fillStyle='#121212';x.textAlign='center';
  x.font="62px 'Black Han Sans'";x.fillText('2027 연차 최적화',W/2,110);
- x.font="bold 54px 'Noto Sans KR'";x.fillText('연차 '+last.used+'일로',W/2,290);
- x.font="200px 'Black Han Sans'";x.fillStyle='#FF5A36';x.fillText(last.total+'일',W/2,500);
- x.fillStyle='#121212';x.font="bold 54px 'Noto Sans KR'";x.fillText('쉬어요!',W/2,590);
- x.textAlign='left';x.font="38px 'Noto Sans KR'";
- last.pick.slice(0,7).forEach(function(o,i){x.fillText('· '+fmt(o.s)+' ~ '+fmt(o.e)+'  '+o.len+'일 (연차 '+o.k+')',130,700+i*66)});
+ if(!last.best)return;var B=last.best;
+ x.font="bold 54px 'Noto Sans KR'";x.fillText('연차 '+B.k+'일 몰아 쓰면',W/2,290);
+ x.font="200px 'Black Han Sans'";x.fillStyle='#FF5A36';x.fillText(B.len+'일',W/2,500);
+ x.fillStyle='#121212';x.font="bold 54px 'Noto Sans KR'";x.fillText('연속으로 쉬어요!',W/2,590);
+ x.font="bold 46px 'Noto Sans KR'";x.fillText(fmt(B.s)+' ~ '+fmt(B.e),W/2,690);
+ x.font="34px 'Noto Sans KR'";x.fillText('연차: '+leaveDays(B).join(', '),W/2,750);
+ x.textAlign='left';x.font="36px 'Noto Sans KR'";
+ last.tops.slice(1,5).forEach(function(o,i){x.fillText((i+2)+'위  '+fmt(o.s)+' ~ '+fmt(o.e)+'  '+o.len+'일 (연차 '+o.k+')',120,870+i*66)});
  x.textAlign='center';x.font="34px 'Noto Sans KR'";x.fillStyle='#555';x.fillText('pungnyeon.kr · 스튜디오 풍년',W/2,1300);
  c.toBlob(function(bl){
   var f=new File([bl],'yeoncha2027.png',{type:'image/png'});
