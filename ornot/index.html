@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>or not — Korean food: would you eat it? | Pungnyeon</title>
+<meta name="description" content="15 Korean foods, one question: eat it, or not? Find your K-food type and the Korean dishes to try next.">
+<meta property="og:title" content="or not — Korean food edition">
+<meta property="og:description" content="Live octopus? Fermented skate? 15 Korean foods. Eat it, or not?">
+<meta property="og:url" content="https://pungnyeon.kr/ornot/">
+<meta property="og:image" content="https://pungnyeon.kr/ornot/og.jpg">
+<link rel="icon" href="/favicon.svg">
+<meta name="robots" content="noindex"><!-- 정식 공개 전까지 검색 제외 -->
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFFDF7;--ink:#121212;--coral:#FF5A36;--lemon:#FACC15;--lime:#D9F99D;--H:'Black Han Sans','Arial Black',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:'Noto Sans KR',system-ui,sans-serif;word-break:keep-all;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:520px;margin:0 auto;padding:14px 16px 48px}
+.top{display:flex;justify-content:flex-end}
+.lang{border:2px solid var(--ink);border-radius:99px;background:#fff;padding:4px 12px;font:700 13px 'Noto Sans KR',sans-serif;cursor:pointer}
+h1{font:400 46px/1 var(--H);text-align:center;margin:4px 0 6px;letter-spacing:-1px}
+h1 em{font-style:normal;background:var(--lemon);padding:0 .12em;border:3px solid var(--ink);display:inline-block;transform:rotate(-3deg)}
+.ed{text-align:center;font:700 13px 'Noto Sans KR',sans-serif;letter-spacing:2px;color:var(--coral);margin-bottom:4px}
+.sub{text-align:center;font-size:15px;color:#444;margin-bottom:18px;line-height:1.5}
+.btn{display:block;width:100%;border:3px solid var(--ink);border-radius:99px;padding:13px;font:700 17px 'Noto Sans KR',sans-serif;background:var(--coral);color:#fff;box-shadow:3px 3px 0 var(--ink);cursor:pointer;text-align:center;text-decoration:none}
+.btn:active,.ybtn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn.y{background:var(--lemon);color:var(--ink)}.btn.w{background:#fff;color:var(--ink)}
+.btn.off{background:#eee;color:#888;box-shadow:none;border-style:dashed;cursor:default}
+.hero{border:3px solid var(--ink);border-radius:22px;background:var(--lime);padding:22px 16px;box-shadow:5px 5px 0 var(--ink);text-align:center;margin-bottom:18px}
+.hero .emo{font-size:54px;line-height:1.2}
+.heroimg{width:100%;max-width:340px;display:block;margin:-6px auto 2px;border-radius:16px}
+.fan{position:relative;height:168px;margin:4px auto 6px;max-width:330px}
+.fc{position:absolute;top:14px;width:132px;height:132px;border:3px solid var(--ink);border-radius:18px;background:#FEFAF1;box-shadow:4px 4px 0 var(--ink);overflow:visible}
+.fc img{width:100%;height:100%;object-fit:cover;border-radius:15px;display:block}
+.fc.l{left:0;transform:rotate(-10deg)}.fc.r{right:0;transform:rotate(10deg)}
+.fc.m{left:50%;top:0;width:150px;height:150px;margin-left:-75px;z-index:2;animation:bob 2.4s ease-in-out infinite}
+.st{position:absolute;bottom:-12px;left:50%;transform:translateX(-50%) rotate(-6deg);white-space:nowrap;border:2.5px solid var(--ink);border-radius:99px;padding:3px 10px;font:700 13px 'Noto Sans KR',sans-serif;box-shadow:2px 2px 0 var(--ink)}
+.fc.l .st{top:-14px;bottom:auto;left:-6px;transform:rotate(-8deg)}.fc.r .st{top:-14px;bottom:auto;left:auto;right:-6px;transform:rotate(8deg)}
+.fan{margin-top:16px}.st.ok{background:var(--lime)}.st.ng{background:#FFE0D9}.st.q{background:var(--lemon);font:400 20px var(--H);padding:0 12px}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-6px) rotate(2deg)}}
+
+.hero p{font-size:14px;margin:10px 0 16px;line-height:1.6}
+.bar{height:12px;border:2px solid var(--ink);border-radius:99px;background:#fff;overflow:hidden;margin:4px 0 14px}
+.bar i{display:block;height:100%;background:var(--coral);transition:width .3s}
+.q{font:400 28px/1.2 var(--H);text-align:center;margin:6px 0 14px}
+.q small{display:block;font:700 13px 'Noto Sans KR',sans-serif;color:#666;margin-bottom:4px}
+.food{border:3px solid var(--ink);border-radius:18px;background:#FFF7D6;padding:16px;box-shadow:4px 4px 0 var(--ink);text-align:center}
+.food .pic{width:220px;aspect-ratio:1;margin:0 auto 8px;display:grid;place-items:center;font-size:110px;border-radius:14px;background:#FFFDF7;border:2px solid var(--ink);overflow:hidden}
+.food .pic img{width:100%;height:100%;object-fit:cover}
+.food b{font-size:22px;display:block}
+.food .sub2{font:400 17px var(--H);color:var(--coral)}
+.food span{display:block;font-size:14px;color:#444;line-height:1.5;margin-top:6px}
+.yn{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.ybtn{border:3px solid var(--ink);border-radius:99px;padding:15px 6px;font:700 19px 'Noto Sans KR',sans-serif;background:var(--lime);box-shadow:3px 3px 0 var(--ink);cursor:pointer;color:var(--ink)}
+.ybtn.no{background:#FFE0D9}.ybtn.chosen{background:var(--lemon)}
+.res{border:4px solid var(--ink);border-radius:24px;background:var(--lemon);padding:20px 16px;box-shadow:6px 6px 0 var(--ink);text-align:center;margin-bottom:16px}
+.res .emo{font-size:64px;line-height:1.1}
+.res .t{font:400 36px/1.1 var(--H);margin:6px 0}
+.res p{font-size:14px;line-height:1.6}
+.meter{display:grid;gap:6px;margin:14px 0 4px;text-align:left;font-size:13px}
+.meter div{display:grid;grid-template-columns:96px 1fr 40px;gap:8px;align-items:center}
+.meter .m{height:12px;border:2px solid var(--ink);border-radius:99px;background:#fff;overflow:hidden}
+.meter .m i{display:block;height:100%}
+h2{font:400 22px var(--H);margin:22px 0 10px}
+.dish{border:3px solid var(--ink);border-radius:16px;background:#fff;padding:12px 14px;margin-bottom:12px;box-shadow:3px 3px 0 var(--ink)}
+.dish .hd{display:flex;gap:10px;align-items:center;margin-bottom:6px}
+.dish .hd .e{font-size:34px}
+.dish .hd b{font-size:17px;display:block}
+.dish .hd .sub2{font:400 14px var(--H);color:var(--coral)}
+.dish p{font-size:13px;color:#444;line-height:1.5;margin-bottom:10px}
+.dish .go{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dish .go .btn{font-size:14px;padding:9px 6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.note{font-size:12px;color:#666;line-height:1.7;margin-top:18px}
+.note a{color:#333}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:99px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}.hide{display:none}
+.pct{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-4deg);background:var(--ink);color:#fff;border-radius:14px;padding:10px 16px;font:400 22px var(--H);white-space:nowrap;box-shadow:3px 3px 0 var(--coral)}
+.food{position:relative}
+.react{position:absolute;right:-10px;top:-18px;width:124px;height:124px;border-radius:50%;border:3px solid var(--ink);background:#FEFAF1;object-fit:cover;animation:pop .35s ease-out}
+@keyframes pop{0%{transform:scale(.3) rotate(-20deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}
+.spons{text-align:center;font-size:12px;color:#555;margin:-6px 0 12px}.spons a{color:#333;font-weight:700}
+.ad{margin:14px 0;min-height:100px;text-align:center}.ad small{display:block;font-size:10px;color:#999;margin-bottom:4px}
+.promo{display:flex;gap:12px;align-items:center;margin-top:16px;border:3px solid var(--ink);border-radius:16px;background:var(--lime);padding:10px 12px;box-shadow:3px 3px 0 var(--ink);text-decoration:none;color:var(--ink)}
+.promo img{width:64px;height:64px;border-radius:12px;border:2px solid var(--ink)}.promo b{display:block;font-size:15px}.promo small{font-size:12px;color:#444}
+.hc{display:inline-block;background:var(--ink);color:var(--lemon);border-radius:99px;padding:2px 10px;font:700 12px 'Noto Sans KR',sans-serif;margin-bottom:6px}
+#sheet{position:fixed;inset:0;background:#0008;z-index:20;display:flex;align-items:flex-end;justify-content:center}#sheet.hide{display:none}
+#sheet .in{background:var(--bg);border:3px solid var(--ink);border-radius:22px 22px 0 0;padding:18px 16px 22px;width:100%;max-width:520px;display:grid;gap:10px;max-height:90vh;overflow:auto}
+.sht{font-weight:700;font-size:15px}#shtx{width:100%;height:96px;border:2px solid var(--ink);border-radius:12px;padding:10px;font:14px 'Noto Sans KR',sans-serif;resize:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><button class="lang" id="lang">한국어</button></div>
+  <div class="ed" data-i="ed"></div>
+  <h1><em>or not</em></h1>
+  <p class="sub" data-i="sub"></p>
+
+  <section id="start">
+    <div class="hero">
+      <img class="heroimg" src="img/hero.webp" alt="Pungnyeon the cat at a table of Korean food">
+      <p id="heroP"></p>
+      <button class="btn" id="go" data-i="start"></button>
+      <button class="btn y" id="hard" style="margin-top:10px" data-i="hard"></button>
+    </div>
+  </section>
+
+  <section id="play" class="hide">
+    <div class="bar"><i id="prog"></i></div>
+    <div class="q" id="q"></div>
+    <div id="card"></div>
+    <div class="yn"><button class="ybtn" id="yes"></button><button class="ybtn no" id="no"></button></div>
+  </section>
+
+  <section id="result" class="hide">
+    <div class="res" id="res"></div>
+    <p class="spons hide" id="spons"></p>
+    <div class="two"><button class="btn y" id="share" data-i="share"></button><button class="btn w" id="save" data-i="save"></button></div>
+    <h2 data-i="next"></h2>
+    <div id="dishes"></div>
+    <div class="ad hide" id="adRes"></div>
+    <div class="two"><button class="btn w" id="again" data-i="again"></button><button class="btn y" id="again2" data-i="hard2"></button></div>
+    <a class="promo" id="promo" target="_blank" rel="noopener" href="https://chulheelim30-cmyk.github.io/play/pungnyeon/?src=ornot"><img src="img/type-c.webp" alt=""><span><b data-i="promoT"></b><small data-i="promoS"></small></span></a>
+    <p class="note" id="aff"></p>
+  </section>
+
+  <p class="note"><span data-i="priv"></span> <a href="https://pungnyeon.kr/">Studio Pungnyeon</a></p>
+</div>
+<div class="toast" id="toast"></div>
+<div id="sheet" class="hide"><div class="in"></div></div>
+<script>
+var LANG='en';
+var T={
+ en:{ed:'KOREAN FOOD EDITION',sub:'15 Korean foods, different every round. Eat it, or not?',hero:'<b>Live octopus? Fermented skate?</b><br>Answer each one and find your K-food type, plus the dishes to try next.',heroF:function(n,e){return '<b>Your friend is a '+n+' '+e+'</b><br>Can you eat more Korean food than them?'},start:'Start',hard:'🔥 Hardcore: 10 wild ones',hard2:'🔥 Try Hardcore',hcT:'HARDCORE',pctNo:function(p){return p+'% said No way'},pctYes:function(p){return p+'% said Eat it'},promoT:'Made by Studio Pungnyeon',promoS:'Play Pungnyeon\'s Adventure, our cat runner game →',adL:'Advertisement',spons:'Presented by',stOk:'🙆 EAT IT',stNg:'🙅 NOT',q:'Would you eat it?',yes:'🙆 Eat it',no:'🙅 No way',share:'🔗 Share',save:'🖼️ Save card',next:'🍽️ Your next 3 bites',again:'Play again',priv:'No data leaves your phone. Made by',near:'📍 Find it near me',buy:'🛒 Try it at home',soon:'🛒 Shop link soon',aff:'Some links are affiliate links. We may earn a small commission at no extra cost to you.',said:function(a,b){return 'You said <b>Eat it</b> to '+a+' of '+b+'. Your K-food type is'},copied:'Link copied',copyT:'Copy this and send it to a friend',copyB:'📋 Copy',close:'Close',holdT:'Press and hold the image, then tap Save to Photos',saved:'Saved to your photos (Downloads)',shareT:function(a,b,n,e){return 'I said Eat it to '+a+'/'+b+' Korean foods. I\'m a '+n+' '+e+'. Could you eat live octopus?'},card1:'My K-food type',card2:'Next 3 bites',L:{s:'Spicy',a:'Adventurous',c:'Comfort',w:'Sweet'},mapQ:' Korean restaurant'},
+ ko:{ed:'한국음식 편',sub:'한국 음식 15개, 할 때마다 바뀌어요. 먹는다, or not?',hero:'<b>산낙지? 홍어?</b><br>하나씩 답하면 내 K-푸드 유형과 다음에 먹어 볼 메뉴를 알려 줘요.',heroF:function(n,e){return '<b>친구는 '+n+' '+e+'</b><br>친구보다 더 많이 먹을 수 있을까요?'},start:'시작',hard:'🔥 하드코어: 센 음식 10개',hard2:'🔥 하드코어 도전',hcT:'하드코어',pctNo:function(p){return p+'%가 못 먹는대요'},pctYes:function(p){return p+'%가 먹는대요'},promoT:'만든 곳: 스튜디오 풍년',promoS:'고양이 러너 게임 「풍년이의 모험」도 해 보세요 →',adL:'광고',spons:'후원',stOk:'🙆 먹는다',stNg:'🙅 못 먹어',q:'이거 먹을 수 있어?',yes:'🙆 먹는다',no:'🙅 못 먹어',share:'🔗 공유',save:'🖼️ 카드 저장',next:'🍽️ 다음에 먹어 볼 3가지',again:'다시 하기',priv:'입력한 내용은 서버로 보내지 않아요. 만든 곳',near:'📍 근처 식당 찾기',buy:'🛒 집에서 먹어 보기',soon:'🛒 판매처 준비 중',aff:'일부 링크는 제휴 링크예요. 구매해도 가격은 같고, 풍년에 작은 수수료가 생길 수 있어요.',said:function(a,b){return b+'개 중 <b>'+a+'개 먹는다</b>! 내 K-푸드 유형은'},copied:'링크를 복사했어요',copyT:'아래 내용을 복사해서 친구에게 보내세요',copyB:'📋 복사하기',close:'닫기',holdT:'그림을 길게 누른 뒤 \'이미지 저장\'을 누르세요',saved:'갤러리(다운로드 폴더)에 저장했어요',shareT:function(a,b,n,e){return '한국 음식 '+b+'개 중 '+a+'개 먹는다! 나는 '+n+' '+e+'. 너는 산낙지 먹을 수 있어?'},card1:'내 K-푸드 유형',card2:'다음에 먹어 볼 3가지',L:{s:'매운맛',a:'도전',c:'편한맛',w:'단맛'},mapQ:' 맛집'}
+};
+// t: s=매운 a=도전 c=편한 w=단, buy: us=미국 판매처(고기 든 가공식품), kr=한국 사이트 직구(고기 없는 포장식품)
+var F={
+ sannakji:{n:'Sannakji',ko:'산낙지',e:'🐙',t:'a',buy:null,d:'Raw octopus, chopped seconds ago. The pieces still wiggle on your chopsticks.',dk:'방금 썬 살아 있는 낙지. 젓가락 위에서 아직 꿈틀거려요.'},
+ beondegi:{n:'Beondegi',ko:'번데기',e:'🐛',t:'a',buy:null,d:'Steamed silkworm pupae sold in paper cups on the street. Nutty, earthy, crunchy.',dk:'종이컵에 담아 파는 길거리 번데기. 고소하고 쫄깃해요.'},
+ firenoodle:{n:'Fire Noodles',ko:'불닭볶음면',e:'🔥',t:'s',buy:'us',d:'Instant stir-fried noodles so spicy they became a YouTube challenge.',dk:'유튜브 도전 영상이 쏟아진 그 매운 볶음면.'},
+ hongeo:{n:'Hongeo',ko:'홍어',e:'🐟',t:'a',buy:null,d:'Fermented skate with a famously strong ammonia smell. Even many Koreans pass.',dk:'코를 찌르는 암모니아 냄새로 유명한 삭힌 홍어. 한국 사람도 많이 못 먹어요.'},
+ cheonggukjang:{n:'Cheonggukjang',ko:'청국장',e:'🫘',t:'a',buy:null,d:'A bubbling soybean stew with a funky smell and a deep, cozy taste.',dk:'냄새는 강하지만 맛은 깊고 구수한 콩 찌개.'},
+ dakbal:{n:'Dakbal',ko:'닭발',e:'🐔',t:'s',buy:null,d:'Fiery grilled chicken feet. Chewy, sticky, and painfully spicy.',dk:'쫄깃하고 끈적하고 눈물 나게 매운 불닭발.'},
+ tteokbokki:{n:'Spicy Tteokbokki',ko:'떡볶이',e:'🌶️',t:'s',buy:'kr',d:'Chewy rice cakes in bright red gochujang sauce. The taste of every Korean school day.',dk:'빨간 고추장 소스에 쫄깃한 떡. 한국 학창 시절의 맛.'},
+ hotteok:{n:'Hotteok',ko:'호떡',e:'🥞',t:'w',buy:'kr',d:'A crispy pancake with melted brown sugar and nuts inside. Careful, it\'s lava-hot.',dk:'겉은 바삭, 속은 흑설탕 꿀이 줄줄. 뜨거우니 조심.'},
+ gopchang:{n:'Gopchang',ko:'곱창',e:'🔥',t:'a',buy:null,d:'Grilled beef intestines. Crispy outside, rich and fatty inside.',dk:'겉은 바삭하고 속은 고소한 소곱창 구이.'},
+ gejang:{n:'Ganjang Gejang',ko:'간장게장',e:'🦀',t:'a',buy:null,d:'Raw crab marinated in soy sauce. Koreans call it the "rice thief".',dk:'간장에 재운 생게. 밥도둑이라는 별명이 붙었어요.'},
+ sundae:{n:'Sundae',ko:'순대',e:'🌭',t:'a',buy:null,d:'Korean blood sausage stuffed with glass noodles. Dip it in salt.',dk:'당면을 꽉 채운 순대. 소금에 콕 찍어 먹어요.'},
+ budae:{n:'Budae Jjigae',ko:'부대찌개',e:'🥫',t:'s',buy:null,d:'Spicy "army stew" with sausage, spam, ramen, and melted cheese.',dk:'소시지·햄·라면·치즈가 다 들어간 얼큰한 찌개.'},
+ yakgwa:{n:'Yakgwa',ko:'약과',e:'🍪',t:'w',buy:'kr',d:'A traditional honey cookie that\'s soft, sticky, and very trendy right now.',dk:'촉촉하고 쫀득한 꿀 과자. 요즘 다시 유행이에요.'},
+ corndog:{n:'Korean Corn Dog',ko:'핫도그',e:'🧀',t:'w',buy:null,d:'A cheese-pull corn dog rolled in sugar. Yes, sugar.',dk:'치즈가 쭉 늘어나는 핫도그에 설탕까지. 진짜 설탕이요.'},
+ bingsu:{n:'Bingsu',ko:'빙수',e:'🍧',t:'w',buy:null,d:'A mountain of milk snow topped with sweet red beans or fruit.',dk:'우유 눈꽃 위에 팥이나 과일을 듬뿍.'},
+ jjajang:{n:'Jjajangmyeon',ko:'짜장면',e:'🍜',t:'c',buy:null,d:'Thick noodles in glossy black bean sauce. Korea\'s No.1 moving-day meal.',dk:'윤기 나는 춘장 소스 면. 이삿날 1등 메뉴.'},
+ chicken:{n:'Korean Fried Chicken',ko:'치킨',e:'🍗',t:'c',buy:null,d:'Double-fried, extra crunchy, glazed in sweet garlic soy.',dk:'두 번 튀겨 더 바삭한 간장 마늘 치킨.'},
+ samgyeopsal:{n:'Samgyeopsal',ko:'삼겹살',e:'🥓',t:'c',buy:null,d:'Thick pork belly grilled at your table and wrapped in lettuce.',dk:'식탁에서 구워 상추에 싸 먹는 두툼한 삼겹살.'},
+ gimbap:{n:'Gimbap',ko:'김밥',e:'🍙',t:'c',buy:null,d:'Rice and veggies rolled in seaweed. Korea\'s go-to picnic food.',dk:'밥과 채소를 김에 돌돌. 소풍 필수 메뉴.'},
+ bibimbap:{n:'Bibimbap',ko:'비빔밥',e:'🥗',t:'c',buy:null,d:'Rice topped with veggies, egg, and a spoon of gochujang. Mix it all up.',dk:'나물·달걀·고추장을 올려 쓱쓱 비벼 먹는 밥.'},
+ pajeon:{n:'Haemul Pajeon',ko:'해물파전',e:'🥘',t:'c',buy:null,d:'A crispy seafood and green onion pancake. Rainy-day food.',dk:'바삭한 해물파전. 비 오는 날의 맛.'},
+ meongge:{n:'Meongge (Sea Squirt)',ko:'멍게',e:'🧡',t:'a',buy:null,d:'A bright orange sea creature eaten raw. Salty, bitter, and sweet all at once.',dk:'바다 향 가득한 날멍게. 짜고 쌉싸름하고 달큰해요.'},
+ gaebul:{n:'Gaebul (Spoon Worm)',ko:'개불',e:'🪱',t:'a',buy:null,d:'A pink sea worm sliced raw. Crunchy-chewy and surprisingly sweet.',dk:'생으로 썰어 먹는 분홍 개불. 오독오독 달큰해요.'},
+ seonji:{n:'Seonji Haejangguk',ko:'선지해장국',e:'🍲',t:'a',buy:null,d:'Hangover soup with cubes of firm cow blood. Koreans swear it cures everything.',dk:'소 선지가 듬뿍 든 해장국. 해장엔 이게 최고래요.'},
+ ttongjip:{n:'Grilled Chicken Gizzards',ko:'닭똥집',e:'🐓',t:'a',buy:null,d:'Crunchy chicken gizzards stir-fried with garlic. A classic beer snack.',dk:'마늘과 볶은 쫄깃 오독한 닭똥집. 맥주 안주 단골.'},
+ kkeopdegi:{n:'Grilled Pork Skin',ko:'돼지껍데기',e:'🐷',t:'a',buy:null,d:'Chewy, sticky grilled pork skin dipped in roasted soybean powder.',dk:'쫀득하게 구운 돼지껍데기를 콩가루에 콕.'},
+ yukhoe:{n:'Yukhoe',ko:'육회',e:'🥩',t:'a',buy:null,d:'Raw beef tartare with pear strips and a raw egg yolk on top.',dk:'배채 위에 날달걀 노른자를 올린 소고기 육회.'},
+ jokbal:{n:'Jokbal',ko:'족발',e:'🦶',t:'a',buy:null,d:'Pig\'s trotters braised in soy and spices, sliced thin. Rich and gelatin-chewy.',dk:'간장에 푹 삶아 얇게 썬 족발. 쫀득한 콜라겐.'},
+ dotorimuk:{n:'Dotorimuk',ko:'도토리묵',e:'🌰',t:'a',buy:null,d:'Wobbly acorn jelly with a spicy soy dressing. Bitter-nutty and jiggly.',dk:'간장 양념을 끼얹은 탱글탱글 도토리묵.'},
+ saeujang:{n:'Ganjang Saeujang',ko:'간장새우장',e:'🦐',t:'a',buy:null,d:'Raw shrimp marinated in soy sauce. Sweet, soft, and slippery.',dk:'간장에 재운 생새우. 달고 부드럽고 미끌.'},
+ kimchibap:{n:'Kimchi Fried Rice',ko:'김치볶음밥',e:'🍳',t:'c',buy:null,d:'Rice stir-fried with kimchi and topped with a runny fried egg.',dk:'김치랑 볶은 밥에 반숙 계란 하나.'},
+ eomuk:{n:'Eomuk',ko:'어묵',e:'🍢',t:'c',buy:null,d:'Fish cake skewers simmered in hot broth. A winter street hug in a cup.',dk:'뜨끈한 국물에 담긴 꼬치 어묵. 겨울 길거리의 위로.'},
+ galbitang:{n:'Galbitang',ko:'갈비탕',e:'🍖',t:'c',buy:null,d:'Clear beef short rib soup with glass noodles. Gentle and comforting.',dk:'맑은 국물에 갈비와 당면. 순하고 든든해요.'},
+ seolleongtang:{n:'Seolleongtang',ko:'설렁탕',e:'🥣',t:'c',buy:null,d:'Milky ox-bone soup simmered for hours. Salt it yourself at the table.',dk:'오래 고아 뽀얀 사골 설렁탕. 소금은 내 입맛대로.'},
+ jjamppong:{n:'Jjamppong',ko:'짬뽕',e:'🦑',t:'s',buy:null,d:'Fiery red seafood noodle soup with mussels, squid, and shrimp.',dk:'홍합·오징어·새우 가득 얼큰한 짬뽕.'},
+ twigim:{n:'Twigim',ko:'튀김',e:'🍤',t:'c',buy:null,d:'Korean street-style fried snacks: shrimp, sweet potato, and seaweed rolls.',dk:'새우·고구마·김말이까지 길거리 모둠 튀김.'},
+ kimchijeon:{n:'Kimchi Jeon',ko:'김치전',e:'🥞',t:'s',buy:null,d:'A crispy, tangy, slightly spicy kimchi pancake.',dk:'바삭하고 새콤 매콤한 김치전.'},
+ sikhye:{n:'Sikhye & Sujeonggwa',ko:'식혜·수정과',e:'🥤',t:'w',buy:'kr',d:'Two traditional sweet drinks: rice punch and cinnamon-ginger tea.',dk:'전통 음료 두 가지. 쌀 식혜와 계피 수정과.'},
+ japchae:{n:'Japchae',ko:'잡채',e:'🍝',t:'c',buy:null,d:'Glossy sweet potato glass noodles stir-fried with veggies and beef.',dk:'당면을 채소·고기와 볶은 윤기 나는 잡채.'},
+ galbi:{n:'LA Galbi',ko:'LA갈비',e:'🔥',t:'c',buy:null,d:'Sweet soy-marinated beef short ribs grilled on a sizzling plate.',dk:'달콤 간장에 재워 구운 LA갈비.'},
+ bossam:{n:'Bossam',ko:'보쌈',e:'🥬',t:'c',buy:null,d:'Boiled pork belly wrapped in cabbage with fresh spicy kimchi.',dk:'삶은 돼지고기를 배추와 김치에 싸 먹는 보쌈.'},
+ kimchijjigae:{n:'Kimchi Jjigae',ko:'김치찌개',e:'🍲',t:'s',buy:null,d:'Sour, spicy kimchi stew with pork and tofu. Best with a bowl of rice.',dk:'새콤 얼큰 돼지고기 김치찌개. 밥 한 공기 필수.'},
+ doenjang:{n:'Doenjang Jjigae',ko:'된장찌개',e:'🫕',t:'c',buy:null,d:'Earthy fermented soybean paste stew with tofu, zucchini, and clams.',dk:'두부·애호박·조개를 넣은 구수한 된장찌개.'},
+ sundubu:{n:'Sundubu Jjigae',ko:'순두부찌개',e:'🌶️',t:'s',buy:null,d:'Silky soft tofu in bubbling spicy broth with an egg cracked on top.',dk:'보글보글 매운 국물에 순두부와 날달걀.'},
+ dakgalbi:{n:'Dakgalbi',ko:'닭갈비',e:'🍗',t:'s',buy:null,d:'Spicy stir-fried chicken with cabbage and rice cakes on a big pan.',dk:'큰 철판에 양배추·떡과 볶는 매콤 닭갈비.'},
+ gamjatang:{n:'Gamjatang',ko:'감자탕',e:'🥔',t:'s',buy:null,d:'Spicy pork bone stew with potatoes and perilla seeds. Dig into the bones.',dk:'감자와 들깨를 넣은 얼큰한 뼈다귀 감자탕.'},
+ hodugwaja:{n:'Hodu-gwaja (Walnut Cakes)',ko:'호두과자',e:'🌰',t:'w',buy:'kr',d:'Little walnut-shaped cakes filled with red bean and a piece of walnut. A road-trip classic.',dk:'팥과 호두 조각이 든 작은 호두과자. 휴게소 대표 간식.'},
+ gyeranppang:{n:'Gyeranppang (Egg Bread)',ko:'계란빵',e:'🍳',t:'w',buy:null,d:'Sweet, fluffy bread baked with a whole egg on top. Winter street snack.',dk:'폭신한 빵에 계란 한 알을 통째로 구운 겨울 간식.'},
+ tornadopotato:{n:'Tornado Potato',ko:'회오리감자',e:'🥔',t:'c',buy:null,d:'A whole potato spiral-cut on a stick, fried crispy and dusted with seasoning.',dk:'감자 한 알을 회오리로 깎아 튀긴 꼬치.'},
+ dakkkochi:{n:'Dak-kkochi',ko:'닭꼬치',e:'🍢',t:'c',buy:null,d:'Grilled chicken and green onion skewers glazed in sweet soy or spicy sauce.',dk:'대파와 닭고기를 꿰어 달콤 간장 소스에 구운 닭꼬치.'},
+ patjuk:{n:'Patjuk (Red Bean Porridge)',ko:'팥죽',e:'🫘',t:'w',buy:null,d:'Thick red bean porridge with chewy rice balls. Eaten on the longest night of winter.',dk:'쫀득한 새알심이 든 팥죽. 동짓날 먹어요.'},
+ hobakjuk:{n:'Hobakjuk (Pumpkin Porridge)',ko:'호박죽',e:'🎃',t:'w',buy:null,d:'Smooth, sweet pumpkin porridge with little rice cake balls.',dk:'새알심이 든 달콤하고 부드러운 호박죽.'},
+ yubuchobap:{n:'Yubu Chobap',ko:'유부초밥',e:'🍣',t:'c',buy:null,d:'Sweet fried tofu pockets stuffed with seasoned rice. Korea\'s lunchbox favorite.',dk:'달콤한 유부 주머니에 밥을 채운 도시락 단골.'},
+ albap:{n:'Albap (Fish Roe Rice)',ko:'알밥',e:'🐟',t:'a',buy:null,d:'A sizzling stone bowl of rice topped with popping orange fish roe.',dk:'뜨거운 돌솥 밥 위에 톡톡 터지는 날치알.'},
+ rabokki:{n:'Rabokki',ko:'라볶이',e:'🍜',t:'s',buy:null,d:'Tteokbokki plus instant ramen in the same spicy red sauce. Double the chew.',dk:'떡볶이에 라면까지 넣은 매콤한 라볶이.'},
+ yukgaejang:{n:'Yukgaejang',ko:'육개장',e:'🌶️',t:'s',buy:null,d:'Fiery shredded beef soup with fernbrake and green onion.',dk:'고사리와 대파를 넣은 얼큰한 소고기 육개장.'},
+ dubukimchi:{n:'Dubu Kimchi',ko:'두부김치',e:'🧈',t:'s',buy:null,d:'Warm tofu slices served with spicy stir-fried kimchi and pork.',dk:'따뜻한 두부와 돼지고기 볶음김치.'},
+ golbaengi:{n:'Golbaengi Muchim',ko:'골뱅이무침',e:'🐚',t:'a',buy:null,d:'Chewy sea snails tossed in a spicy-sour sauce with thin noodles.',dk:'쫄깃한 골뱅이를 새콤매콤하게 무쳐 소면과 함께.'},
+ hobakjeon:{n:'Hobakjeon',ko:'애호박전',e:'🥒',t:'c',buy:null,d:'Zucchini rounds dipped in egg and pan-fried. Gentle and simple.',dk:'계란 옷을 입혀 부친 순한 애호박전.'},
+ bindaetteok:{n:'Bindaetteok',ko:'빈대떡',e:'🥞',t:'c',buy:null,d:'A thick, crispy mung bean pancake. Best with a rainy day.',dk:'녹두를 갈아 바삭하게 부친 두툼한 빈대떡.'},
+ agujjim:{n:'Agujjim',ko:'아귀찜',e:'🐡',t:'s',buy:null,d:'Spicy braised monkfish with a mountain of bean sprouts.',dk:'콩나물 듬뿍 매콤한 아귀찜.'},
+ kkotgetang:{n:'Kkotge-tang',ko:'꽃게탕',e:'🦀',t:'s',buy:null,d:'A spicy, bubbling blue crab stew. Get your hands messy.',dk:'얼큰하게 끓인 꽃게탕. 손으로 쪽쪽.'},
+ jangeo:{n:'Jangeo-gui (Grilled Eel)',ko:'장어구이',e:'🐍',t:'a',buy:null,d:'Grilled freshwater eel brushed with sweet soy sauce. Koreans call it stamina food.',dk:'달콤 간장을 발라 구운 장어. 보양식으로 유명해요.'},
+ jogaegui:{n:'Jogae-gui (Grilled Shellfish)',ko:'조개구이',e:'🦪',t:'a',buy:null,d:'A grill full of clams and scallops popping open by the sea.',dk:'바닷가 불판 위에서 입을 벌리는 조개구이.'},
+ mulhoe:{n:'Mulhoe',ko:'물회',e:'🐟',t:'a',buy:null,d:'Raw fish in an icy, spicy-sweet broth. A summer seaside thing.',dk:'살얼음 매콤새콤 육수에 회를 넣은 여름 물회.'},
+ godeungeo:{n:'Godeungeo Jorim',ko:'고등어조림',e:'🐟',t:'s',buy:null,d:'Mackerel braised with radish in a spicy red sauce.',dk:'무와 함께 매콤하게 졸인 고등어조림.'},
+ ojingeo:{n:'Ojingeo Bokkeum',ko:'오징어볶음',e:'🦑',t:'s',buy:null,d:'Spicy stir-fried squid with veggies. Tender, chewy, and red-hot.',dk:'채소와 매콤하게 볶은 쫄깃한 오징어볶음.'},
+ jjimdak:{n:'Jjimdak',ko:'찜닭',e:'🍗',t:'c',buy:null,d:'Soy-braised chicken with potatoes and glass noodles. Sweet and savory.',dk:'간장에 감자·당면과 졸인 달짝지근한 찜닭.'},
+ jeyuk:{n:'Jeyuk Bokkeum',ko:'제육볶음',e:'🐖',t:'s',buy:null,d:'Spicy gochujang pork stir-fry. Korea\'s favorite lunch-special.',dk:'고추장 양념 돼지고기 볶음. 백반집 인기 1위.'},
+ naengmyeon:{n:'Naengmyeon',ko:'냉면',e:'🥶',t:'c',buy:null,d:'Chewy buckwheat noodles in icy, tangy broth. Yes, there\'s real ice in it.',dk:'살얼음 동동 새콤한 육수에 쫄깃한 메밀면.'},
+ mandu:{n:'Mandu',ko:'만두',e:'🥟',t:'c',buy:null,d:'Juicy Korean dumplings, steamed or pan-fried. Dip in soy and vinegar.',dk:'육즙 가득한 만두. 찐만두든 군만두든 간장에 콕.'},
+ bungeoppang:{n:'Bungeoppang',ko:'붕어빵',e:'🐟',t:'w',buy:null,d:'Fish-shaped bread filled with sweet red bean. A winter street classic.',dk:'팥 앙금 가득 붕어 모양 빵. 겨울 길거리 간식의 왕.'},
+ samgyetang:{n:'Samgyetang',ko:'삼계탕',e:'🐔',t:'c',buy:null,d:'A whole young chicken stuffed with rice and ginseng, served in hot broth.',dk:'찹쌀과 인삼을 넣고 푹 끓인 영계 한 마리.'},
+ tteok:{n:'Tteok',ko:'떡',e:'🍡',t:'w',buy:'kr',d:'Soft, chewy rice cakes in pastel colors, some filled with honey or sesame.',dk:'알록달록 쫀득한 떡. 꿀이나 깨가 든 것도 있어요.'},
+ dalgona:{n:'Dalgona',ko:'달고나',e:'⭐',t:'w',buy:'kr',d:'A crunchy burnt-sugar candy. Try carving the shape out without breaking it.',dk:'설탕을 녹여 만든 달고나. 모양 안 깨고 뽑기 도전.'}
+};
+var R=[];
+var POOL={a:['beondegi','hongeo','cheonggukjang','gopchang','gejang','sundae','meongge','gaebul','seonji','ttongjip','kkeopdegi','yukhoe','jokbal','dotorimuk','saeujang','albap','golbaengi','jangeo','jogaegui','mulhoe'],s:['firenoodle','dakbal','tteokbokki','budae','jjamppong','kimchijeon','kimchijjigae','sundubu','dakgalbi','gamjatang','rabokki','yukgaejang','dubukimchi','agujjim','kkotgetang','godeungeo','ojingeo','jeyuk'],c:['jjajang','chicken','samgyeopsal','gimbap','bibimbap','pajeon','naengmyeon','mandu','samgyetang','kimchibap','eomuk','galbitang','seolleongtang','twigim','japchae','galbi','bossam','doenjang','tornadopotato','dakkkochi','yubuchobap','hobakjeon','bindaetteok','jjimdak'],w:['hotteok','yakgwa','corndog','bingsu','dalgona','bungeoppang','tteok','sikhye','hodugwaja','gyeranppang','patjuk','hobakjuk']};
+var PICK={a:4,s:4,c:3,w:3}; // + 산낙지 1 = 15문항
+function shuf(x){x=x.slice();for(var i=x.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=x[i];x[i]=x[j];x[j]=t}return x}
+R=[];
+var TY={
+ a:{n:'Brave Eater',nk:'겁없는 먹방러',e:'🦸',c:'#2563EB',d:'You pick the dish everyone else is scared of. Wiggly, funky, and fermented foods don\'t scare you.',dk:'남들이 무서워하는 메뉴부터 고르는 사람. 꿈틀대고 냄새나고 삭힌 음식도 문제없어요.'},
+ s:{n:'Spice Lord',nk:'매운맛 지배자',e:'🌶️',c:'#FF5A36',d:'Your tongue was built for gochujang. The redder the plate, the happier you are.',dk:'혀가 고추장 맞춤형. 접시가 빨갈수록 행복해요.'},
+ c:{n:'Comfort Cruiser',nk:'든든한 집밥파',e:'🛋️',c:'#16A34A',d:'You eat Korean food the way Koreans do on a Friday night: warm, crunchy, and with friends.',dk:'금요일 밤 한국 사람처럼 먹는 타입. 따뜻하고 바삭하게, 친구랑 같이.'},
+ w:{n:'Sweet Tooth',nk:'달달 러버',e:'🍯',c:'#DB2777',d:'Street desserts are your love language. Honey, red beans, and burnt sugar all day.',dk:'길거리 디저트가 최고. 꿀·팥·달고나면 하루 종일 OK.'},
+ p:{n:'Careful Taster',nk:'신중한 미식가',e:'🧐',c:'#7C3AED',d:'You said No way to most of the list. Fair! Start with the friendly ones below.',dk:'대부분 못 먹는다고 했어요. 괜찮아요! 아래 순한 메뉴부터 시작해 봐요.'}
+};
+var SHOP={us:'',kr:''}; // 제휴 링크 자리. {q}에 음식 이름이 들어감
+// 수익 설정: 애드센스 승인 후 client·slot 채우면 결과 화면 광고 1칸이 켜짐. 후원은 {name,url} 채우면 '후원' 줄 표시
+var CFG={adClient:'',adSlot:'',sponsor:null};
+var MODE='classic',STATS={};
+function deal(){if(MODE==='hard')return ['sannakji'].concat(shuf(POOL.a).slice(0,9));var r=[];for(var t in PICK)r=r.concat(shuf(POOL[t]).slice(0,PICK[t]));return ['sannakji'].concat(shuf(r))}
+// 익명 이용 기록(pungnyeon.kr에서만, ?me=1 기기·자동 브라우저 제외): 방문·답·판 끝
+function rec(ev,meta){try{if(location.hostname!=='pungnyeon.kr'||navigator.webdriver)return;var L2=localStorage,q=new URLSearchParams(location.search);if(q.get('me')==='1')L2.setItem('pl_me','1');if(L2.getItem('pl_me')==='1')return;
+ var src=q.get('src');if(!(src&&/^[a-z0-9_-]{1,20}$/i.test(src))){var r=document.referrer;src=r?(function(){try{var h=new URL(r).hostname;return h===location.hostname?'internal':h}catch(e){return 'direct'}})():'direct'}
+ var vid=L2.getItem('pl_vid');if(!vid){vid=Math.random().toString(36).slice(2)+Date.now().toString(36);L2.setItem('pl_vid',vid)}
+ meta.g='ornot';if(q.get('pe')==='test')meta.test=1;
+ fetch('https://guwnuaeainixryxdxids.supabase.co/rest/v1/page_events',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',apikey:'sb_publishable_hv3vbXs_oAme0P-Dbcus2Q_1p5u90SN',Prefer:'return=minimal'},body:JSON.stringify({site:'pung',event:ev,vid:vid,src:src,mobile:/Mobi|Android/i.test(navigator.userAgent),meta:meta})}).catch(function(){})}catch(e){}}
+// 다른 사람 답 비율: stats.json({키:{n:답 수,no:못 먹어 %}}), 답 30개 넘은 음식만 표시
+['react-yes','react-no'].forEach(function(k){var i=new Image();i.src='img/'+k+'.webp'});
+fetch('stats.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){STATS=j||{}}).catch(function(){});
+
+var round=0,picks=[],last=null,busy=false;
+function $(i){return document.getElementById(i)}
+function L(k){return T[LANG][k]}
+function nm(f){return LANG==='ko'?f.ko:f.n}
+function sub(f){return LANG==='ko'?f.n:f.ko}
+function ds(f){return LANG==='ko'?f.dk:f.d}
+function tn(t){return LANG==='ko'?TY[t].nk:TY[t].n}
+function toast(t){var e=$('toast');e.textContent=t;e.classList.add('on');setTimeout(function(){e.classList.remove('on')},1800)}
+function show(id){['start','play','result'].forEach(function(s){$(s).classList.toggle('hide',s!==id)});window.scrollTo(0,0)}
+function friend(){var t=new URLSearchParams(location.search).get('t');return t&&TY[t]?t:null}
+function paint(){
+ document.documentElement.lang=LANG;
+ document.querySelectorAll('[data-i]').forEach(function(e){e.textContent=L(e.dataset.i)});
+ var fr=friend();$('heroP').innerHTML=fr?L('heroF')(tn(fr),TY[fr].e):L('hero');
+ $('yes').textContent=L('yes');$('no').textContent=L('no');
+ $('lang').textContent=LANG==='ko'?'English':'한국어';
+ if(!$('play').classList.contains('hide'))draw();
+ if(!$('result').classList.contains('hide')&&last)finish(true);
+}
+function draw(){
+ var k=R[round],f=F[k];
+ $('prog').style.width=(round/R.length*100)+'%';
+ $('q').innerHTML='<small>'+(round+1)+' / '+R.length+'</small>'+L('q');
+ // 음식 그림: 같은 폴더 img/<키>.webp (없으면 이모지)
+ $('card').innerHTML='<div class="food"><div class="pic"><img src="img/'+k+'.webp" alt="" onerror="this.replaceWith(document.createTextNode(\''+f.e+'\'))"></div><b>'+nm(f)+'</b><span class="sub2">'+sub(f)+'</span><span>'+ds(f)+'</span></div>';
+}
+function answer(y,btn){
+ if(busy)return;busy=true;btn.classList.add('chosen');var k=R[round];if(y)picks.push(k);rec('click',{k:k,y:y,m:MODE});
+ var st=STATS[k],wait=420;
+ var rx=document.createElement('img');rx.className='react';rx.src='img/react-'+(y?'yes':'no')+'.webp';rx.alt='';$('card').firstChild.appendChild(rx);
+ if(st&&st.n>=30){var e=document.createElement('div');e.className='pct';e.textContent=y?L('pctYes')(100-st.no):L('pctNo')(st.no);$('card').firstChild.appendChild(e);wait=900}
+ setTimeout(function(){btn.classList.remove('chosen');busy=false;round++;if(round<R.length)draw();else finish()},wait);
+}
+$('yes').onclick=function(){answer(1,this)};$('no').onclick=function(){answer(0,this)};
+function totals(){var o={};R.forEach(function(k){o[F[k].t]=(o[F[k].t]||0)+1});return o}
+function scores(p){var s={s:0,a:0,c:0,w:0};p.forEach(function(k){s[F[k].t]++});return s}
+function topType(s){var tot=totals(),b='a',n=0,r=function(k){return tot[k]?s[k]/tot[k]:-1};['a','s','c','w'].forEach(function(k){n+=s[k];if(r(k)>r(b))b=k});return n<=3?'p':b}
+function nextBites(p,t){
+ var out=p.filter(function(k){return F[k].t===t});
+ Object.keys(F).forEach(function(k){if(F[k].t===t&&out.indexOf(k)<0)out.push(k)});
+ if(!out.slice(0,3).some(function(k){return F[k].buy})){var h=Object.keys(F).filter(function(k){return F[k].buy&&F[k].t===t})[0]||'tteokbokki';out.splice(2,0,h)}
+ return out.slice(0,3);
+}
+function mapUrl(f){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent((LANG==='ko'?f.ko:f.n)+L('mapQ'))}
+function finish(again){
+ if(!again){var s=scores(picks),t=topType(s);last={t:t,s:s,bites:nextBites(picks,t==='p'?'c':t)}}
+ var Y=TY[last.t],tot=totals();
+ var m=['s','a','c','w'].filter(function(k){return tot[k]}).map(function(k){var pct=Math.round(last.s[k]/tot[k]*100);return '<div><span>'+L('L')[k]+'</span><span class="m"><i style="width:'+pct+'%;background:'+TY[k].c+'"></i></span><b>'+pct+'%</b></div>'}).join('');
+ $('res').innerHTML=(MODE==='hard'?'<span class="hc">🔥 '+L('hcT')+'</span>':'')+'<p>'+L('said')(picks.length,R.length)+'</p><div class="emo"><img src="img/type-'+last.t+'.webp" alt="" style="width:200px;height:200px;border-radius:18px;border:3px solid #121212;background:#FEFAF1" onerror="this.replaceWith(document.createTextNode(\''+Y.e+'\'))"></div><div class="t">'+tn(last.t)+'</div><p>'+(LANG==='ko'?Y.dk:Y.d)+'</p><div class="meter">'+m+'</div>';
+ $('dishes').innerHTML=last.bites.map(function(k){
+  var f=F[k],shop=f.buy?SHOP[f.buy]:'',b='';
+  if(f.buy)b=shop?'<a class="btn y" target="_blank" rel="sponsored noopener" href="'+shop.replace('{q}',encodeURIComponent(f.n))+'">'+L('buy')+'</a>':'<span class="btn off">'+L('soon')+'</span>';
+  return '<div class="dish"><div class="hd"><span class="e"><img src="img/'+k+'.webp" alt="" style="width:52px;height:52px;vertical-align:middle" onerror="this.replaceWith(document.createTextNode(\''+f.e+'\'))"></span><div><b>'+nm(f)+'</b><span class="sub2">'+sub(f)+'</span></div></div><p>'+ds(f)+'</p><div class="go"'+(b?'':' style="grid-template-columns:1fr"')+'><a class="btn" target="_blank" rel="noopener" href="'+mapUrl(f)+'">'+L('near')+'</a>'+b+'</div></div>';
+ }).join('');
+ $('aff').textContent=(SHOP.us||SHOP.kr)?L('aff'):'';
+ if(CFG.sponsor){$('spons').innerHTML=L('spons')+' <a target="_blank" rel="sponsored noopener" href="'+CFG.sponsor.url+'">'+CFG.sponsor.name+'</a>';$('spons').classList.remove('hide')}
+ if(!again){rec('end',{s:picks.length,n:R.length,t:last.t,m:MODE});showAd()}
+ $('prog').style.width='100%';
+ if(!again)show('result');
+}
+function begin(m){MODE=m||'classic';R=deal();round=0;picks=[];last=null;show('play');draw()}
+$('go').onclick=function(){begin('classic')};$('hard').onclick=function(){begin('hard')};$('again').onclick=function(){begin(MODE)};$('again2').onclick=function(){begin('hard')};
+var adOn=false;function showAd(){if(!CFG.adClient||!CFG.adSlot)return;var b=$('adRes');b.classList.remove('hide');if(!adOn){adOn=true;var sc=document.createElement('script');sc.async=true;sc.crossOrigin='anonymous';sc.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+CFG.adClient;document.head.appendChild(sc)}
+ b.innerHTML='<small>'+L('adL')+'</small><ins class="adsbygoogle" style="display:block" data-ad-client="'+CFG.adClient+'" data-ad-slot="'+CFG.adSlot+'" data-ad-format="auto" data-full-width-responsive="true"></ins>';try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}}
+$('lang').onclick=function(){LANG=LANG==='ko'?'en':'ko';try{localStorage.setItem('pl',LANG)}catch(e){}paint()};
+function link(){return 'https://pungnyeon.kr/ornot/?t='+(last?last.t:'')+(LANG==='ko'?'&lang=ko':'')}
+function sheet(html){var o=$('sheet');o.querySelector('.in').innerHTML=html+'<button class="btn w" id="shx">'+L('close')+'</button>';o.classList.remove('hide');$('shx').onclick=function(){o.classList.add('hide')}}
+function copyBox(txt){
+ sheet('<p class="sht">'+L('copyT')+'</p><textarea id="shtx" readonly>'+txt.replace(/</g,'&lt;')+'</textarea><button class="btn" id="shc">'+L('copyB')+'</button>');
+ $('shc').onclick=function(){var t=$('shtx');t.focus();t.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}
+  if(navigator.clipboard)navigator.clipboard.writeText(t.value).then(function(){toast(L('copied'))},function(){if(ok)toast(L('copied'))});else if(ok)toast(L('copied'))};
+}
+$('share').onclick=function(){
+ if(!last)return;var txt=L('shareT')(picks.length,R.length,tn(last.t),TY[last.t].e),all=txt+' '+link();
+ if(navigator.share)navigator.share({title:'or not',text:txt,url:link()}).catch(function(e){if(!e||e.name!=='AbortError')copyBox(all)});
+ else copyBox(all);
+};
+$('save').onclick=function(){
+ if(!last)return;var Y=TY[last.t],W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d');
+ x.fillStyle='#FFFDF7';x.fillRect(0,0,W,H);
+ x.fillStyle='#FACC15';x.strokeStyle='#121212';x.lineWidth=12;x.beginPath();x.roundRect?x.roundRect(70,150,940,1080,56):x.rect(70,150,940,1080);x.fill();x.stroke();
+ x.fillStyle='#121212';x.textAlign='center';x.font="84px 'Black Han Sans','Arial Black',sans-serif";x.fillText('or not',W/2,115);
+ x.font="bold 46px 'Noto Sans KR',sans-serif";x.fillText(L('card1'),W/2,260);
+ x.font="170px serif";x.fillText(Y.e,W/2,455);
+ x.font="96px 'Black Han Sans','Arial Black',sans-serif";x.fillStyle=Y.c;x.fillText(tn(last.t),W/2,600);
+ x.fillStyle='#121212';x.font="bold 52px 'Noto Sans KR',sans-serif";x.fillText((LANG==='ko'?'먹는다 ':'Eat it ')+picks.length+' / '+R.length,W/2,700);
+ x.font="bold 40px 'Noto Sans KR',sans-serif";x.fillText(L('card2'),W/2,810);
+ x.font="42px 'Noto Sans KR',sans-serif";last.bites.forEach(function(k,i){x.fillText(F[k].e+'  '+nm(F[k])+'  '+sub(F[k]),W/2,890+i*72)});
+ x.font="34px 'Noto Sans KR',sans-serif";x.fillStyle='#555';x.fillText('pungnyeon.kr/ornot',W/2,1300);
+ c.toBlob(function(bl){var f=new File([bl],'ornot.png',{type:'image/png'});
+  var show=function(){sheet('<p class="sht">'+L('holdT')+'</p><img src="'+c.toDataURL('image/png')+'" style="width:100%;border-radius:12px;border:2px solid #121212">')};
+  var ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  var dl=function(){try{var a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='ornot-'+last.t+'.png';document.body.appendChild(a);a.click();a.remove();toast(L('saved'));return true}catch(e){return false}};
+  if(ios&&navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],title:'or not'}).catch(function(e){if(!e||e.name!=='AbortError')show()});
+  else{var ok=dl();var framed=false;try{framed=window.self!==window.top}catch(e){framed=true}if(!ok||framed)show()} // 미리보기 창(iframe)처럼 내려받기가 막힐 수 있는 곳은 그림도 같이 띄움
+ });
+};
+// 언어: ?lang= > 저장값 ko > 기본 en
+(function(){var q=new URLSearchParams(location.search).get('lang'),s=null;try{s=localStorage.getItem('pl')}catch(e){}
+ LANG=q==='ko'||q==='en'?q:(s==='ko'?'ko':'en');paint();rec('visit',{})})(); // 기본 영어. 한국어는 ?lang=ko 또는 버튼으로 고른 사람만
+</script>
+</body>
+</html>
