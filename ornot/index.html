@@ -214,8 +214,8 @@ var F={
  dalgona:{n:'Dalgona',ko:'달고나',e:'⭐',t:'w',buy:'kr',d:'A crunchy burnt-sugar candy. Try carving the shape out without breaking it.',dk:'설탕을 녹여 만든 달고나. 모양 안 깨고 뽑기 도전.'}
 };
 var R=[];
-var POOL={a:['beondegi','hongeo','cheonggukjang','gopchang','gejang','sundae','meongge','gaebul','seonji','ttongjip','kkeopdegi','yukhoe','jokbal','dotorimuk','saeujang','albap','golbaengi','jangeo','jogaegui','mulhoe'],s:['firenoodle','dakbal','tteokbokki','budae','jjamppong','kimchijeon','kimchijjigae','sundubu','dakgalbi','gamjatang','rabokki','yukgaejang','dubukimchi','agujjim','kkotgetang','godeungeo','ojingeo','jeyuk'],c:['jjajang','chicken','samgyeopsal','gimbap','bibimbap','pajeon','naengmyeon','mandu','samgyetang','kimchibap','eomuk','galbitang','seolleongtang','twigim','japchae','galbi','bossam','doenjang','tornadopotato','dakkkochi','yubuchobap','hobakjeon','bindaetteok','jjimdak'],w:['hotteok','yakgwa','corndog','bingsu','dalgona','bungeoppang','tteok','sikhye','hodugwaja','gyeranppang','patjuk','hobakjuk']};
-var PICK={a:4,s:4,c:3,w:3}; // + 산낙지 1 = 15문항
+var POOL={a:['sannakji','beondegi','hongeo','cheonggukjang','gopchang','gejang','sundae','meongge','gaebul','seonji','ttongjip','kkeopdegi','yukhoe','jokbal','dotorimuk','saeujang','albap','golbaengi','jangeo','jogaegui','mulhoe'],s:['firenoodle','dakbal','tteokbokki','budae','jjamppong','kimchijeon','kimchijjigae','sundubu','dakgalbi','gamjatang','rabokki','yukgaejang','dubukimchi','agujjim','kkotgetang','godeungeo','ojingeo','jeyuk'],c:['jjajang','chicken','samgyeopsal','gimbap','bibimbap','pajeon','naengmyeon','mandu','samgyetang','kimchibap','eomuk','galbitang','seolleongtang','twigim','japchae','galbi','bossam','doenjang','tornadopotato','dakkkochi','yubuchobap','hobakjeon','bindaetteok','jjimdak'],w:['hotteok','yakgwa','corndog','bingsu','dalgona','bungeoppang','tteok','sikhye','hodugwaja','gyeranppang','patjuk','hobakjuk']};
+var PICK={a:5,s:4,c:3,w:3}; // 15문항
 function shuf(x){x=x.slice();for(var i=x.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=x[i];x[i]=x[j];x[j]=t}return x}
 R=[];
 var TY={
@@ -229,7 +229,11 @@ var SHOP={us:'',kr:''}; // 제휴 링크 자리. {q}에 음식 이름이 들어�
 // 수익 설정: 애드센스 승인 후 client·slot 채우면 결과 화면 광고 1칸이 켜짐. 후원은 {name,url} 채우면 '후원' 줄 표시
 var CFG={adClient:'',adSlot:'',sponsor:null};
 var MODE='classic',STATS={};
-function deal(){if(MODE==='hard')return ['sannakji'].concat(shuf(POOL.a).slice(0,9));var r=[];for(var t in PICK)r=r.concat(shuf(POOL[t]).slice(0,PICK[t]));return ['sannakji'].concat(shuf(r))}
+// 출제: 최근에 본 음식은 뒤로(기기에 최근 60개 기억), 첫 문제는 도전 음식 중 무작위
+function seen(){try{return JSON.parse(localStorage.getItem('ornot_seen')||'[]')}catch(e){return []}}
+function fresh(list){var sn=seen(),a=shuf(list),u=a.filter(function(k){return sn.indexOf(k)<0}),o=a.filter(function(k){return sn.indexOf(k)>=0});o.sort(function(x,y){return sn.indexOf(x)-sn.indexOf(y)});return u.concat(o)}
+function remember(r){try{var sn=seen().filter(function(k){return r.indexOf(k)<0}).concat(r);localStorage.setItem('ornot_seen',JSON.stringify(sn.slice(-60)))}catch(e){}}
+function deal(){var r;if(MODE==='hard')r=fresh(POOL.a).slice(0,10);else{var a=fresh(POOL.a).slice(0,5),rest=[];['s','c','w'].forEach(function(t){rest=rest.concat(fresh(POOL[t]).slice(0,PICK[t]))});r=[a[0]].concat(shuf(a.slice(1).concat(rest)))}remember(r);return r}
 // 익명 이용 기록(pungnyeon.kr에서만, ?me=1 기기·자동 브라우저 제외): 방문·답·판 끝
 function rec(ev,meta){try{if(location.hostname!=='pungnyeon.kr'||navigator.webdriver)return;var L2=localStorage,q=new URLSearchParams(location.search);if(q.get('me')==='1')L2.setItem('pl_me','1');if(L2.getItem('pl_me')==='1')return;
  var src=q.get('src');if(!(src&&/^[a-z0-9_-]{1,20}$/i.test(src))){var r=document.referrer;src=r?(function(){try{var h=new URL(r).hostname;return h===location.hostname?'internal':h}catch(e){return 'direct'}})():'direct'}
