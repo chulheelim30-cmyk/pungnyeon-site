@@ -12,6 +12,7 @@
 <link rel="icon" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Inter:wght@400;700;900&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
 <style>
 :root{--bg:#FFFDF7;--ink:#121212;--coral:#FF5A36;--blue:#2563EB;--lemon:#FACC15;--lime:#D9F99D}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -137,6 +138,11 @@ td{text-align:right;font-weight:700}
 @media (max-width:420px){.logo{font-size:19px}.back{padding:4px 10px;font-size:13px}}
 
 .card,table,.btn,.toc a,.real .pf,.real img,.back{border-width:3px!important}header,.cover,section{border-bottom-width:3px!important}.tl{border-left-width:3px}.lab,.card small,.real .num{border-width:2px}
+
+/* === 12/09 글꼴: 제목 페이퍼로지(OFL) + 본문 프리텐다드(OFL) === */
+@font-face{font-family:'Paperlogy';src:url(/fonts/Paperlogy-8ExtraBold.woff2) format('woff2');font-weight:800;font-display:swap}
+body,p,td,th,li,.toc a,.btn,.back,.mb,.lab,.tag,small,.card,figcaption,.st,.tabs button,.kw span,input,textarea{font-family:Pretendard,'Noto Sans KR',sans-serif!important}
+h1,h2,h3,.disp,.vm,.big,.nm,.sign,.logo,.marq,#ov a,.cover .lab,#fb h3{font-family:Paperlogy,Pretendard,'Noto Sans KR',sans-serif!important;font-weight:800!important;letter-spacing:-.01em}
 </style>
 </head>
 <body>
