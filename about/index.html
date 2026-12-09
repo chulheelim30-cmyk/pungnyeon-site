@@ -82,6 +82,59 @@ footer a{color:var(--lemon)}
 .real .al figure{break-inside:avoid;margin:0 0 18px}
 .real .al figcaption{font-size:13px;color:#555;margin-top:8px}
 @media (max-width:760px){.real .rs{grid-template-columns:1fr;gap:20px}.real .al{columns:2;column-gap:12px}.real .al figure{margin-bottom:14px}.real .pf{grid-template-columns:110px 1fr}}
+
+/* === 2026-12-09 Stitch 배치 === */
+header{border-bottom:2px solid var(--ink)}
+.back{border-width:2px}
+.lab{border-width:1.5px;background:#fff;font-size:11px}
+.cover{border-bottom:2px solid var(--ink);padding:40px 0 30px}
+.cover h1 em{border-width:2px;transform:none;padding:0 .12em}
+.toc{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:22px -20px 0;padding:2px 20px 8px}
+.toc::-webkit-scrollbar{display:none}
+.toc a{border-width:2px;white-space:nowrap;box-shadow:2px 2px 0 var(--ink);padding:5px 14px}
+.toc a[href="#real"]{background:var(--lemon)}
+section{border-bottom:2px solid var(--ink);background:var(--bg)!important;padding:48px 0}
+.num{display:inline-block;margin-right:10px;color:#5E5F5A;font:700 13px Inter;letter-spacing:.06em;vertical-align:middle}
+.num+h2{display:inline-block;vertical-align:middle;margin:0 0 20px}
+h2{font-size:clamp(28px,4.4vw,40px)}
+.card{border-width:2px;box-shadow:3px 3px 0 var(--ink);background:#fff!important;color:var(--ink)!important}
+.card small{display:inline-block;border:1.5px solid var(--ink);border-radius:99px;padding:1px 10px;background:var(--lemon);opacity:1;margin-bottom:10px}
+.card.l small{background:var(--lime)}.card.c small{background:var(--coral);color:var(--ink)}.card.b small{background:var(--blue);color:#fff}
+.card h3{font-size:19px}
+table{border:2px solid var(--ink);border-collapse:separate;border-spacing:0;border-radius:18px;overflow:hidden;box-shadow:3px 3px 0 var(--ink);font-size:14px}
+th,td{border:0;border-bottom:1px solid #E4E2DD;padding:13px 16px}
+tr:last-child th,tr:last-child td{border-bottom:0}
+th{background:#fff;color:#5E5F5A;font-weight:500;width:30%}
+td{text-align:right;font-weight:700}
+#s2 .card{position:relative;padding-top:34px}
+#s2 .card::before{content:"\201C";position:absolute;top:6px;left:18px;font:900 40px/1 Inter;color:var(--coral)}
+#s2 .sign{border-top:1px solid #E4E2DD;padding-top:14px;font-size:17px}
+.steps .card::before{border-width:2px;width:32px;height:32px;font-size:16px;top:-14px}
+.big{font-size:36px}
+.tl{border-left-width:2px}.tl div::before{border-width:2px}
+.btn{border-width:2px;box-shadow:3px 3px 0 var(--ink)}
+#s9 .btn{background:var(--coral)}
+.real{background:var(--lemon)!important}
+.real .num{color:var(--ink);border:1.5px solid var(--ink);border-radius:99px;padding:1px 10px;background:#fff;font-size:11px}
+.real .num+h2{display:block;margin-top:10px}
+.real img{border-width:2px;box-shadow:3px 3px 0 var(--ink)}
+.real .pf{background:#fff;border:2px solid var(--ink);border-radius:18px;padding:12px;box-shadow:3px 3px 0 var(--ink)}
+.real .pf img{box-shadow:none}
+.real .pf p{color:#333}
+.real h3{border-top:2px solid var(--ink)}
+.real .al figcaption{color:var(--ink);font-weight:500}
+.real .btn{background:var(--coral);display:block;text-align:center;margin-top:18px}
+@media (max-width:760px){
+ .g4{grid-template-columns:1fr 1fr}
+ .g4 .card{padding:16px}
+ .g4 .card h3{font-size:17px}
+ td{font-size:14px}
+}
+
+.card.y,.card.l,.card.c,.card.b{background:#fff!important;color:var(--ink)!important}
+.steps .card{padding-top:34px!important}
+.back,.logo{white-space:nowrap}
+@media (max-width:420px){.logo{font-size:19px}.back{padding:4px 10px;font-size:13px}}
 </style>
 </head>
 <body>
@@ -96,7 +149,7 @@ footer a{color:var(--lemon)}
 </div></div>
 
 <section id="s1"><div class="wrap">
-  <div class="num">01 · COMPANY</div><h2>회사 개요</h2>
+  <div class="num">01</div><h2>회사 개요</h2>
   <table>
     <tr><th>회사명</th><td>스튜디오 풍년 (상호 풍년, PUNGNYEON)</td></tr>
     <tr><th>대표</th><td>임철희</td></tr>
@@ -110,7 +163,7 @@ footer a{color:var(--lemon)}
 </div></section>
 
 <section id="s2"><div class="wrap">
-  <div class="num">02 · CEO MESSAGE</div><h2>대표 인사</h2>
+  <div class="num">02</div><h2>대표 인사</h2>
   <div class="card" style="font-size:17px">
     <p>앱 하나를 내려면 기획, 그림, 개발, 영상까지 할 일이 많습니다. 풍년은 그 전부를 외주 없이 직접 합니다. 그래야 빠르게 고치고, 오래 책임질 수 있기 때문입니다.</p>
     <p>빨리 만드는 데서 멈추지 않고, 내놓은 뒤에도 오래 곁에 머물겠습니다. 한 분이라도 아껴 주시는 서비스라면 끝까지 지키고 다듬겠습니다.</p>
@@ -135,7 +188,7 @@ footer a{color:var(--lemon)}
 </div></section>
 
 <section id="s3"><div class="wrap">
-  <div class="num">03 · MISSION &amp; VALUES</div><h2>미션과 핵심 가치</h2>
+  <div class="num">03</div><h2>미션과 핵심 가치</h2>
   <div class="grid g2">
     <div class="card y"><small>MISSION</small><div class="vm">짧은 틈은 즐겁게,<br>번거로운 일은 쉽게.</div>잠깐의 쉬는 시간을 채우는 게임, 복잡한 계산을 대신하는 도구를 만듭니다.</div>
     <div class="card l"><small>VISION</small><div class="vm">많이 시도하고,<br>오래 지키는 스튜디오.</div>새 아이디어는 가볍게 내놓고, 사랑받는 서비스는 꾸준히 키웁니다.</div>
@@ -149,7 +202,7 @@ footer a{color:var(--lemon)}
 </div></section>
 
 <section id="s4"><div class="wrap">
-  <div class="num">04 · BUSINESS</div><h2>사업 영역</h2>
+  <div class="num">04</div><h2>사업 영역</h2>
   <div class="grid g3">
     <div class="card"><small>GAMES</small><h3>캐주얼 게임</h3>한 손으로 금방 배우는 게임을 각각 별도 앱으로 내고, 게임끼리 서로 이어 주는 방식으로 키웁니다. 수익은 원할 때 보는 보상형 광고가 중심입니다.</div>
     <div class="card"><small>UTILITIES</small><h3>생활·업무 도구</h3>계산과 정리가 번거로운 일을 한 화면으로 줄이는 도구를 만듭니다. 웹에서 먼저 무료로 열고, 고급 기능은 구독으로 제공할 계획입니다.</div>
@@ -159,7 +212,7 @@ footer a{color:var(--lemon)}
 </div></section>
 
 <section id="s5"><div class="wrap">
-  <div class="num">05 · HOW WE WORK</div><h2>일하는 방식</h2>
+  <div class="num">05</div><h2>일하는 방식</h2>
   <div class="grid g4 steps">
     <div class="card"><h3>작게 시작</h3>분명한 재미나 쓸모 하나로 범위를 좁힙니다.</div>
     <div class="card"><h3>웹에서 먼저</h3>설치 없이 써 볼 수 있게 웹에 먼저 공개합니다.</div>
@@ -174,7 +227,7 @@ footer a{color:var(--lemon)}
 </div></section>
 
 <section id="s6"><div class="wrap">
-  <div class="num">06 · IN NUMBERS</div><h2>숫자로 보는 풍년</h2>
+  <div class="num">06</div><h2>숫자로 보는 풍년</h2>
   <div class="grid g4">
     <div class="card y"><small>LINEUP</small><div class="big">12</div>게임 11종 + 유틸리티 1종</div>
     <div class="card"><small>OPEN NOW</small><div class="big">4</div>웹에서 바로 하는 게임</div>
@@ -185,7 +238,7 @@ footer a{color:var(--lemon)}
 </div></section>
 
 <section id="s7"><div class="wrap">
-  <div class="num">07 · HISTORY</div><h2>연혁</h2>
+  <div class="num">07</div><h2>연혁</h2>
   <div class="tl">
     <div><b>2026년 11월</b>사업자 등록 · 첫 게임과 미니게임 웹 공개 · 유튜브 쇼츠 시즌 1 공개</div>
     <div class="now"><b>2026년 12월</b>회사 홈페이지 pungnyeon.kr 오픈 · 구글 플레이 개발자 '스튜디오 풍년' 개설 · 전체 랭킹, 클리어 보상 추가 · 쇼츠 시즌 2 공개 시작</div>
@@ -193,7 +246,7 @@ footer a{color:var(--lemon)}
 </div></section>
 
 <section id="s8"><div class="wrap">
-  <div class="num">08 · PRINCIPLES</div><h2>운영 원칙</h2>
+  <div class="num">08</div><h2>운영 원칙</h2>
   <div class="grid g2">
     <div class="card"><h3>개인정보 최소 수집</h3>회원가입 없이 쓸 수 있게 만들고, 기록 삭제 요청은 7일 안에 처리합니다. <a href="/privacy/">개인정보처리방침</a></div>
     <div class="card"><h3>공정한 경쟁</h3>점수는 서버에서 확인하고, 부적절한 닉네임과 신고가 모인 기록은 가립니다.</div>
@@ -201,7 +254,7 @@ footer a{color:var(--lemon)}
 </div></section>
 
 <section id="s9"><div class="wrap">
-  <div class="num">09 · PARTNERSHIP</div><h2>협업 제안</h2>
+  <div class="num">09</div><h2>협업 제안</h2>
   <div class="grid g4">
     <div class="card"><h3>퍼블리싱</h3>풍년 게임의 해외·플랫폼 출시</div>
     <div class="card"><h3>캐릭터 라이선스</h3>이모티콘·굿즈·콜라보</div>
