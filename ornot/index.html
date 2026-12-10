@@ -298,7 +298,7 @@ var TY={
 };
 var SHOP={us:'',kr:''}; // 제휴 링크 자리. {q}에 음식 이름이 들어감
 // 수익 설정: 애드센스 승인 후 client·slot 채우면 결과 화면 광고 1칸이 켜짐. 후원은 {name,url} 채우면 '후원' 줄 표시
-var CFG={adClient:'',adSlot:'',sponsor:null};
+var CFG={adClient:'',adSlot:'',againAd:true,adTest:false,sponsor:null};
 var MODE='classic',STATS={};
 // 출제: 최근에 본 음식은 뒤로(기기에 최근 60개 기억), 첫 문제는 도전 음식 중 무작위
 function seen(){try{return JSON.parse(localStorage.getItem('ornot_seen')||'[]')}catch(e){return []}}
@@ -379,8 +379,12 @@ function finish(again){
  if(!again)show('result');
 }
 function begin(m){MODE=m||'classic';R=deal();round=0;picks=[];last=null;show('play');draw()}
-$('go').onclick=function(){begin('classic')};$('hard').onclick=function(){begin('hard')};$('again').onclick=function(){begin(MODE)};$('again2').onclick=function(){begin('hard')};
-var adOn=false;function showAd(){if(!CFG.adClient||!CFG.adSlot)return;var b=$('adRes');b.classList.remove('hide');if(!adOn){adOn=true;var sc=document.createElement('script');sc.async=true;sc.crossOrigin='anonymous';sc.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+CFG.adClient;document.head.appendChild(sc)}
+$('go').onclick=function(){begin('classic')};$('hard').onclick=function(){begin('hard')};$('again').onclick=function(){adThen('again',function(){begin(MODE)})};$('again2').onclick=function(){adThen('again2',function(){begin('hard')})};
+var adOn=false;function loadAds(){if(adOn||!CFG.adClient)return;adOn=true;var sc=document.createElement('script');sc.async=true;sc.crossOrigin='anonymous';sc.setAttribute('data-ad-client',CFG.adClient);sc.setAttribute('data-ad-frequency-hint','60s');if(CFG.adTest)sc.setAttribute('data-adbreak-test','on');sc.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+CFG.adClient;document.head.appendChild(sc);window.adsbygoogle=window.adsbygoogle||[];window.adBreak=window.adConfig=function(o){adsbygoogle.push(o)};try{adConfig({preloadAdBreaks:'on',sound:'on'})}catch(e){}}
+loadAds();
+// 다시하기 전 전면 광고(H5 Games Ads). 광고가 없거나 아직 승인 전이면 바로 다시 시작.
+function adThen(name,fn){if(!CFG.adClient||!CFG.againAd||!window.adBreak){fn();return}var d=false,t=setTimeout(go,2000);function go(){clearTimeout(t);if(!d){d=true;fn()}}try{adBreak({type:'next',name:name,beforeAd:function(){clearTimeout(t)},adBreakDone:go})}catch(e){go()}}
+function showAd(){if(!CFG.adClient||!CFG.adSlot)return;var b=$('adRes');b.classList.remove('hide');loadAds();
  b.innerHTML='<small>'+L('adL')+'</small><ins class="adsbygoogle" style="display:block" data-ad-client="'+CFG.adClient+'" data-ad-slot="'+CFG.adSlot+'" data-ad-format="auto" data-full-width-responsive="true"></ins>';try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}}
 $('lang').onclick=function(){LANG=LANG==='ko'?'en':'ko';try{localStorage.setItem('pl',LANG)}catch(e){}paint()};
 function link(){return 'https://pungnyeon.kr/ornot/?t='+(last?last.t:'')+(LANG==='ko'?'&lang=ko':'')}
