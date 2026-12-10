@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>딸깍 게임 공장</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="주제만 고르고 버튼 한 번이면 나만의 미니게임이 완성돼요. 처음 3개는 무료.">
+<meta name="description" content="주제만 고르고 버튼 한 번이면 나만의 미니게임이 완성돼요.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
 <style>
@@ -63,7 +63,7 @@ footer{font-size:13px;color:var(--soft);margin-top:40px}
 <div class="wrap">
   <header>
     <a class="logo" href="/lab/" style="text-decoration:none;color:inherit">🐾 딸깍 게임 공장</a>
-    <div class="wallet" id="wallet">무료 3개 남음</div>
+    <div class="wallet" id="wallet" hidden></div>
   </header>
   <h1>버튼 한 번이면,<br>내 게임이 완성</h1>
   <p class="lead">주제만 고르고 딸깍. 1~2분 뒤 바로 플레이할 수 있어요.</p>
@@ -75,7 +75,7 @@ footer{font-size:13px;color:var(--soft);margin-top:40px}
       <label for="custom">직접 써도 돼요</label>
       <input id="custom" maxlength="40" placeholder="예: 출근길에 커피 지키기">
       <button class="go" id="go">딸깍!</button>
-      <p class="note" id="msg">처음 3개는 무료예요. 만들다 실패하면 횟수를 돌려드려요.</p>
+      <p class="note" id="msg"></p>
     </div>
     <div>
       <div class="screen" id="screen">
@@ -135,7 +135,6 @@ async function call(body) {
 async function refresh() {
   const { ok, d } = await call({ action: "me" });
   if (!ok) return;
-  $("wallet").textContent = d.coins > 0 ? `무료 ${d.free_left}개 · 코인 ${d.coins}개` : `무료 ${d.free_left}개 남음`;
   const games = (d.games || []).filter((g) => g.status === "done");
   $("mine").hidden = !games.length;
   $("list").innerHTML = games.map((g) => `<li><button class="open" data-id="${esc(g.id)}"><b>${esc(g.title || g.theme)}</b><br><small>${esc(g.one_line || "")}</small></button><button class="del" data-id="${esc(g.id)}" aria-label="지우기">지우기</button></li>`).join("");
@@ -180,7 +179,7 @@ function watch(id) {
     const { ok, d } = await call({ action: "get", id });
     if (!ok) return;
     if (d.status === "done") { clearInterval(timer); $("go").disabled = false; show({ ...d, id }); refresh(); return; }
-    if (d.status === "failed") { clearInterval(timer); $("go").disabled = false; idle(`<div class="big">😿 이번엔 실패했어요</div><p class="note">횟수는 돌려드렸어요. 다시 딸깍 해주세요.</p>`); refresh(); return; }
+    if (d.status === "failed") { clearInterval(timer); $("go").disabled = false; idle(`<div class="big">😿 이번엔 실패했어요</div><p class="note">다시 딸깍 해주세요.</p>`); refresh(); return; }
     const step = d.title ? `🛠️ 「${esc(d.title)}」 만드는 중` : "💡 아이디어 떠올리는 중";
     idle(`<div class="big">${step}</div><p class="note">${esc(d.one_line || "잠깐만 기다려 주세요")}</p>`, Math.min(95, sec / 1.4));
   }, 3000);
