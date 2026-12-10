@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 Disallow: /cb/
+Disallow: /ddalkkak/
 Sitemap: https://pungnyeon.kr/sitemap.xml
