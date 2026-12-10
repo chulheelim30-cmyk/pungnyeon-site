@@ -73,7 +73,7 @@ footer{font-size:13px;color:var(--soft);margin-top:40px}
       <label for="custom">직접 써도 돼요</label>
       <input id="custom" maxlength="40" placeholder="예: 출근길에 커피 지키기">
       <button class="go" id="go">딸깍!</button>
-      <p class="note" id="msg">처음 3개는 무료예요. 만들다 실패하면 횟수를 돌려드려요.</p>
+      <p class="note" id="msg">이 서비스는 생성형 AI로 게임을 만들어요. 처음 3개는 무료이고, 만들다 실패하면 횟수를 돌려드려요.</p>
     </div>
     <div>
       <div class="screen" id="screen">
@@ -81,7 +81,7 @@ footer{font-size:13px;color:var(--soft);margin-top:40px}
       </div>
       <div class="after" id="after" hidden>
         <button class="btn" id="full">크게 보기</button>
-        <button class="btn" id="down">파일로 받기</button>
+        <button class="btn" id="down">파일로 받기 (코인 1개)</button>
         <button class="btn" id="again">하나 더 만들기</button>
       </div>
     </div>
@@ -92,13 +92,13 @@ footer{font-size:13px;color:var(--soft);margin-top:40px}
     <ul id="list"></ul>
   </section>
 
-  <footer>AI로 만든 게임이라 가끔 어설플 수 있어요. 만든 게임은 내 것이에요. · 풍년 스튜디오</footer>
+  <footer>여기서 나오는 게임은 생성형 AI가 만든 결과물이에요. 가끔 어설플 수 있어요. 파일은 받기 전에 화면에서 먼저 해볼 수 있고, 받은 뒤에는 디지털콘텐츠 특성상 환불이 어려워요. · 스튜디오 풍년</footer>
 </div>
 
 <div class="modal" id="coin">
   <div class="card">
-    <h2 style="margin:0 0 6px;font-size:26px">무료 3개를 다 썼어요</h2>
-    <p>코인 충전은 곧 열려요. 체험판에서는 여기까지예요. 만들어 본 느낌을 알려주시면 큰 도움이 돼요!</p>
+    <h2 style="margin:0 0 6px;font-size:26px">코인이 필요해요</h2>
+    <p>게임 만들기는 처음 3개까지 무료, 파일로 받기는 게임마다 코인 1개예요. 코인 충전은 곧 열려요. 받기 전에 화면에서 마음껏 플레이해 보세요.</p>
     <button class="btn" id="close">닫기</button>
   </div>
 </div>
@@ -154,12 +154,12 @@ function show(g) {
   f.srcdoc = g.html;
   $("screen").appendChild(f);
   $("after").hidden = false;
-  $("msg").textContent = `「${g.title}」 완성! ${g.how_to_play || ""}`;
+  $("msg").textContent = `「${g.title}」 완성! (생성형 AI가 만든 게임) ${g.how_to_play || ""}`;
 }
 
 async function open(id) {
   const { ok, d } = await call({ action: "get", id });
-  if (ok && d.status === "done") show(d);
+  if (ok && d.status === "done") show({ ...d, id });
 }
 
 function watch(id) {
@@ -169,7 +169,7 @@ function watch(id) {
     const sec = (Date.now() - t0) / 1000;
     const { ok, d } = await call({ action: "get", id });
     if (!ok) return;
-    if (d.status === "done") { clearInterval(timer); $("go").disabled = false; show(d); refresh(); return; }
+    if (d.status === "done") { clearInterval(timer); $("go").disabled = false; show({ ...d, id }); refresh(); return; }
     if (d.status === "failed") { clearInterval(timer); $("go").disabled = false; idle(`<div class="big">😿 이번엔 실패했어요</div><p class="note">횟수는 돌려드렸어요. 다시 딸깍 해주세요.</p>`); refresh(); return; }
     const step = d.title ? `🛠️ 「${esc(d.title)}」 만드는 중` : "💡 아이디어 떠올리는 중";
     idle(`<div class="big">${step}</div><p class="note">${esc(d.one_line || "잠깐만 기다려 주세요")}</p>`, Math.min(95, sec / 1.4));
@@ -192,11 +192,15 @@ $("go").onclick = async () => {
 };
 $("again").onclick = () => { idle(`<div class="big">🎁 다음 게임은 뭘로 할까요?</div>`); window.scrollTo({ top: 0, behavior: "smooth" }); };
 $("full").onclick = () => { const f = $("screen").querySelector("iframe"); f?.requestFullscreen?.().catch(() => {}); };
-$("down").onclick = () => {
+$("down").onclick = async () => {
   if (!current) return;
+  $("down").disabled = true;
+  const { ok, status, d } = await call({ action: "download", id: current.id });
+  $("down").disabled = false;
+  if (!ok) { if (status === 402) $("coin").classList.add("on"); else $("msg").textContent = d.error || "받기에 실패했어요"; return; }
   const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([current.html], { type: "text/html" }));
-  a.download = (current.title || "game") + ".html";
+  a.href = URL.createObjectURL(new Blob([d.html], { type: "text/html" }));
+  a.download = d.filename;
   a.click();
 };
 $("close").onclick = () => $("coin").classList.remove("on");
