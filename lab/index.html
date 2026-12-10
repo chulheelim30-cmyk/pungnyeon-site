@@ -1,0 +1,76 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="google" content="notranslate"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>풍년 실험실 | 만들어 보는 중인 것들</title>
+<meta name="description" content="풍년 스튜디오가 실험 중인 것들을 먼저 써 보는 곳. AI가 미니게임을 만들어 주는 딸깍 게임 공장과, 그렇게 만든 게임들.">
+<link rel="canonical" href="https://pungnyeon.kr/lab/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://pungnyeon.kr/lab/">
+<meta property="og:title" content="풍년 실험실"><meta property="og:description" content="만들어 보는 중인 것들을 먼저 써 보세요">
+<meta property="og:image" content="https://pungnyeon.kr/img/og.jpg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<style>
+:root{--bg:#FFFDF7;--ink:#121212;--coral:#FF5A36;--blue:#2563EB;--lemon:#FACC15;--lime:#D9F99D}
+*{box-sizing:border-box;margin:0}
+body{word-break:keep-all;overflow-wrap:break-word;background:var(--bg);color:var(--ink);font-family:Pretendard,Inter,'Noto Sans KR',sans-serif;line-height:1.6;overflow-x:hidden}
+h1,h2,h3{font-family:'Black Han Sans','Noto Sans KR',sans-serif;font-weight:400;line-height:1.08}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:2px solid var(--ink)}
+nav{display:flex;justify-content:space-between;align-items:center;height:60px}
+.logo{font:400 24px 'Black Han Sans';text-decoration:none}
+.back{font:900 13px Inter;letter-spacing:.06em;border:2px solid var(--ink);border-radius:99px;padding:6px 16px;text-decoration:none;background:#fff}
+.tag{font:900 11px Inter;letter-spacing:.12em;border:1.5px solid var(--ink);border-radius:99px;padding:2px 10px;background:var(--lemon);display:inline-block}
+.hero{padding:56px 0 28px}
+.hero h1{font-size:clamp(44px,8vw,88px);letter-spacing:-.02em;margin-top:12px}
+.hero h1 em{font-style:normal;background:var(--lime);padding:0 .12em;border:3px solid var(--ink);display:inline-block;transform:rotate(-2deg)}
+.hero p{margin-top:16px;font-size:18px;max-width:560px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px;padding:24px 0 72px}
+.card{border:2px solid var(--ink);border-radius:18px;background:#fff;overflow:hidden;box-shadow:3px 3px 0 var(--ink);transition:.2s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-4px);box-shadow:4px 7px 0 var(--ink)}
+.art{aspect-ratio:16/10;border-bottom:2px solid var(--ink);display:grid;place-items:center;font-size:72px;position:relative}
+.art.a{background:var(--coral)}.art.b{background:#FFE7B8}.art.c{background:#E5E7EB}
+.art .big{font:400 30px 'Black Han Sans';color:#fff;-webkit-text-stroke:1.5px var(--ink);position:absolute;bottom:12px;left:16px;font-size:26px}
+.meta{padding:16px 18px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.meta h3{font-size:26px}
+.meta p{font-size:15px;flex:1}
+.st{align-self:flex-start;font:900 11px Inter;letter-spacing:.06em;padding:3px 10px;border-radius:99px;border:2px solid var(--ink)}
+.st.on{background:var(--lime)}.st.new{background:var(--lemon)}.st.off{background:#E5E7EB}
+.btn{align-self:flex-start;border:2px solid var(--ink);border-radius:99px;padding:10px 20px;font:900 15px Inter,'Noto Sans KR';text-decoration:none;background:var(--lemon);box-shadow:3px 3px 0 var(--ink);transition:.15s;margin-top:4px}
+.btn:hover{transform:translate(-1px,-2px);box-shadow:4px 5px 0 var(--ink)}
+.card.off{opacity:.75}
+.note{border-top:2px solid var(--ink);padding:28px 0 48px;font-size:14px}
+@media(prefers-reduced-motion:reduce){.card,.btn{transition:none}}
+</style></head><body>
+<header><div class="wrap"><nav><a class="logo" href="/">풍년</a><a class="back" href="/">홈으로</a></nav></div></header>
+<main class="wrap">
+<section class="hero">
+<span class="tag">LAB</span>
+<h1>풍년 <em>실험실</em></h1>
+<p>아직 다듬는 중인 것들을 먼저 써 보는 곳이에요. 어설퍼도 귀엽게 봐주세요. 써 보시고 느낌을 알려주시면 큰 힘이 돼요.</p>
+</section>
+<div class="grid">
+<article class="card">
+<div class="art a">🏭<span class="big">딸깍!</span></div>
+<div class="meta"><span class="st on">실험 중</span>
+<h3>딸깍 게임 공장</h3>
+<p>주제만 고르고 딸깍 누르면 AI가 나만의 미니게임을 1~2분 만에 만들어 줘요. 처음 3개는 무료예요.</p>
+<a class="btn" href="/ddalkkak/">게임 만들어 보기</a></div>
+</article>
+<article class="card">
+<div class="art b">🐱🍞</div>
+<div class="meta"><span class="st new">AI가 만든 게임</span>
+<h3>말랑말랑 꾹꾹이 공장</h3>
+<p>딸깍 게임 공장의 첫 작품. 반죽이 고양이 발 아래 올 때 탭해서 꾹꾹 눌러 식빵을 만들어요.</p>
+<a class="btn" href="/lab/kkukkuk/">바로 해보기</a></div>
+</article>
+<article class="card off">
+<div class="art c">🎬</div>
+<div class="meta"><span class="st off">쉬는 중</span>
+<h3>딸깍 숏폼</h3>
+<p>상품 소개 짧은 영상을 자동으로 만드는 실험이에요. 손이 덜 가게 다듬은 뒤 다시 열게요.</p></div>
+</article>
+</div>
+<p class="note">실험실의 것들은 예고 없이 바뀌거나 사라질 수 있어요. © 스튜디오 풍년 · <a href="/">pungnyeon.kr</a></p>
+</main>
+</body></html>
