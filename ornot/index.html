@@ -310,6 +310,17 @@ var TY={
  s:{n:'Spice Lord',nk:'매운맛 지배자',e:'🌶️',c:'#FF5A36',d:'Your tongue was built for gochujang. The redder the plate, the happier you are.',dk:'혀가 고추장 맞춤형. 접시가 빨갈수록 행복해요.'},
  c:{n:'Comfort Cruiser',nk:'든든한 집밥파',e:'🛋️',c:'#16A34A',d:'You eat Korean food the way Koreans do on a Friday night: warm, crunchy, and with friends.',dk:'금요일 밤 한국 사람처럼 먹는 타입. 따뜻하고 바삭하게, 친구랑 같이.'},
  w:{n:'Sweet Tooth',nk:'달달 러버',e:'🍯',c:'#DB2777',d:'Street desserts are your love language. Honey, red beans, and burnt sugar all day.',dk:'길거리 디저트가 최고. 꿀·팥·달고나면 하루 종일 OK.'},
+ sacw:{n:'K-Food Grandmaster',nk:'K-푸드 만렙',e:'👑',c:'#F59E0B',d:'Spicy, weird, cozy or sweet, you love it all. Nothing on a Korean table scares you.',dk:'매운 것도 낯선 것도 집밥도 디저트도 다 좋아하는 올라운더. 한국 밥상에 못 먹는 게 없어요.'},
+ sac:{n:'Fire Explorer',nk:'불맛 탐험가',e:'🔥',c:'#FF5A36',d:'You chase heat and new flavors, then finish with a warm bowl of rice.',dk:'매운맛과 새로운 맛을 쫓다가 따끈한 밥 한 공기로 마무리하는 타입.'},
+ saw:{n:'Sweet-Heat Adventurer',nk:'달매운 모험가',e:'🍢',c:'#E11D48',d:'Chilli rice cakes in one hand, honey hotteok in the other. You love every extreme.',dk:'한 손엔 매운 떡볶이, 한 손엔 꿀 호떡. 극과 극 맛을 다 즐겨요.'},
+ sa:{n:'Fiery Eater',nk:'화끈한 먹방러',e:'🦀',c:'#DC2626',d:'Tears, sweat, and a huge smile. The spicier and wilder, the better.',dk:'눈물 콧물 쏟으면서도 웃는 사람. 맵고 낯설수록 신나요.'},
+ scw:{n:'Sweet & Spicy Homebody',nk:'매콤달콤 집밥러',e:'🍲',c:'#EA580C',d:'Cozy sweater, spicy snack, sweet bun. Comfortable and flavorful.',dk:'포근한 옷 입고 매콤한 간식에 달콤한 빵까지. 편안하고 맛있게 먹어요.'},
+ sc:{n:'Hearty Stew Lover',nk:'얼큰한 집밥파',e:'🥘',c:'#B91C1C',d:'A bubbling red stew and a bowl of rice is your idea of heaven.',dk:'보글보글 얼큰한 찌개에 밥 한 공기면 천국.'},
+ sw:{n:'Spicy-Sweet Addict',nk:'맵단 중독자',e:'🍡',c:'#BE185D',d:'Spicy skewers then sweet potato. You keep switching until the plate is empty.',dk:'매콤한 꼬치 다음엔 달달한 고구마. 접시가 빌 때까지 맵단 반복.'},
+ acw:{n:'Sweet Adventurer',nk:'달달한 모험가',e:'🍭',c:'#9333EA',d:'Backpack on, candy in hand, trying every skewer on the street.',dk:'배낭 메고 달고나 들고 길거리 꼬치를 하나씩 정복해요.'},
+ ac:{n:'Gentle Adventurer',nk:'순한 모험가',e:'🧭',c:'#0D9488',d:'Curious about new foods but you like them warm and mild.',dk:'새로운 음식은 궁금하지만 맵지 않고 따뜻한 쪽이 좋아요.'},
+ aw:{n:'Dessert Explorer',nk:'디저트 탐험가',e:'🔍',c:'#7C3AED',d:'You inspect every new dessert before you dig in. Bingsu, hotteok, you name it.',dk:'새 디저트는 먼저 관찰하고 먹어요. 빙수, 호떡 뭐든 탐험해요.'},
+ cw:{n:'Cozy Snacker',nk:'포근한 간식파',e:'🐟',c:'#CA8A04',d:'Blanket, bungeoppang, and a quiet evening. That is the whole plan.',dk:'담요 덮고 붕어빵 먹는 저녁이면 충분해요.'},
  p:{n:'Careful Taster',nk:'신중한 미식가',e:'🧐',c:'#7C3AED',d:'You said No way to most of the list. Wangnyeon, the scaredy little brother, says: same! Start with the friendly ones below.',dk:'대부분 못 먹는다고 했어요. 겁쟁이 동생 왕년이도 "나도 나도!"래요. 아래 순한 메뉴부터 시작해 봐요.'}
 };
 var SHOP={us:'',kr:''}; // 제휴 링크 자리. {q}에 음식 이름이 들어감
@@ -370,6 +381,8 @@ function answer(y,btn){
 $('yes').onclick=function(){answer(1,this)};$('no').onclick=function(){answer(0,this)};
 function totals(){var o={};R.forEach(function(k){o[F[k].t]=(o[F[k].t]||0)+1});return o}
 function scores(p){var s={s:0,a:0,c:0,w:0};p.forEach(function(k){s[F[k].t]++});return s}
+function typeKey(s){var tot=totals(),n=0,o='';['s','a','c','w'].forEach(function(k){n+=s[k];if(tot[k]&&s[k]/tot[k]>=0.5)o+=k});return n<=3||!o?'p':o}
+function mainAxis(s,key){var tot=totals(),b='c',r=-1;['s','a','c','w'].forEach(function(k){if(key.indexOf(k)>=0&&tot[k]&&s[k]/tot[k]>r){r=s[k]/tot[k];b=k}});return b}
 function topType(s){var tot=totals(),b='a',n=0,r=function(k){return tot[k]?s[k]/tot[k]:-1};['a','s','c','w'].forEach(function(k){n+=s[k];if(r(k)>r(b))b=k});return n<=3?'p':b}
 function nextBites(p,t){
  var out=p.filter(function(k){return F[k].t===t});
@@ -379,12 +392,12 @@ function nextBites(p,t){
 }
 function mapUrl(f){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent((LANG==='ko'?f.ko:f.n)+L('mapQ'))}
 function finish(again){
- if(!again){var s=scores(picks),t=topType(s);last={t:t,s:s,bites:nextBites(picks,t==='p'?'c':t)}}
+ if(!again){var s=scores(picks),t=typeKey(s);last={t:t,s:s,bites:nextBites(picks,mainAxis(s,t))}}
  var Y=TY[last.t],tot=totals();
  var m=['s','a','c','w'].filter(function(k){return tot[k]}).map(function(k){var pct=Math.round(last.s[k]/tot[k]*100);var hh=L('MH')[k][Math.min(9,Math.floor(pct/10))];return '<div><span>'+L('L')[k]+'</span><span class="m"><i style="width:'+pct+'%;background:'+TY[k].c+'"></i></span><b>'+pct+'%</b><small class="mh">'+hh+'</small></div>'}).join('');
  $('res').innerHTML=(MODE==='hard'?'<span class="hc">🔥 '+L('hcT')+'</span>':'')+'<p>'+L('said')(picks.length,R.length)+'</p><div class="emo"><img src="img/type-'+last.t+'.webp" alt="" style="width:200px;height:200px;border-radius:18px;border:3px solid #121212;background:#FEFAF1" onerror="this.replaceWith(document.createTextNode(\''+Y.e+'\'))"></div><div class="t">'+tn(last.t)+'</div><p>'+(LANG==='ko'?Y.dk:Y.d)+'</p><div class="meter">'+m+'</div>';
  var gset=picks.slice(),gh='<h2 style="margin:18px 0 4px;text-align:left">'+L('gridT')+'</h2><p class="gsum" style="text-align:left">'+L('gridS')(gset.length,R.length)+'</p><div class="grid15">'+R.map(function(k){var y=gset.indexOf(k)>=0;return '<div class="'+(y?'':'no')+'"><img src="img/'+k+'.webp" alt="" onerror="this.style.visibility=\'hidden\'"><b>'+(y?'O':'X')+'</b>'+nm(F[k])+'</div>'}).join('')+'</div>';
- var MB={a:'s',s:'a',c:'w',w:'c',p:'c'},MO={a:'p',s:'c',c:'s',w:'a',p:'s'};
+ var AX=['s','a','c','w'],cur=last.t==='p'?'':last.t,key=function(o){return o||'p'},bestK=null,bd=9;AX.forEach(function(k){if(!tot[k])return;var d=Math.abs(last.s[k]/tot[k]-0.5);if(d<bd){bd=d;bestK=k}});var bo=cur.indexOf(bestK)>=0?cur.replace(bestK,''):AX.filter(function(k){return cur.indexOf(k)>=0||k===bestK}).join('');var oo=AX.filter(function(k){return cur.indexOf(k)<0}).join('');var MB={},MO={};MB[last.t]=key(bo);MO[last.t]=key(oo);
  function mc(t,bd,lab,sb){return '<div><img class="bd" src="img/'+bd+'.webp" alt=""><small>'+lab+'</small><img class="ty" src="img/type-'+t+'.webp" alt="" onerror="this.style.display=\'none\'"><b>'+tn(t)+'</b><small>'+sb+'</small></div>'}
  gh+='<h2 style="margin:18px 0 8px;text-align:left">'+L('matchT')+'</h2><div class="match">'+mc(MB[last.t],'badge-match',L('mBest'),L('mBestS'))+mc(MO[last.t],'badge-opp',L('mOpp'),L('mOppS'))+'</div>';
  $('res').innerHTML+=gh;
