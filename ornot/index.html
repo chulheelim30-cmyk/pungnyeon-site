@@ -433,7 +433,7 @@ function draw(){
  $('prog').style.width=(round/R.length*100)+'%';
  $('q').innerHTML='<small>'+(round+1)+' / '+R.length+'</small>'+L('q');
  // 음식 그림: 같은 폴더 img/<키>.webp (없으면 이모지)
- $('card').innerHTML='<div class="food"><div class="pic"><img src="img/'+k+'.webp" alt="" onerror="this.replaceWith(document.createTextNode(\''+f.e+'\'))"></div><b>'+nm(f)+'</b><span class="sub2">'+sub(f)+'</span><span>'+ds(f)+'</span></div>';
+ $('card').innerHTML='<div class="food"><div class="pic"><img src="img/'+k+'.webp" alt="" onerror="if(!this.dataset.r){this.dataset.r=1;var u=this.src;this.src=\'\';this.src=u+\'?r=\'+Date.now()}else this.replaceWith(document.createTextNode(\''+f.e+'\'))"></div><b>'+nm(f)+'</b><span class="sub2">'+sub(f)+'</span><span>'+ds(f)+'</span></div>';
 }
 function answer(y,btn){
  if(busy)return;busy=true;btn.classList.add('chosen');var k=R[round];if(y)picks.push(k);rec('click',{k:k,y:y,m:MODE});
@@ -468,7 +468,7 @@ function finish(again){
  $('dishes').innerHTML=last.bites.map(function(k){
   var f=F[k],shop=f.buy?SHOP[f.buy]:'',b='';
   if(f.buy)b=shop?'<a class="btn y" target="_blank" rel="sponsored noopener" href="'+shop.replace('{q}',encodeURIComponent(f.n))+'">'+L('buy')+'</a>':'<span class="btn off">'+L('soon')+'</span>';
-  return '<div class="dish"><div class="hd"><span class="e"><img src="img/'+k+'.webp" alt="" style="width:52px;height:52px;vertical-align:middle" onerror="this.replaceWith(document.createTextNode(\''+f.e+'\'))"></span><div><b>'+nm(f)+'</b><span class="sub2">'+sub(f)+'</span></div></div><p>'+ds(f)+'</p><div class="go"'+(b?'':' style="grid-template-columns:1fr"')+'><a class="btn" target="_blank" rel="noopener" href="'+mapUrl(f)+'">'+L('near')+'</a>'+b+'</div></div>';
+  return '<div class="dish"><div class="hd"><span class="e"><img src="img/'+k+'.webp" alt="" style="width:52px;height:52px;vertical-align:middle" onerror="if(!this.dataset.r){this.dataset.r=1;var u=this.src;this.src=\'\';this.src=u+\'?r=\'+Date.now()}else this.replaceWith(document.createTextNode(\''+f.e+'\'))"></span><div><b>'+nm(f)+'</b><span class="sub2">'+sub(f)+'</span></div></div><p>'+ds(f)+'</p><div class="go"'+(b?'':' style="grid-template-columns:1fr"')+'><a class="btn" target="_blank" rel="noopener" href="'+mapUrl(f)+'">'+L('near')+'</a>'+b+'</div></div>';
  }).join('');
  $('aff').textContent=(SHOP.us||SHOP.kr)?L('aff'):'';
  if(CFG.sponsor){$('spons').innerHTML=L('spons')+' <a target="_blank" rel="sponsored noopener" href="'+CFG.sponsor.url+'">'+CFG.sponsor.name+'</a>';$('spons').classList.remove('hide')}
