@@ -25,7 +25,7 @@ button,input,textarea,select{font:inherit;color:inherit}
 .wrap{max-width:720px;margin:0 auto;padding:0 16px}
 header{border-bottom:3px solid var(--ink);background:var(--bg);position:sticky;top:0;z-index:20}
 header nav{display:flex;align-items:center;justify-content:space-between;height:60px;gap:8px}
-.logo{display:flex;align-items:baseline;gap:6px;text-decoration:none}
+.logo{display:flex;align-items:baseline;gap:6px;text-decoration:none;white-space:nowrap;flex-shrink:0}
 .logo b{font-size:22px}.logo span{font-size:13px;font-weight:700;color:var(--gray)}
 .rt{display:flex;gap:6px;align-items:center}
 .mb{font-weight:900;font-size:13px;border:3px solid var(--ink);background:#fff;border-radius:99px;height:38px;min-width:64px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;text-decoration:none;white-space:nowrap}
@@ -103,6 +103,14 @@ textarea.in{min-height:140px;resize:vertical}
 .seg button.on{background:var(--ink);color:#fff}
 .whoami{display:flex;justify-content:space-between;align-items:center;font-size:13px;background:var(--soft);border:2px solid var(--ink);border-radius:10px;padding:8px 10px;margin-top:12px}
 .rules li{margin:6px 0 0 18px;font-size:14px}
+.gid{color:#9a9a9a;font-weight:500}
+.fx{display:inline-block;background:var(--blue);color:#fff;border-radius:4px;font-size:10px;font-weight:900;padding:0 4px;margin-left:3px;line-height:1.5;vertical-align:1px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ban{background:var(--lime);border:2px solid var(--ink);border-radius:12px;padding:10px 12px;margin-top:12px;font-size:13px}
+.ban b{display:block;font-size:14px}
+.perk{font-size:13px;margin-top:8px;line-height:1.8}
+.warn{background:var(--lemon);border:2px solid var(--ink);border-radius:10px;padding:8px 10px;font-size:13px;font-weight:700;margin-top:12px}
+#au{max-width:120px;overflow:hidden;text-overflow:ellipsis}
 footer{border-top:3px solid var(--ink);padding:20px 0 28px;font-size:12px;color:var(--gray)}
 footer a{margin-right:10px}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:99px;padding:10px 18px;font-size:14px;font-weight:700;opacity:0;transition:.25s;pointer-events:none;z-index:50;max-width:90vw;text-align:center}
@@ -113,7 +121,7 @@ footer a{margin-right:10px}
 <meta name="google-adsense-account" content="ca-pub-6292017808830647">
 </head>
 <body>
-<header><div class="wrap"><nav><a class="logo d" href="/"><b>풍년</b><span>커뮤니티</span></a><div class="rt"><button class="mb" id="lg" type="button">EN</button><a class="mb" href="/" id="hm">홈</a><a class="mb hot" href="#write" id="wb">글쓰기</a></div></nav></div></header>
+<header><div class="wrap"><nav><a class="logo d" href="/"><b>풍년</b><span>커뮤니티</span></a><div class="rt"><button class="mb" id="lg" type="button">EN</button><a class="mb" href="#connect" id="au">가입 / 로그인</a><a class="mb hot" href="#write" id="wb">글쓰기</a></div></nav></div></header>
 <main><div class="wrap" id="app"></div></main>
 <footer><div class="wrap"><a href="#rules" id="fr">게시판 운영정책</a><a href="/privacy/" id="fp">개인정보처리방침</a><a href="/" id="fh">스튜디오 풍년</a><br><span id="fc">상호 풍년(pungnyeon) · 대표 임철희 · 사업자등록번호 816-02-04365 · 통신판매업 신고 제2026-다산-1012호</span></div></footer>
 <div id="toast"></div>
@@ -135,9 +143,17 @@ var EN={'커뮤니티':'Community','글쓰기':'Write','홈':'Home','같이 만�
 '게시판 운영정책':'Board rules','개인정보처리방침':'Privacy','스튜디오 풍년':'Studio Pungnyeon','같이 지켜 주세요':'Please keep these',
 '올렸어요':'Posted','확인 후 올라가요':'It will go up after review','신고했어요. 3명이 신고하면 바로 숨겨져요':'Reported. 3 reports hide it right away','지웠어요':'Deleted','연결됐어요':'Connected','잠시 후 다시 해 주세요':'Please try again shortly',
 '연결이 끊겼어요. 다시 연결해 주세요':'Disconnected. Please connect again','이 글을 지울까요?':'Delete this post?','이 댓글을 지울까요?':'Delete this comment?','이 글을 신고할까요?':'Report this post?','이 댓글을 신고할까요?':'Report this comment?','방금':'just now','분 전':'m ago','시간 전':'h ago',
-'첫 댓글을 남겨 주세요':'Leave the first comment','글 쓰려면 먼저 연결해 주세요':'Connect first to write','님 의견':"'s idea",'불러오는 중…':'Loading…'};
-var RULES_KO=['욕설·비하·성적인 글, 남을 괴롭히는 글은 지워요.','전화번호·주소·실명 같은 개인정보는 쓰지 마세요. 본인 것도요.','광고·도박·불법 링크는 지우고 계속되면 글쓰기를 막아요.','만 14세 이상만 글과 댓글을 쓸 수 있어요.','3명이 신고하면 글이 바로 숨겨지고, 운영자가 확인해요.','권리 침해 글은 메일로 알려 주시면 확인할 때까지 숨겨 둬요(임시조치).','글은 하루 5개, 댓글은 30개까지 쓸 수 있어요.','이벤트로 돈·상품을 주지 않아요. 대신 반영된 의견엔 이름을 불러 드려요.'];
-var RULES_EN=['Insults, hate, sexual content and harassment are removed.','Do not post phone numbers, addresses or real names — not even your own.','Ads, gambling and illegal links are removed; repeat offenders lose posting rights.','You must be 14 or older to post or comment.','Posts with 3 reports are hidden right away and reviewed by staff.','Email us about rights violations; we hide the post until reviewed.','Up to 5 posts and 30 comments per day.','No cash or prizes for events — we credit your name when we use your idea instead.'];
+'첫 댓글을 남겨 주세요':'Leave the first comment','글 쓰려면 먼저 연결해 주세요':'Connect first to write','님 의견':"'s idea",'불러오는 중…':'Loading…',
+'가입 / 로그인':'Sign up / Log in','가입 / 로그인 →':'Sign up / Log in →','로그인':'Log in','회원가입':'Sign up','가입하기':'Sign up','로그아웃':'Log out','닉네임':'Nickname','비밀번호':'Password','비밀번호 정하기 (4~12자)':'Choose a password (4–12 chars)',
+'게임 랭킹 닉네임이 있으면 그대로 로그인돼요':'Your game ranking nickname works here too','게임 랭킹에서 정한 복구 비밀번호도 그대로 돼요':'Your game ranking recovery password works too',
+'회원가입하면':'Members get','이름 옆 ✔ 표시, 남이 같은 이름을 못 써요':'A ✔ by your name — nobody else can use it','좋아요·신고, 글 하루 5개까지':'Likes, reports, up to 5 posts a day','의견이 반영되면 이름을 불러 드려요':'Your name credited when we use your idea',
+'이메일·전화번호는 받지 않아요. 비밀번호를 잊으면 찾을 수 없으니 꼭 적어 두세요.':"We don't collect email or phone numbers. Write your password down — it can't be recovered.",
+'님으로 로그인 중':' — logged in','로그인됐어요':'Logged in','로그인이 풀렸어요. 다시 로그인해 주세요':'You were logged out. Please log in again','회원':'Member',
+'가입하면 내 이름을 지킬 수 있어요':'Sign up to protect your name','이름 옆 ✔ 표시 · 좋아요 · 의견 반영 때 이름 불러 드려요':'✔ by your name · likes · credited when we use your idea',
+'이름 (비우면 풍년손님)':'Name (blank = Guest)','글 비밀번호 (지울 때)':'Password (to delete)','글 비밀번호를 4자 이상 넣어 주세요':'Enter a password of 4+ characters','글 비밀번호를 넣어 주세요':'Enter the post password',
+'비회원은 하루 3개 · 링크가 들어간 글은 확인 후 올라가요':'Guests: 3 posts a day · Posts with links go up after review','로그인하고 쓰기':'Log in to write','신고했어요. 여러 명이 신고하면 바로 숨겨져요':'Reported. Several reports hide it right away'};
+var RULES_KO=['욕설·비하·성적인 글, 남을 괴롭히는 글은 지워요.','전화번호·주소·실명 같은 개인정보는 쓰지 마세요. 본인 것도요.','광고·도박·불법 링크는 지우고 계속되면 글쓰기를 막아요.','만 14세 이상만 글과 댓글을 쓸 수 있어요.','회원 글은 3명, 비회원 글은 2명이 신고하면 바로 숨겨지고, 운영자가 확인해요.','권리 침해 글은 메일로 알려 주시면 확인할 때까지 숨겨 둬요(임시조치).','회원은 하루 글 5개·댓글 30개, 비회원은 글 3개·댓글 15개까지 쓸 수 있어요.','비회원 글은 글 비밀번호로만 지울 수 있어요. 잊으면 메일로 알려 주세요.','이벤트로 돈·상품을 주지 않아요. 대신 반영된 의견엔 이름을 불러 드려요.'];
+var RULES_EN=['Insults, hate, sexual content and harassment are removed.','Do not post phone numbers, addresses or real names — not even your own.','Ads, gambling and illegal links are removed; repeat offenders lose posting rights.','You must be 14 or older to post or comment.','Member posts are hidden after 3 reports, guest posts after 2, then reviewed by staff.','Email us about rights violations; we hide the post until reviewed.','Members: 5 posts and 30 comments a day. Guests: 3 posts and 15 comments.','Guest posts can only be deleted with their password. Email us if you forget it.','No cash or prizes for events — we credit your name when we use your idea instead.'];
 var TAGS=[['free','자유'],['tip','공략·팁'],['bug','버그·건의'],['brag','내 기록 자랑']],TAGN={free:'자유',tip:'공략·팁',bug:'버그·건의',brag:'내 기록 자랑',notice:'공지'},STN={got:'받았어요',doing:'만드는 중',done:'고쳤어요'};
 var lang='ko',app=document.getElementById('app'),L=window.localStorage;
 function g(k){try{return L.getItem(k)}catch(e){return null}}function s(k,v){try{v===null?L.removeItem(k):L.setItem(k,v)}catch(e){}}
@@ -151,8 +167,12 @@ function toast(m){var e=document.getElementById('toast');e.textContent=m;e.class
 function ago(iso){var d=(Date.now()-new Date(iso).getTime())/60000;if(d<1)return t('방금');if(d<60)return Math.floor(d)+t('분 전');if(d<1440)return Math.floor(d/60)+t('시간 전');var x=new Date(iso);return (x.getMonth()+1)+'.'+x.getDate()}
 function tag(k){return '<span class="chip t-'+k+'">'+esc(t(TAGN[k]||k))+'</span>'}
 function st(k){return k?'<span class="chip s-'+k+'">'+esc(t(STN[k]))+'</span>':''}
-function nick(p){return p.staff?'<b>'+esc(t('운영자'))+'</b> '+esc(p.nick):esc(p.nick)}
-function authFail(r){if(r&&r.auth){me=null;s('pc_auth',null);toast(t('연결이 끊겼어요. 다시 연결해 주세요'));return true}return false}
+function nick(p){if(p.staff)return '<b>'+esc(t('운영자'))+'</b> '+esc(p.nick);if(p.guest)return esc(p.nick)+' <span class="gid">('+esc(p.gid||'')+')</span>';return esc(p.nick)+'<span class="fx" title="'+esc(t('회원'))+'">✔</span>'}
+function authBtn(){var a=document.getElementById('au');a.textContent=me?me.nick:(lang==='en'?'Log in':'가입 / 로그인')}
+function authFail(r){if(r&&r.auth){me=null;s('pc_auth',null);authBtn();toast(t('로그인이 풀렸어요. 다시 로그인해 주세요'));return true}return false}
+function gfields(){return '<div class="row2"><div><label class="f">'+t('이름 (비우면 풍년손님)')+'</label><input class="in" id="gn" maxlength="10" autocomplete="off" value="'+esc(g('pc_gname')||'')+'"></div><div><label class="f">'+t('글 비밀번호 (지울 때)')+'</label><input class="in" id="gp" type="password" maxlength="20" autocomplete="new-password"></div></div>'}
+function gval(e){var n=document.getElementById('gn').value.trim(),p=document.getElementById('gp').value;if(p.length<4){e.textContent=t('글 비밀번호를 4자 이상 넣어 주세요');return null}s('pc_gname',n||null);return {p_dev:dev,p_name:n,p_pw:p}}
+function gdel(kind,id,done){var pw=prompt(t('글 비밀번호를 넣어 주세요'));if(!pw)return;rpc('pung_c_gdelete',{p_dev:dev,p_kind:kind,p_target:id,p_pw:pw}).then(function(r){toast(r.error||t('지웠어요'));if(!r.error)done()}).catch(fail)}
 function fail(){toast(t('잠시 후 다시 해 주세요'))}
 function loading(){app.innerHTML='<p class="sub">'+t('불러오는 중…')+'</p>'}
 
@@ -175,7 +195,7 @@ function boardHTML(b,full){
   ['got','doing','done'].forEach(function(k){var it=(b.items||[]).filter(function(x){return x.status===k});
     h+='<div class="col s-'+k+'"><h3>'+t(STN[k])+' '+(c[k]||0)+'</h3>';
     if(!it.length)h+='<div class="em">'+t('아직 없어요')+'</div>';
-    it.forEach(function(x){h+='<a href="#p/'+x.id+'">'+esc(x.title)+(k==='done'&&!x.staff?'<small>'+esc(x.nick)+t('님 의견')+'</small>':'')+'</a>'});h+='</div>'});
+    it.forEach(function(x){h+='<a href="#p/'+x.id+'">'+esc(x.title)+(k==='done'&&!x.staff&&!x.guest?'<small>'+esc(x.nick)+t('님 의견')+'</small>':'')+'</a>'});h+='</div>'});
   h+='</div><p class="hint">'+t(full?'버그·건의 글을 쓰면 여기 올라와요':'매주 월요일에 답장하고 반영 내용을 올려요')+'</p></div>';return h}
 
 /* ---------- views ---------- */
@@ -207,67 +227,77 @@ function vPost(id){loading();
     if(!p){app.innerHTML='<div class="empty">'+t('없는 글이거나 숨겨진 글이에요')+'</div><a class="lk" href="#board" style="display:block;margin-top:12px">← '+t('목록으로')+'</a>';return}
     var h='<a class="lk" href="#board">← '+t('목록으로')+'</a><div class="card" style="margin-top:12px"><div class="tg" style="display:flex;gap:6px;flex-wrap:wrap">'+tag(p.tag)+st(p.status)+'</div><h1 class="d" style="font-size:22px;margin-top:8px">'+esc(p.title)+'</h1><div class="meta">'+nick(p)+' · '+ago(p.created_at)+'</div>'+
       (p.status_note?'<div class="note">'+esc(p.status_note)+'</div>':'')+'<div class="body">'+esc(p.body)+'</div><div class="acts"><button class="sbtn'+(p.liked?' on':'')+'" id="lk">♥ '+t('좋아요')+' '+p.likes+'</button>'+
-      (p.mine?'<button class="sbtn" id="dl">'+t('지우기')+'</button>':'<button class="sbtn" id="rp">'+t('신고')+'</button>')+'</div></div>';
+      (p.mine?'<button class="sbtn" id="dl">'+t('지우기')+'</button>':(p.guest?'<button class="sbtn" id="gd">'+t('지우기')+'</button>':'')+'<button class="sbtn" id="rp">'+t('신고')+'</button>')+'</div></div>';
     h+='<div class="card"><h2 class="d" style="font-size:16px">'+t('댓글')+' '+p.comment_list.length+'</h2>';
     if(!p.comment_list.length)h+='<p class="hint">'+t('첫 댓글을 남겨 주세요')+'</p>';
-    p.comment_list.forEach(function(c){h+='<div class="cm"><div class="meta">'+nick(c)+' · '+ago(c.created_at)+' · <button class="lk" style="font-size:12px;color:var(--gray)" data-c="'+c.id+'" data-a="'+(c.mine?'del':'rep')+'">'+t(c.mine?'지우기':'신고')+'</button></div><p>'+esc(c.body)+'</p></div>'});
+    function cb(c,a,l){return ' · <button class="lk" style="font-size:12px;color:var(--gray)" data-c="'+c.id+'" data-a="'+a+'">'+t(l)+'</button>'}
+    p.comment_list.forEach(function(c){h+='<div class="cm"><div class="meta">'+nick(c)+' · '+ago(c.created_at)+(c.mine?cb(c,'del','지우기'):(c.guest?cb(c,'gdel','지우기'):'')+cb(c,'rep','신고'))+'</div><p>'+esc(c.body)+'</p></div>'});
     h+='<div id="cf"></div></div>';app.innerHTML=h;
+    var gd=document.getElementById('gd');if(gd)gd.onclick=function(){gdel('post',p.id,function(){location.hash='#board'})};
     document.getElementById('lk').onclick=function(){need(function(){rpc('pung_c_like',{p_id:me.id,p_secret:me.secret,p_post:p.id}).then(function(r){if(authFail(r))return;if(r.error)return toast(r.error);var b=document.getElementById('lk');b.className='sbtn'+(r.liked?' on':'');b.textContent='♥ '+t('좋아요')+' '+r.likes}).catch(fail)})};
     var dl=document.getElementById('dl'),rp=document.getElementById('rp');
     if(dl)dl.onclick=function(){if(!confirm(t('이 글을 지울까요?')))return;rpc('pung_c_delete',{p_id:me.id,p_secret:me.secret,p_kind:'post',p_target:p.id}).then(function(r){if(authFail(r))return;toast(r.error||t('지웠어요'));location.hash='#board'}).catch(fail)};
-    if(rp)rp.onclick=function(){need(function(){if(!confirm(t('이 글을 신고할까요?')))return;rpc('pung_c_report',{p_id:me.id,p_secret:me.secret,p_kind:'post',p_target:p.id}).then(function(r){if(authFail(r))return;toast(r.error||t('신고했어요. 3명이 신고하면 바로 숨겨져요'))}).catch(fail)})};
-    app.querySelectorAll('[data-c]').forEach(function(b){b.onclick=function(){var del=b.dataset.a==='del';need(function(){if(!confirm(t(del?'이 댓글을 지울까요?':'이 댓글을 신고할까요?')))return;
-      rpc(del?'pung_c_delete':'pung_c_report',{p_id:me.id,p_secret:me.secret,p_kind:'comment',p_target:+b.dataset.c}).then(function(r){if(authFail(r))return;toast(r.error||t(del?'지웠어요':'신고했어요. 3명이 신고하면 바로 숨겨져요'));if(del)vPost(id)}).catch(fail)})}});
+    if(rp)rp.onclick=function(){need(function(){if(!confirm(t('이 글을 신고할까요?')))return;rpc('pung_c_report',{p_id:me.id,p_secret:me.secret,p_kind:'post',p_target:p.id}).then(function(r){if(authFail(r))return;toast(r.error||t('신고했어요. 여러 명이 신고하면 바로 숨겨져요'))}).catch(fail)})};
+    app.querySelectorAll('[data-c]').forEach(function(b){b.onclick=function(){if(b.dataset.a==='gdel')return gdel('comment',+b.dataset.c,function(){vPost(id)});var del=b.dataset.a==='del';need(function(){if(!confirm(t(del?'이 댓글을 지울까요?':'이 댓글을 신고할까요?')))return;
+      rpc(del?'pung_c_delete':'pung_c_report',{p_id:me.id,p_secret:me.secret,p_kind:'comment',p_target:+b.dataset.c}).then(function(r){if(authFail(r))return;toast(r.error||t(del?'지웠어요':'신고했어요. 여러 명이 신고하면 바로 숨겨져요'));if(del)vPost(id)}).catch(fail)})}});
     var cf=document.getElementById('cf');
-    if(!me){cf.innerHTML='<button class="sbtn" style="margin-top:12px" id="cc">'+t('댓글 쓰기')+'</button>';document.getElementById('cc').onclick=function(){need(function(){vPost(id)})};return}
-    cf.innerHTML='<label class="f">'+t('댓글 쓰기')+'</label><textarea class="in" id="ct" maxlength="500" style="min-height:80px"></textarea>'+age()+'<div class="err" id="ce"></div><button class="go" id="cs">'+t('댓글 올리기')+'</button>';
-    document.getElementById('cs').onclick=function(){var b=this,e=document.getElementById('ce'),a=document.getElementById('ag');if(!a.checked){e.textContent=t('만 14세 이상이에요')+' ✔';return}s('pc_14','1');b.disabled=true;
-      rpc('pung_c_comment',{p_id:me.id,p_secret:me.secret,p_post:p.id,p_body:document.getElementById('ct').value,p_age14:true}).then(function(r){b.disabled=false;if(authFail(r))return vPost(id);if(r.error){e.textContent=r.error;return}toast(t(r.pending?'확인 후 올라가요':'올렸어요'));vPost(id)}).catch(function(){b.disabled=false;fail()})}
+    cf.innerHTML='<label class="f">'+t('댓글 쓰기')+'</label>'+(me?'':gfields())+'<textarea class="in" id="ct" maxlength="500" style="min-height:80px;margin-top:8px"></textarea>'+age()+'<div class="err" id="ce"></div><button class="go" id="cs">'+t('댓글 올리기')+'</button>'+(me?'':'<p class="hint"><a href="#connect">'+t('로그인하고 쓰기')+'</a></p>');
+    document.getElementById('cs').onclick=function(){var b=this,e=document.getElementById('ce'),a=document.getElementById('ag');if(!a.checked){e.textContent=t('만 14세 이상이에요')+' ✔';return}
+      var gv=null;if(!me){gv=gval(e);if(!gv)return}s('pc_14','1');b.disabled=true;var body=document.getElementById('ct').value;
+      (me?rpc('pung_c_comment',{p_id:me.id,p_secret:me.secret,p_post:p.id,p_body:body,p_age14:true}):rpc('pung_c_gcomment',Object.assign(gv,{p_post:p.id,p_body:body,p_age14:true}))).then(function(r){b.disabled=false;if(authFail(r))return vPost(id);if(r.error){e.textContent=r.error;return}toast(t(r.pending?'확인 후 올라가요':'올렸어요'));vPost(id)}).catch(function(){b.disabled=false;fail()})}
   }).catch(fail)}
 function age(){return '<label class="ck"><input type="checkbox" id="ag"'+(g('pc_14')?' checked':'')+'>'+t('만 14세 이상이에요')+'</label>'}
 
-/* ---------- connect ---------- */
-var after=null;
-function need(fn){if(me)return fn();after=fn;vConnect()}
+/* ---------- connect (가입 / 로그인) ---------- */
+var back=null;
+function need(fn){if(me)return fn();back=location.hash||'#';location.hash='#connect'}
+function perks(){return '<div class="card"><b>'+t('회원가입하면')+'</b><div class="perk">✔ '+t('이름 옆 ✔ 표시, 남이 같은 이름을 못 써요')+'<br>✔ '+t('좋아요·신고, 글 하루 5개까지')+'<br>✔ '+t('의견이 반영되면 이름을 불러 드려요')+'</div><div class="warn">'+t('이메일·전화번호는 받지 않아요. 비밀번호를 잊으면 찾을 수 없으니 꼭 적어 두세요.')+'</div></div>'}
 function vConnect(mode){mode=mode||'have';
-  app.innerHTML='<div class="card conn"><h1 class="d" style="font-size:20px">'+t('게임에서 쓰던 닉네임으로 이어서 써요')+'</h1><div class="seg"><button data-m="have"'+(mode==='have'?' class="on"':'')+'>'+t('게임 닉네임 있어요')+'</button><button data-m="new"'+(mode==='new'?' class="on"':'')+'>'+t('처음이에요')+'</button></div>'+
-    '<label class="f">'+t(mode==='have'?'랭킹 닉네임':'닉네임 (2~10자)')+'</label><input class="in" id="nk" maxlength="10" autocomplete="nickname">'+
-    '<label class="f">'+t(mode==='have'?'복구 비밀번호':'복구 비밀번호 정하기 (4~12자)')+'</label><input class="in" id="pn" type="password" maxlength="12" autocomplete="'+(mode==='have'?'current-password':'new-password')+'">'+
-    '<p class="hint">'+t(mode==='have'?'게임 랭킹 설정에서 정한 복구 비밀번호예요':'다른 기기에서도 이 닉네임으로 쓰려면 꼭 기억해 두세요')+'</p><div class="err" id="ce"></div><button class="go" id="go">'+t(mode==='have'?'연결하기':'만들고 연결하기')+'</button></div>';
+  if(me){app.innerHTML='<h1 class="d" style="font-size:24px">'+t('가입 / 로그인')+'</h1><div class="whoami"><span><b>'+esc(me.nick)+'</b><span class="fx">✔</span>'+t('님으로 로그인 중')+'</span><button class="lk" id="lo">'+t('로그아웃')+'</button></div><a class="go" href="#write" style="text-align:center;text-decoration:none">'+t('글쓰기')+'</a>';
+    document.getElementById('lo').onclick=function(){me=null;s('pc_auth',null);authBtn();vConnect()};return}
+  app.innerHTML='<h1 class="d" style="font-size:24px">'+t('가입 / 로그인')+'</h1><p class="sub">'+t('게임 랭킹 닉네임이 있으면 그대로 로그인돼요')+'</p><div class="card conn" style="margin-top:12px"><div class="seg" style="margin-top:0"><button data-m="have"'+(mode==='have'?' class="on"':'')+'>'+t('로그인')+'</button><button data-m="new"'+(mode==='new'?' class="on"':'')+'>'+t('회원가입')+'</button></div>'+
+    '<label class="f">'+t(mode==='have'?'닉네임':'닉네임 (2~10자)')+'</label><input class="in" id="nk" maxlength="10" autocomplete="username">'+
+    '<label class="f">'+t(mode==='have'?'비밀번호':'비밀번호 정하기 (4~12자)')+'</label><input class="in" id="pn" type="password" maxlength="12" autocomplete="'+(mode==='have'?'current-password':'new-password')+'">'+
+    '<p class="hint">'+t(mode==='have'?'게임 랭킹에서 정한 복구 비밀번호도 그대로 돼요':'다른 기기에서도 이 닉네임으로 쓰려면 꼭 기억해 두세요')+'</p><div class="err" id="ce"></div><button class="go" id="go">'+t(mode==='have'?'로그인':'가입하기')+'</button></div>'+perks();
   app.querySelectorAll('.seg button').forEach(function(b){b.onclick=function(){vConnect(b.dataset.m)}});
   document.getElementById('go').onclick=function(){var b=this,e=document.getElementById('ce'),n=document.getElementById('nk').value.trim(),pin=document.getElementById('pn').value;
-    if(n.length<2){e.textContent=t(mode==='have'?'랭킹 닉네임':'닉네임 (2~10자)');return}if(pin.length<4){e.textContent=t('복구 비밀번호 정하기 (4~12자)');return}
+    if(n.length<2){e.textContent=t(mode==='have'?'닉네임':'닉네임 (2~10자)');return}if(pin.length<4){e.textContent=t('비밀번호 정하기 (4~12자)');return}
     var sec=rnd(24);b.disabled=true;
     rpc(mode==='have'?'pung_recover':'pung_register',{p_secret:sec,p_nick:n,p_pin:pin}).then(function(r){b.disabled=false;if(r.error){e.textContent=r.error;return}
-      me={id:r.id,secret:sec,nick:r.nickname};s('pc_auth',JSON.stringify(me));toast(t('연결됐어요'));var f=after;after=null;if(f)f();else route()}).catch(function(){b.disabled=false;fail()})}}
+      me={id:r.id,secret:sec,nick:r.nickname};s('pc_auth',JSON.stringify(me));authBtn();toast(t('로그인됐어요'));var bk=back;back=null;location.hash=bk||'#write'}).catch(function(){b.disabled=false;fail()})}}
 
-/* ---------- write ---------- */
+/* ---------- write (회원 / 비회원) ---------- */
 var wtag='bug';
-function vWrite(){if(!me){after=vWrite;return vConnect()}
-  var h='<h1 class="d" style="font-size:24px">'+t('글쓰기')+'</h1><div class="whoami"><span><b>'+esc(me.nick)+'</b>'+t('님으로 쓰는 중')+'</span><button class="lk" id="lo">'+t('연결 끊기')+'</button></div><label class="f">'+t('말머리')+'</label><div class="tagpick">';
+function vWrite(){
+  var h='<h1 class="d" style="font-size:24px">'+t('글쓰기')+'</h1>';
+  if(me)h+='<div class="whoami"><span><b>'+esc(me.nick)+'</b><span class="fx">✔</span>'+t('님으로 쓰는 중')+'</span><button class="lk" id="lo">'+t('로그아웃')+'</button></div>';
+  else h+='<div class="ban"><b>'+t('가입하면 내 이름을 지킬 수 있어요')+'</b>'+t('이름 옆 ✔ 표시 · 좋아요 · 의견 반영 때 이름 불러 드려요')+' <a class="lk" href="#connect">'+t('가입 / 로그인 →')+'</a></div>'+gfields();
+  h+='<label class="f">'+t('말머리')+'</label><div class="tagpick">';
   TAGS.forEach(function(x){h+='<button class="chip '+(wtag===x[0]?'t-'+x[0]+' on':'')+'" data-t="'+x[0]+'">'+t(x[1])+'</button>'});
   h+='</div><label class="f">'+t('제목')+'</label><input class="in" id="tt" maxlength="60" placeholder="'+esc(t('한 줄로 적어 주세요'))+'"><label class="f">'+t('내용')+'</label><textarea class="in" id="bd" maxlength="2000" placeholder="'+esc(t('게임 이름, 어떤 화면이었는지 적어 주면 빨리 고칠 수 있어요'))+'"></textarea>'+age()+
-    '<p class="hint">'+t('링크가 들어간 글은 확인 후 올라가요 · 하루 5개까지')+' · <a href="#rules">'+t('게시판 운영정책')+'</a></p><div class="err" id="ce"></div><button class="go" id="go">'+t('올리기')+'</button>';
+    '<p class="hint">'+t(me?'링크가 들어간 글은 확인 후 올라가요 · 하루 5개까지':'비회원은 하루 3개 · 링크가 들어간 글은 확인 후 올라가요')+' · <a href="#rules">'+t('게시판 운영정책')+'</a></p><div class="err" id="ce"></div><button class="go" id="go">'+t('올리기')+'</button>';
   app.innerHTML=h;
-  app.querySelectorAll('.tagpick button').forEach(function(b){b.onclick=function(){var tt=document.getElementById('tt').value,bd=document.getElementById('bd').value;wtag=b.dataset.t;vWrite();document.getElementById('tt').value=tt;document.getElementById('bd').value=bd}});
-  document.getElementById('lo').onclick=function(){me=null;s('pc_auth',null);location.hash='';route()};
-  document.getElementById('go').onclick=function(){var b=this,e=document.getElementById('ce');if(!document.getElementById('ag').checked){e.textContent=t('만 14세 이상이에요')+' ✔';return}s('pc_14','1');b.disabled=true;
-    rpc('pung_c_write',{p_id:me.id,p_secret:me.secret,p_tag:wtag,p_title:document.getElementById('tt').value,p_body:document.getElementById('bd').value,p_age14:true}).then(function(r){b.disabled=false;if(authFail(r))return vConnect();if(r.error){e.textContent=r.error;return}
+  app.querySelectorAll('.tagpick button').forEach(function(b){b.onclick=function(){var keep={};['tt','bd','gn','gp'].forEach(function(k){var x=document.getElementById(k);if(x)keep[k]=x.value});wtag=b.dataset.t;vWrite();Object.keys(keep).forEach(function(k){var x=document.getElementById(k);if(x)x.value=keep[k]})}});
+  var lo=document.getElementById('lo');if(lo)lo.onclick=function(){me=null;s('pc_auth',null);authBtn();vWrite()};
+  document.getElementById('go').onclick=function(){var b=this,e=document.getElementById('ce');if(!document.getElementById('ag').checked){e.textContent=t('만 14세 이상이에요')+' ✔';return}
+    var gv=null;if(!me){gv=gval(e);if(!gv)return}s('pc_14','1');b.disabled=true;
+    var a={p_tag:wtag,p_title:document.getElementById('tt').value,p_body:document.getElementById('bd').value,p_age14:true};
+    (me?rpc('pung_c_write',Object.assign({p_id:me.id,p_secret:me.secret},a)):rpc('pung_c_gwrite',Object.assign(gv,a))).then(function(r){b.disabled=false;if(authFail(r))return vWrite();if(r.error){e.textContent=r.error;return}
       if(r.pending){toast(t('확인 후 올라가요'));location.hash='#board'}else{toast(t('올렸어요'));location.hash='#p/'+r.id}}).catch(function(){b.disabled=false;fail()})}}
 function vRules(){var R=lang==='en'?RULES_EN:RULES_KO;app.innerHTML='<h1 class="d" style="font-size:24px">'+t('게시판 운영정책')+'</h1><p class="sub">'+t('같이 지켜 주세요')+'</p><div class="card" style="margin-top:14px"><ol class="rules">'+R.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ol><p class="hint">'+(lang==='en'?'Contact':'문의')+': <a href="/#contact">pungnyeon.kr</a></p></div>'}
 
 function route(){var h=location.hash.replace(/^#/,'');window.scrollTo(0,0);
-  document.getElementById('wb').style.display=h==='write'?'none':'';
+  document.getElementById('wb').style.display=h==='write'?'none':'';authBtn();
   if(h==='board')return vBoard();if(h==='fix')return vFix();if(h==='vote')return vVote();if(h==='write')return vWrite();if(h==='rules')return vRules();if(h==='connect')return vConnect();
   var m=h.match(/^p\/(\d+)$/);if(m)return vPost(m[1]);vHome()}
 function chrome(){document.documentElement.lang=lang;document.title=lang==='en'?'Community | Studio Pungnyeon':'커뮤니티 | 스튜디오 풍년';
   document.getElementById('lg').textContent=lang==='en'?'KO':'EN';
-  [['wb','글쓰기'],['hm','홈'],['fr','게시판 운영정책'],['fp','개인정보처리방침'],['fh','스튜디오 풍년']].forEach(function(x){document.getElementById(x[0]).textContent=t(x[1])});
+  [['wb','글쓰기'],['fr','게시판 운영정책'],['fp','개인정보처리방침'],['fh','스튜디오 풍년']].forEach(function(x){document.getElementById(x[0]).textContent=t(x[1])});
   document.querySelector('.logo span').textContent=t('커뮤니티')}
 document.getElementById('lg').onclick=function(){lang=lang==='ko'?'en':'ko';s('pl',lang);chrome();route()};
 var q=new URLSearchParams(location.search).get('lang'),sv=g('pl');if(q==='ko'||q==='en')sv=q;lang=sv==='en'?'en':(sv==='ko'?'ko':((navigator.language||'ko').slice(0,2)==='ko'?'ko':'en'));
 chrome();window.addEventListener('hashchange',route);route();
-if(me)rpc('pung_c_me',{p_id:me.id,p_secret:me.secret}).then(function(r){if(r.error){me=null;s('pc_auth',null)}else if(r.nickname!==me.nick){me.nick=r.nickname;s('pc_auth',JSON.stringify(me))}}).catch(function(){});
+if(me)rpc('pung_c_me',{p_id:me.id,p_secret:me.secret}).then(function(r){if(r.error){me=null;s('pc_auth',null)}else if(r.nickname!==me.nick){me.nick=r.nickname;s('pc_auth',JSON.stringify(me))}authBtn();}).catch(function(){});
 })();
 </script>
 <script>
