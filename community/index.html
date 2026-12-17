@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>커뮤니티 | 스튜디오 풍년</title>
+<meta name="description" content="풍년 게임 이야기, 공략, 버그·건의를 나누는 곳. 의견이 어디까지 반영됐는지, 다음에 뭘 만들지 같이 정해요.">
+<meta property="og:title" content="풍년 커뮤니티 — 같이 만드는 풍년">
+<meta property="og:description" content="의견 주시면 진짜로 고쳐요. 게시판·의견 반영 보드·다음에 뭐 만들까 투표.">
+<meta property="og:image" content="https://pungnyeon.kr/img/og.jpg">
+<meta property="og:url" content="https://pungnyeon.kr/community/">
+<link rel="canonical" href="https://pungnyeon.kr/community/">
+<link rel="icon" href="/favicon.svg">
+<link rel="icon" href="/img/favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<style>
+@font-face{font-family:'Paperlogy';src:url(/fonts/Paperlogy-8ExtraBold.woff2) format('woff2');font-weight:800;font-display:swap}
+:root{--bg:#FFFDF7;--ink:#121212;--coral:#FF5A36;--blue:#2563EB;--lemon:#FACC15;--lime:#D9F99D;--soft:#F3EFE3;--gray:#6B6B6B}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{word-break:keep-all;overflow-wrap:anywhere;background:var(--bg);color:var(--ink);font-family:Pretendard,'Noto Sans KR',sans-serif;line-height:1.6;font-size:16px}
+a{color:inherit}
+button,input,textarea,select{font:inherit;color:inherit}
+.d{font-family:Paperlogy,Pretendard,'Noto Sans KR',sans-serif;font-weight:800;letter-spacing:-.01em;line-height:1.2}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+header{border-bottom:3px solid var(--ink);background:var(--bg);position:sticky;top:0;z-index:20}
+header nav{display:flex;align-items:center;justify-content:space-between;height:60px;gap:8px}
+.logo{display:flex;align-items:baseline;gap:6px;text-decoration:none}
+.logo b{font-size:22px}.logo span{font-size:13px;font-weight:700;color:var(--gray)}
+.rt{display:flex;gap:6px;align-items:center}
+.mb{font-weight:900;font-size:13px;border:3px solid var(--ink);background:#fff;border-radius:99px;height:38px;min-width:64px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;text-decoration:none;white-space:nowrap}
+.mb.hot{background:var(--coral);color:#fff;box-shadow:3px 3px 0 var(--ink)}
+main{padding:20px 0 64px}
+.card{border:3px solid var(--ink);border-radius:16px;background:#fff;padding:14px;box-shadow:4px 4px 0 var(--ink)}
+.card+.card,.stack>*+*{margin-top:16px}
+.kick{font-size:12px;font-weight:800;color:var(--gray)}
+h1.d{font-size:28px;margin-bottom:4px}
+.sub{color:var(--gray);font-size:14px}
+.chip{display:inline-flex;align-items:center;border:2px solid var(--ink);border-radius:99px;padding:1px 9px;font-size:11px;font-weight:800;white-space:nowrap;background:#fff;line-height:1.6}
+.t-free{background:var(--lime)}.t-tip{background:var(--blue);color:#fff}.t-bug{background:var(--coral);color:#fff}.t-brag{background:var(--lemon)}.t-notice{background:var(--ink);color:#fff}
+.s-got{background:var(--soft)}.s-doing{background:var(--lemon)}.s-done{background:var(--lime)}
+/* vote */
+.vote{background:var(--lemon)}
+.vote h2{font-size:20px;margin:2px 0 10px}
+.opt{position:relative;display:flex;justify-content:space-between;align-items:center;width:100%;border:2px solid var(--ink);border-radius:10px;background:#fff;height:42px;padding:0 12px;margin-top:8px;overflow:hidden;cursor:pointer;font-weight:800;font-size:14px;text-align:left}
+.opt i{position:absolute;left:0;top:0;bottom:0;background:var(--lime);transition:width .4s}
+.opt.me i{background:var(--coral)}
+.opt span{position:relative}
+.opt[disabled]{cursor:default}
+.vnote{font-size:12px;margin-top:8px}
+/* board */
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.col{border:2px solid var(--ink);border-radius:10px;padding:8px}
+.col h3{font-size:12px;font-weight:900;margin-bottom:6px}
+.col a{display:block;background:#fff;border:1.5px solid var(--ink);border-radius:6px;padding:5px 6px;font-size:11.5px;font-weight:600;line-height:1.35;text-decoration:none;margin-top:6px}
+.col .em{font-size:11px;color:var(--gray)}
+.col a small{display:block;font-weight:500;color:var(--gray);font-size:10.5px}
+/* list */
+.lh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.lh h2{font-size:18px}
+.lk{font-size:13px;font-weight:800;color:var(--blue);text-decoration:none;background:none;border:0;cursor:pointer}
+.line{display:flex;gap:8px;align-items:center;padding:7px 0;border-top:1px dashed #d8d2c2;text-decoration:none}
+.line:first-of-type{border-top:0}
+.line b{font-weight:600;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;border:3px solid var(--ink);border-radius:12px;background:#fff;padding:4px}
+.tabs a{text-align:center;text-decoration:none;border-radius:8px;padding:7px 0;font-size:14px;font-weight:600;border:2px solid transparent}
+.tabs a.on{background:var(--lemon);border-color:var(--ink);font-weight:900}
+.flt{display:flex;gap:6px;overflow-x:auto;padding:12px 0 2px;scrollbar-width:none}
+.flt::-webkit-scrollbar{display:none}
+.flt button{cursor:pointer;font-size:12px;padding:3px 11px}
+.flt button.on{background:var(--ink);color:#fff}
+.post{display:block;text-decoration:none;border:2px solid var(--ink);border-radius:12px;background:#fff;padding:12px;margin-top:12px}
+.post.pin{background:var(--soft);border-width:3px}
+.post .tg{display:flex;gap:6px;flex-wrap:wrap}
+.post h3{font-size:15px;font-weight:800;margin:6px 0 2px;line-height:1.4}
+.meta{font-size:12px;color:var(--gray)}
+.empty{border:2px dashed #cfc8b6;border-radius:12px;padding:22px 14px;text-align:center;color:var(--gray);font-size:14px;margin-top:12px}
+.more{display:block;margin:16px auto 0}
+/* detail */
+.body{white-space:pre-wrap;font-size:15px;margin:12px 0}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.sbtn{border:2px solid var(--ink);border-radius:99px;background:#fff;padding:4px 12px;font-size:13px;font-weight:800;cursor:pointer}
+.sbtn.on{background:var(--coral);color:#fff}
+.cm{border-top:1px dashed #d8d2c2;padding:10px 0}
+.cm p{white-space:pre-wrap;font-size:14px}
+.note{background:var(--lime);border:2px solid var(--ink);border-radius:10px;padding:8px 10px;font-size:13px;font-weight:700;margin-top:10px}
+/* forms */
+label.f{display:block;font-size:12px;font-weight:800;margin-top:12px}
+.in{display:block;width:100%;border:2px solid var(--ink);border-radius:10px;background:#fff;padding:10px 12px;font-size:16px;margin-top:4px}
+textarea.in{min-height:140px;resize:vertical}
+.tagpick{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.tagpick button{font-size:14px;padding:6px 14px;border-width:3px;cursor:pointer}
+.tagpick button.on.t-x{background:var(--ink);color:#fff}
+.ck{display:flex;gap:8px;align-items:center;margin-top:14px;font-size:14px;font-weight:600}
+.ck input{width:18px;height:18px;accent-color:var(--coral)}
+.go{display:block;width:100%;border:3px solid var(--ink);border-radius:99px;background:var(--coral);color:#fff;font-weight:900;font-size:16px;padding:13px;margin-top:16px;cursor:pointer;box-shadow:4px 4px 0 var(--ink)}
+.go[disabled]{opacity:.6;cursor:wait}
+.hint{font-size:12px;color:var(--gray);margin-top:8px}
+.err{color:#c2410c;font-size:13px;font-weight:700;margin-top:8px;min-height:1em}
+.conn{background:var(--lime)}
+.seg{display:flex;gap:6px;margin-top:10px}
+.seg button{flex:1;border:2px solid var(--ink);border-radius:10px;background:#fff;padding:7px;font-weight:800;font-size:13px;cursor:pointer}
+.seg button.on{background:var(--ink);color:#fff}
+.whoami{display:flex;justify-content:space-between;align-items:center;font-size:13px;background:var(--soft);border:2px solid var(--ink);border-radius:10px;padding:8px 10px;margin-top:12px}
+.rules li{margin:6px 0 0 18px;font-size:14px}
+footer{border-top:3px solid var(--ink);padding:20px 0 28px;font-size:12px;color:var(--gray)}
+footer a{margin-right:10px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:99px;padding:10px 18px;font-size:14px;font-weight:700;opacity:0;transition:.25s;pointer-events:none;z-index:50;max-width:90vw;text-align:center}
+#toast.on{opacity:1}
+@media(min-width:760px){h1.d{font-size:34px}}
+@media(max-width:380px){.mb{min-width:0;padding:0 10px;font-size:12px;height:34px}.logo span{display:none}}
+</style>
+<meta name="google-adsense-account" content="ca-pub-6292017808830647">
+</head>
+<body>
+<header><div class="wrap"><nav><a class="logo d" href="/"><b>풍년</b><span>커뮤니티</span></a><div class="rt"><button class="mb" id="lg" type="button">EN</button><a class="mb" href="/" id="hm">홈</a><a class="mb hot" href="#write" id="wb">글쓰기</a></div></nav></div></header>
+<main><div class="wrap" id="app"></div></main>
+<footer><div class="wrap"><a href="#rules" id="fr">게시판 운영정책</a><a href="/privacy/" id="fp">개인정보처리방침</a><a href="/" id="fh">스튜디오 풍년</a><br><span id="fc">상호 풍년(pungnyeon) · 대표 임철희 · 사업자등록번호 816-02-04365 · 통신판매업 신고 제2026-다산-1012호</span></div></footer>
+<div id="toast"></div>
+<script>
+(function(){
+var SB='https://guwnuaeainixryxdxids.supabase.co',KEY='sb_publishable_hv3vbXs_oAme0P-Dbcus2Q_1p5u90SN';
+var EN={'커뮤니티':'Community','글쓰기':'Write','홈':'Home','같이 만드는 풍년':'Building Pungnyeon together','의견 주시면 진짜로 고쳐요. 매주 월요일에 답장해요.':'Tell us and we really fix it. Replies every Monday.',
+'다음에 뭐 만들까 · 투표':'What should we make next · Poll','한 사람 한 번':'One vote each','명 참여':' votes','마감':'closes','투표가 끝났어요':'Poll closed','다음 투표를 준비하고 있어요':'Next poll coming soon',
+'의견 반영 보드':'Feedback board','여러분 의견, 여기까지 왔어요':'Where your ideas are now','받았어요':'Got it','만드는 중':'Working on it','고쳤어요':'Fixed',
+'아직 없어요':'Nothing yet','매주 월요일에 답장하고 반영 내용을 올려요':'We reply and post what changed every Monday','버그·건의 글을 쓰면 여기 올라와요':'Bug & idea posts show up here',
+'자유게시판':'Board','전체 보기 →':'See all →','게시판':'Board','투표':'Poll','전체':'All','자유':'Chat','공략·팁':'Tips','버그·건의':'Bugs & ideas','내 기록 자랑':'Show off','공지':'Notice','고정':'Pinned','운영자':'Staff',
+'아직 글이 없어요. 첫 글을 남겨 주세요!':'No posts yet. Be the first!','더 보기':'More','댓글':'Comments','좋아요':'Likes','신고':'Report','지우기':'Delete','목록으로':'Back to list',
+'댓글 쓰기':'Write a comment','댓글 올리기':'Post comment','없는 글이거나 숨겨진 글이에요':'This post was removed or hidden',
+'게임에서 쓰던 닉네임으로 이어서 써요':'Continue with your game nickname','처음이에요':"I'm new",'게임 닉네임 있어요':'I have a game nickname','랭킹 닉네임':'Ranking nickname','닉네임 (2~10자)':'Nickname (2–10 chars)',
+'복구 비밀번호':'Recovery password','복구 비밀번호 정하기 (4~12자)':'Set a recovery password (4–12 chars)','게임 랭킹 설정에서 정한 복구 비밀번호예요':'The recovery password you set in game ranking settings',
+'다른 기기에서도 이 닉네임으로 쓰려면 꼭 기억해 두세요':'Remember it to use this nickname on other devices','연결하기':'Connect','만들고 연결하기':'Create & connect','연결 끊기':'Disconnect',
+'말머리':'Topic','제목':'Title','내용':'Content','한 줄로 적어 주세요':'One line, please','게임 이름, 어떤 화면이었는지 적어 주면 빨리 고칠 수 있어요':'Tell us the game and the screen — it helps us fix it fast',
+'만 14세 이상이에요':"I'm 14 or older",'링크가 들어간 글은 확인 후 올라가요 · 하루 5개까지':'Posts with links go up after review · 5 per day','올리기':'Post','님으로 쓰는 중':' — writing as',
+'게시판 운영정책':'Board rules','개인정보처리방침':'Privacy','스튜디오 풍년':'Studio Pungnyeon','같이 지켜 주세요':'Please keep these',
+'올렸어요':'Posted','확인 후 올라가요':'It will go up after review','신고했어요. 3명이 신고하면 바로 숨겨져요':'Reported. 3 reports hide it right away','지웠어요':'Deleted','연결됐어요':'Connected','잠시 후 다시 해 주세요':'Please try again shortly',
+'연결이 끊겼어요. 다시 연결해 주세요':'Disconnected. Please connect again','이 글을 지울까요?':'Delete this post?','이 댓글을 지울까요?':'Delete this comment?','이 글을 신고할까요?':'Report this post?','이 댓글을 신고할까요?':'Report this comment?','방금':'just now','분 전':'m ago','시간 전':'h ago',
+'첫 댓글을 남겨 주세요':'Leave the first comment','글 쓰려면 먼저 연결해 주세요':'Connect first to write','님 의견':"'s idea",'불러오는 중…':'Loading…'};
+var RULES_KO=['욕설·비하·성적인 글, 남을 괴롭히는 글은 지워요.','전화번호·주소·실명 같은 개인정보는 쓰지 마세요. 본인 것도요.','광고·도박·불법 링크는 지우고 계속되면 글쓰기를 막아요.','만 14세 이상만 글과 댓글을 쓸 수 있어요.','3명이 신고하면 글이 바로 숨겨지고, 운영자가 확인해요.','권리 침해 글은 메일로 알려 주시면 확인할 때까지 숨겨 둬요(임시조치).','글은 하루 5개, 댓글은 30개까지 쓸 수 있어요.','이벤트로 돈·상품을 주지 않아요. 대신 반영된 의견엔 이름을 불러 드려요.'];
+var RULES_EN=['Insults, hate, sexual content and harassment are removed.','Do not post phone numbers, addresses or real names — not even your own.','Ads, gambling and illegal links are removed; repeat offenders lose posting rights.','You must be 14 or older to post or comment.','Posts with 3 reports are hidden right away and reviewed by staff.','Email us about rights violations; we hide the post until reviewed.','Up to 5 posts and 30 comments per day.','No cash or prizes for events — we credit your name when we use your idea instead.'];
+var TAGS=[['free','자유'],['tip','공략·팁'],['bug','버그·건의'],['brag','내 기록 자랑']],TAGN={free:'자유',tip:'공략·팁',bug:'버그·건의',brag:'내 기록 자랑',notice:'공지'},STN={got:'받았어요',doing:'만드는 중',done:'고쳤어요'};
+var lang='ko',app=document.getElementById('app'),L=window.localStorage;
+function g(k){try{return L.getItem(k)}catch(e){return null}}function s(k,v){try{v===null?L.removeItem(k):L.setItem(k,v)}catch(e){}}
+function t(k){return lang==='en'&&EN[k]!==undefined?EN[k]:k}
+function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function rnd(n){var a=new Uint8Array(n);crypto.getRandomValues(a);return Array.prototype.map.call(a,function(b){return('0'+b.toString(16)).slice(-2)}).join('')}
+var dev=g('pc_dev');if(!dev){dev=rnd(16);s('pc_dev',dev)}
+var me=null;try{me=JSON.parse(g('pc_auth')||'null')}catch(e){}
+function rpc(fn,args){return fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+KEY},body:JSON.stringify(args||{})}).then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json()})}
+function toast(m){var e=document.getElementById('toast');e.textContent=m;e.className='on';clearTimeout(toast.h);toast.h=setTimeout(function(){e.className=''},2400)}
+function ago(iso){var d=(Date.now()-new Date(iso).getTime())/60000;if(d<1)return t('방금');if(d<60)return Math.floor(d)+t('분 전');if(d<1440)return Math.floor(d/60)+t('시간 전');var x=new Date(iso);return (x.getMonth()+1)+'.'+x.getDate()}
+function tag(k){return '<span class="chip t-'+k+'">'+esc(t(TAGN[k]||k))+'</span>'}
+function st(k){return k?'<span class="chip s-'+k+'">'+esc(t(STN[k]))+'</span>':''}
+function nick(p){return p.staff?'<b>'+esc(t('운영자'))+'</b> '+esc(p.nick):esc(p.nick)}
+function authFail(r){if(r&&r.auth){me=null;s('pc_auth',null);toast(t('연결이 끊겼어요. 다시 연결해 주세요'));return true}return false}
+function fail(){toast(t('잠시 후 다시 해 주세요'))}
+function loading(){app.innerHTML='<p class="sub">'+t('불러오는 중…')+'</p>'}
+
+/* ---------- vote ---------- */
+function voteHTML(p,compact){
+  if(!p)return '<div class="card vote"><div class="kick">'+t('다음에 뭐 만들까 · 투표')+'</div><h2 class="d">'+t('다음 투표를 준비하고 있어요')+'</h2></div>';
+  var tot=p.total||0,c=p.counts||{},done=!!p.mine||p.closed,q=lang==='en'&&p.question_en?p.question_en:p.question;
+  var h='<div class="card vote" data-poll="'+p.id+'"><div class="kick">'+t('다음에 뭐 만들까 · 투표')+'</div><h2 class="d">'+esc(q)+'</h2>';
+  p.options.forEach(function(o){var n=c[o.k]||0,pct=tot?Math.round(n*100/tot):0,lab=lang==='en'&&o.label_en?o.label_en:o.label;
+    h+='<button class="opt'+(p.mine===o.k?' me':'')+'" data-k="'+esc(o.k)+'"'+(done?' disabled':'')+'><i style="width:'+(done?pct:0)+'%"></i><span>'+esc(lab)+(p.mine===o.k?' ✓':'')+'</span><span>'+(done?pct+'%':'')+'</span></button>'});
+  h+='<div class="vnote">'+(p.closed?t('투표가 끝났어요')+' · ':'')+t('한 사람 한 번')+' · '+tot+t('명 참여')+(p.ends_at&&!p.closed?' · '+(new Date(p.ends_at).getMonth()+1)+'/'+new Date(p.ends_at).getDate()+' '+t('마감'):'')+'</div></div>';
+  return h}
+function bindVote(root,p,again){root.querySelectorAll('.opt:not([disabled])').forEach(function(b){b.onclick=function(){
+  root.querySelectorAll('.opt').forEach(function(x){x.disabled=true});
+  rpc('pung_c_vote',{p_poll:p.id,p_dev:dev,p_option:b.dataset.k,p_id:me?me.id:null,p_secret:me?me.secret:null}).then(function(r){if(r&&r.error){toast(r.error);}again()}).catch(function(){fail();again()})}})}
+
+/* ---------- board ---------- */
+function boardHTML(b,full){
+  var c=b.counts||{},h='<div class="card"><div class="kick">'+t('의견 반영 보드')+'</div><h2 class="d" style="font-size:18px;margin-top:2px">'+t('여러분 의견, 여기까지 왔어요')+'</h2><div class="cols">';
+  ['got','doing','done'].forEach(function(k){var it=(b.items||[]).filter(function(x){return x.status===k});
+    h+='<div class="col s-'+k+'"><h3>'+t(STN[k])+' '+(c[k]||0)+'</h3>';
+    if(!it.length)h+='<div class="em">'+t('아직 없어요')+'</div>';
+    it.forEach(function(x){h+='<a href="#p/'+x.id+'">'+esc(x.title)+(k==='done'&&!x.staff?'<small>'+esc(x.nick)+t('님 의견')+'</small>':'')+'</a>'});h+='</div>'});
+  h+='</div><p class="hint">'+t(full?'버그·건의 글을 쓰면 여기 올라와요':'매주 월요일에 답장하고 반영 내용을 올려요')+'</p></div>';return h}
+
+/* ---------- views ---------- */
+function vHome(){loading();
+  Promise.all([rpc('pung_c_poll',{p_dev:dev}),rpc('pung_c_board'),rpc('pung_c_list',{p_tag:null,p_before:null,p_limit:5})]).then(function(r){
+    var h='<h1 class="d">'+t('같이 만드는 풍년')+'</h1><p class="sub">'+t('의견 주시면 진짜로 고쳐요. 매주 월요일에 답장해요.')+'</p><div class="stack" style="margin-top:16px">'+voteHTML(r[0])+boardHTML(r[1])+
+      '<div class="card"><div class="lh"><h2 class="d">'+t('자유게시판')+'</h2><a class="lk" href="#board">'+t('전체 보기 →')+'</a></div>';
+    if(!r[2].length)h+='<div class="empty">'+t('아직 글이 없어요. 첫 글을 남겨 주세요!')+'</div>';
+    r[2].forEach(function(p){h+='<a class="line" href="#p/'+p.id+'">'+tag(p.tag)+'<b>'+esc(p.title)+'</b></a>'});
+    app.innerHTML=h+'</div></div>';bindVote(app,r[0]||{},vHome)}).catch(function(){app.innerHTML='<div class="empty">'+t('잠시 후 다시 해 주세요')+'</div>'})}
+function tabs(on){return '<div class="tabs"><a href="#board"'+(on==='board'?' class="on"':'')+'>'+t('게시판')+'</a><a href="#fix"'+(on==='fix'?' class="on"':'')+'>'+t('의견 반영 보드')+'</a><a href="#vote"'+(on==='vote'?' class="on"':'')+'>'+t('투표')+'</a></div>'}
+var curTag=null;
+function postCard(p){return '<a class="post'+(p.pinned?' pin':'')+'" href="#p/'+p.id+'"><div class="tg">'+tag(p.tag)+(p.pinned?'<span class="chip">'+t('고정')+'</span>':'')+st(p.status)+'</div><h3>'+esc(p.title)+'</h3><div class="meta">'+nick(p)+' · '+ago(p.created_at)+' · '+t('댓글')+' '+p.comments+' · '+t('좋아요')+' '+p.likes+'</div></a>'}
+function vBoard(){
+  var h=tabs('board')+'<div class="flt">';[[null,'전체']].concat(TAGS).forEach(function(x){h+='<button class="chip'+(curTag===x[0]?' on':'')+'" data-t="'+(x[0]||'')+'">'+t(x[1])+'</button>'});
+  app.innerHTML=h+'</div><div id="pl"><p class="sub" style="margin-top:12px">'+t('불러오는 중…')+'</p></div>';
+  app.querySelectorAll('.flt button').forEach(function(b){b.onclick=function(){curTag=b.dataset.t||null;vBoard()}});
+  var pl=document.getElementById('pl');
+  function load(before){rpc('pung_c_list',{p_tag:curTag,p_before:before||null,p_limit:20}).then(function(r){
+    if(!before)pl.innerHTML='';var m=pl.querySelector('.more');if(m)m.remove();
+    if(!before&&!r.length){pl.innerHTML='<div class="empty">'+t('아직 글이 없어요. 첫 글을 남겨 주세요!')+'</div>';return}
+    pl.insertAdjacentHTML('beforeend',r.map(postCard).join(''));
+    if(r.length===20){var last=r.filter(function(x){return !x.pinned}).pop();pl.insertAdjacentHTML('beforeend','<button class="sbtn more">'+t('더 보기')+'</button>');pl.querySelector('.more').onclick=function(){load(last.id)}}}).catch(fail)}
+  load()}
+function vFix(){app.innerHTML=tabs('fix')+'<div id="bx" style="margin-top:16px"></div>';rpc('pung_c_board').then(function(b){document.getElementById('bx').innerHTML=boardHTML(b,true)}).catch(fail)}
+function vVote(){app.innerHTML=tabs('vote')+'<div id="vx" style="margin-top:16px"></div>';rpc('pung_c_poll',{p_dev:dev}).then(function(p){var x=document.getElementById('vx');x.innerHTML=voteHTML(p);bindVote(x,p||{},vVote)}).catch(fail)}
+function vPost(id){loading();
+  rpc('pung_c_get',{p_post:+id,p_id:me?me.id:null}).then(function(p){
+    if(!p){app.innerHTML='<div class="empty">'+t('없는 글이거나 숨겨진 글이에요')+'</div><a class="lk" href="#board" style="display:block;margin-top:12px">← '+t('목록으로')+'</a>';return}
+    var h='<a class="lk" href="#board">← '+t('목록으로')+'</a><div class="card" style="margin-top:12px"><div class="tg" style="display:flex;gap:6px;flex-wrap:wrap">'+tag(p.tag)+st(p.status)+'</div><h1 class="d" style="font-size:22px;margin-top:8px">'+esc(p.title)+'</h1><div class="meta">'+nick(p)+' · '+ago(p.created_at)+'</div>'+
+      (p.status_note?'<div class="note">'+esc(p.status_note)+'</div>':'')+'<div class="body">'+esc(p.body)+'</div><div class="acts"><button class="sbtn'+(p.liked?' on':'')+'" id="lk">♥ '+t('좋아요')+' '+p.likes+'</button>'+
+      (p.mine?'<button class="sbtn" id="dl">'+t('지우기')+'</button>':'<button class="sbtn" id="rp">'+t('신고')+'</button>')+'</div></div>';
+    h+='<div class="card"><h2 class="d" style="font-size:16px">'+t('댓글')+' '+p.comment_list.length+'</h2>';
+    if(!p.comment_list.length)h+='<p class="hint">'+t('첫 댓글을 남겨 주세요')+'</p>';
+    p.comment_list.forEach(function(c){h+='<div class="cm"><div class="meta">'+nick(c)+' · '+ago(c.created_at)+' · <button class="lk" style="font-size:12px;color:var(--gray)" data-c="'+c.id+'" data-a="'+(c.mine?'del':'rep')+'">'+t(c.mine?'지우기':'신고')+'</button></div><p>'+esc(c.body)+'</p></div>'});
+    h+='<div id="cf"></div></div>';app.innerHTML=h;
+    document.getElementById('lk').onclick=function(){need(function(){rpc('pung_c_like',{p_id:me.id,p_secret:me.secret,p_post:p.id}).then(function(r){if(authFail(r))return;if(r.error)return toast(r.error);var b=document.getElementById('lk');b.className='sbtn'+(r.liked?' on':'');b.textContent='♥ '+t('좋아요')+' '+r.likes}).catch(fail)})};
+    var dl=document.getElementById('dl'),rp=document.getElementById('rp');
+    if(dl)dl.onclick=function(){if(!confirm(t('이 글을 지울까요?')))return;rpc('pung_c_delete',{p_id:me.id,p_secret:me.secret,p_kind:'post',p_target:p.id}).then(function(r){if(authFail(r))return;toast(r.error||t('지웠어요'));location.hash='#board'}).catch(fail)};
+    if(rp)rp.onclick=function(){need(function(){if(!confirm(t('이 글을 신고할까요?')))return;rpc('pung_c_report',{p_id:me.id,p_secret:me.secret,p_kind:'post',p_target:p.id}).then(function(r){if(authFail(r))return;toast(r.error||t('신고했어요. 3명이 신고하면 바로 숨겨져요'))}).catch(fail)})};
+    app.querySelectorAll('[data-c]').forEach(function(b){b.onclick=function(){var del=b.dataset.a==='del';need(function(){if(!confirm(t(del?'이 댓글을 지울까요?':'이 댓글을 신고할까요?')))return;
+      rpc(del?'pung_c_delete':'pung_c_report',{p_id:me.id,p_secret:me.secret,p_kind:'comment',p_target:+b.dataset.c}).then(function(r){if(authFail(r))return;toast(r.error||t(del?'지웠어요':'신고했어요. 3명이 신고하면 바로 숨겨져요'));if(del)vPost(id)}).catch(fail)})}});
+    var cf=document.getElementById('cf');
+    if(!me){cf.innerHTML='<button class="sbtn" style="margin-top:12px" id="cc">'+t('댓글 쓰기')+'</button>';document.getElementById('cc').onclick=function(){need(function(){vPost(id)})};return}
+    cf.innerHTML='<label class="f">'+t('댓글 쓰기')+'</label><textarea class="in" id="ct" maxlength="500" style="min-height:80px"></textarea>'+age()+'<div class="err" id="ce"></div><button class="go" id="cs">'+t('댓글 올리기')+'</button>';
+    document.getElementById('cs').onclick=function(){var b=this,e=document.getElementById('ce'),a=document.getElementById('ag');if(!a.checked){e.textContent=t('만 14세 이상이에요')+' ✔';return}s('pc_14','1');b.disabled=true;
+      rpc('pung_c_comment',{p_id:me.id,p_secret:me.secret,p_post:p.id,p_body:document.getElementById('ct').value,p_age14:true}).then(function(r){b.disabled=false;if(authFail(r))return vPost(id);if(r.error){e.textContent=r.error;return}toast(t(r.pending?'확인 후 올라가요':'올렸어요'));vPost(id)}).catch(function(){b.disabled=false;fail()})}
+  }).catch(fail)}
+function age(){return '<label class="ck"><input type="checkbox" id="ag"'+(g('pc_14')?' checked':'')+'>'+t('만 14세 이상이에요')+'</label>'}
+
+/* ---------- connect ---------- */
+var after=null;
+function need(fn){if(me)return fn();after=fn;vConnect()}
+function vConnect(mode){mode=mode||'have';
+  app.innerHTML='<div class="card conn"><h1 class="d" style="font-size:20px">'+t('게임에서 쓰던 닉네임으로 이어서 써요')+'</h1><div class="seg"><button data-m="have"'+(mode==='have'?' class="on"':'')+'>'+t('게임 닉네임 있어요')+'</button><button data-m="new"'+(mode==='new'?' class="on"':'')+'>'+t('처음이에요')+'</button></div>'+
+    '<label class="f">'+t(mode==='have'?'랭킹 닉네임':'닉네임 (2~10자)')+'</label><input class="in" id="nk" maxlength="10" autocomplete="nickname">'+
+    '<label class="f">'+t(mode==='have'?'복구 비밀번호':'복구 비밀번호 정하기 (4~12자)')+'</label><input class="in" id="pn" type="password" maxlength="12" autocomplete="'+(mode==='have'?'current-password':'new-password')+'">'+
+    '<p class="hint">'+t(mode==='have'?'게임 랭킹 설정에서 정한 복구 비밀번호예요':'다른 기기에서도 이 닉네임으로 쓰려면 꼭 기억해 두세요')+'</p><div class="err" id="ce"></div><button class="go" id="go">'+t(mode==='have'?'연결하기':'만들고 연결하기')+'</button></div>';
+  app.querySelectorAll('.seg button').forEach(function(b){b.onclick=function(){vConnect(b.dataset.m)}});
+  document.getElementById('go').onclick=function(){var b=this,e=document.getElementById('ce'),n=document.getElementById('nk').value.trim(),pin=document.getElementById('pn').value;
+    if(n.length<2){e.textContent=t(mode==='have'?'랭킹 닉네임':'닉네임 (2~10자)');return}if(pin.length<4){e.textContent=t('복구 비밀번호 정하기 (4~12자)');return}
+    var sec=rnd(24);b.disabled=true;
+    rpc(mode==='have'?'pung_recover':'pung_register',{p_secret:sec,p_nick:n,p_pin:pin}).then(function(r){b.disabled=false;if(r.error){e.textContent=r.error;return}
+      me={id:r.id,secret:sec,nick:r.nickname};s('pc_auth',JSON.stringify(me));toast(t('연결됐어요'));var f=after;after=null;if(f)f();else route()}).catch(function(){b.disabled=false;fail()})}}
+
+/* ---------- write ---------- */
+var wtag='bug';
+function vWrite(){if(!me){after=vWrite;return vConnect()}
+  var h='<h1 class="d" style="font-size:24px">'+t('글쓰기')+'</h1><div class="whoami"><span><b>'+esc(me.nick)+'</b>'+t('님으로 쓰는 중')+'</span><button class="lk" id="lo">'+t('연결 끊기')+'</button></div><label class="f">'+t('말머리')+'</label><div class="tagpick">';
+  TAGS.forEach(function(x){h+='<button class="chip '+(wtag===x[0]?'t-'+x[0]+' on':'')+'" data-t="'+x[0]+'">'+t(x[1])+'</button>'});
+  h+='</div><label class="f">'+t('제목')+'</label><input class="in" id="tt" maxlength="60" placeholder="'+esc(t('한 줄로 적어 주세요'))+'"><label class="f">'+t('내용')+'</label><textarea class="in" id="bd" maxlength="2000" placeholder="'+esc(t('게임 이름, 어떤 화면이었는지 적어 주면 빨리 고칠 수 있어요'))+'"></textarea>'+age()+
+    '<p class="hint">'+t('링크가 들어간 글은 확인 후 올라가요 · 하루 5개까지')+' · <a href="#rules">'+t('게시판 운영정책')+'</a></p><div class="err" id="ce"></div><button class="go" id="go">'+t('올리기')+'</button>';
+  app.innerHTML=h;
+  app.querySelectorAll('.tagpick button').forEach(function(b){b.onclick=function(){var tt=document.getElementById('tt').value,bd=document.getElementById('bd').value;wtag=b.dataset.t;vWrite();document.getElementById('tt').value=tt;document.getElementById('bd').value=bd}});
+  document.getElementById('lo').onclick=function(){me=null;s('pc_auth',null);location.hash='';route()};
+  document.getElementById('go').onclick=function(){var b=this,e=document.getElementById('ce');if(!document.getElementById('ag').checked){e.textContent=t('만 14세 이상이에요')+' ✔';return}s('pc_14','1');b.disabled=true;
+    rpc('pung_c_write',{p_id:me.id,p_secret:me.secret,p_tag:wtag,p_title:document.getElementById('tt').value,p_body:document.getElementById('bd').value,p_age14:true}).then(function(r){b.disabled=false;if(authFail(r))return vConnect();if(r.error){e.textContent=r.error;return}
+      if(r.pending){toast(t('확인 후 올라가요'));location.hash='#board'}else{toast(t('올렸어요'));location.hash='#p/'+r.id}}).catch(function(){b.disabled=false;fail()})}}
+function vRules(){var R=lang==='en'?RULES_EN:RULES_KO;app.innerHTML='<h1 class="d" style="font-size:24px">'+t('게시판 운영정책')+'</h1><p class="sub">'+t('같이 지켜 주세요')+'</p><div class="card" style="margin-top:14px"><ol class="rules">'+R.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ol><p class="hint">'+(lang==='en'?'Contact':'문의')+': <a href="/#contact">pungnyeon.kr</a></p></div>'}
+
+function route(){var h=location.hash.replace(/^#/,'');window.scrollTo(0,0);
+  document.getElementById('wb').style.display=h==='write'?'none':'';
+  if(h==='board')return vBoard();if(h==='fix')return vFix();if(h==='vote')return vVote();if(h==='write')return vWrite();if(h==='rules')return vRules();if(h==='connect')return vConnect();
+  var m=h.match(/^p\/(\d+)$/);if(m)return vPost(m[1]);vHome()}
+function chrome(){document.documentElement.lang=lang;document.title=lang==='en'?'Community | Studio Pungnyeon':'커뮤니티 | 스튜디오 풍년';
+  document.getElementById('lg').textContent=lang==='en'?'KO':'EN';
+  [['wb','글쓰기'],['hm','홈'],['fr','게시판 운영정책'],['fp','개인정보처리방침'],['fh','스튜디오 풍년']].forEach(function(x){document.getElementById(x[0]).textContent=t(x[1])});
+  document.querySelector('.logo span').textContent=t('커뮤니티')}
+document.getElementById('lg').onclick=function(){lang=lang==='ko'?'en':'ko';s('pl',lang);chrome();route()};
+var q=new URLSearchParams(location.search).get('lang'),sv=g('pl');if(q==='ko'||q==='en')sv=q;lang=sv==='en'?'en':(sv==='ko'?'ko':((navigator.language||'ko').slice(0,2)==='ko'?'ko':'en'));
+chrome();window.addEventListener('hashchange',route);route();
+if(me)rpc('pung_c_me',{p_id:me.id,p_secret:me.secret}).then(function(r){if(r.error){me=null;s('pc_auth',null)}else if(r.nickname!==me.nick){me.nick=r.nickname;s('pc_auth',JSON.stringify(me))}}).catch(function(){});
+})();
+</script>
+<script>
+/* 커뮤니티 방문 기록(비공개 통계): site='pung', meta.g='community'. 이름·IP 저장 안 함 */
+(function(){try{var q=new URLSearchParams(location.search),L=localStorage;
+if(q.get('me')==='1')L.setItem('pl_me','1');if(L.getItem('pl_me')==='1'||navigator.webdriver)return;
+var src=q.get('src');if(!(src&&/^[a-z0-9_-]{1,20}$/i.test(src))){var r=document.referrer;src=r?(function(){try{var h=new URL(r).hostname;return h===location.hostname?'internal':h}catch(e){return 'direct'}})():'direct'}
+var vid=L.getItem('pl_vid'),n=0;if(!vid){vid=Math.random().toString(36).slice(2)+Date.now().toString(36);L.setItem('pl_vid',vid);n=1}
+var meta={g:'community',p:location.pathname,n:n};if(q.get('pe')==='test')meta.test=1;
+fetch('https://guwnuaeainixryxdxids.supabase.co/rest/v1/page_events',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',apikey:'sb_publishable_hv3vbXs_oAme0P-Dbcus2Q_1p5u90SN',Prefer:'return=minimal'},body:JSON.stringify({site:'pung',event:'visit',vid:vid,src:src,mobile:/Mobi|Android/i.test(navigator.userAgent),meta:meta})}).catch(function(){})}catch(e){}})();
+</script>
+</body>
+</html>
