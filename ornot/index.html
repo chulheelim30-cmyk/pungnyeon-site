@@ -485,7 +485,7 @@ function begin(m){MODE=m||'classic';R=deal();round=0;picks=[];last=null;show('pl
 var TYORD=['sacw','sac','saw','sa','scw','sc','sw','acw','ac','aw','cw','a','s','c','w','p'];
 function allTypes(){var h='<p class="sht">'+L('tyAllT')+'</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">'+TYORD.map(function(t){var y=TY[t];return '<div style="background:#fff;border:2px solid var(--ink);border-radius:14px;padding:8px;text-align:center"><img src="img/type-'+t+'.webp?v=3" alt="" style="width:100%;aspect-ratio:1;object-fit:contain" loading="lazy"><b style="display:block;color:'+y.c+'">'+y.e+' '+tn(t)+'</b><small style="display:block;line-height:1.35;text-align:left;margin-top:4px">'+(LANG==='ko'?y.dk:y.d)+'</small></div>'}).join('')+'</div>';sheet(h)}
 var GEO=null;function geoLinks(){var f=function(){if(!GEO)return;document.querySelectorAll('a[data-q]').forEach(function(a){a.href='https://www.google.com/maps/search/'+encodeURIComponent(a.getAttribute('data-q'))+'/@'+GEO+',15z'})};if(GEO)return f();if(!navigator.geolocation)return;navigator.geolocation.getCurrentPosition(function(p){GEO=p.coords.latitude.toFixed(5)+','+p.coords.longitude.toFixed(5);f()},function(){},{timeout:8000,maximumAge:600000})}
-var PK='AIzaSyAzrANwdTS7cKeWQqpjfJiqMYq8gZ8mgSE';
+var PK='AIzaSyDeCyI2OMnfMlwUu6aV2ta1iBZpBw4W3ls';
 function placeScore(r,n){return (n/(n+50))*r+(50/(n+50))*4.0}
 function nearbyTop(a){var q=a.getAttribute('data-q'),dish=a.closest('.dish'),box=dish.querySelector('.nb');
  if(!box){box=document.createElement('div');box.className='nb';box.style.cssText='margin-top:10px;text-align:left;font-size:14px';dish.appendChild(box)}
