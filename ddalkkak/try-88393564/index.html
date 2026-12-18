@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>딸깍 게임 공장 (시험)</title>
+<meta name="description" content="주제만 고르고 버튼 한 번이면 나만의 미니게임이 완성돼요.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+/* VOICE 장난감 공장처럼 신나고 귀엽게
+   IDEA 버튼 하나 누르면 상자에서 게임이 나오는 뽑기 기계
+   PICTURE 큰 딸깍 버튼과 게임이 나오는 화면
+   COLOUR 버터 노랑 바탕, 코랄 버튼, 진한 갈색 글씨
+   TYPE Jua 제목, Gowun Dodum 본문 */
+:root{color-scheme:light dark;--bg:light-dark(#fff4d6,#2a1f17);--panel:light-dark(#fffaf0,#3a2c21);--ink:light-dark(#4a2c17,#fbe9cf);--soft:light-dark(#8a6a4f,#cdb193);--coral:#ff7a59;--coral-d:#d9583a;--mint:#7fd8b5}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:Jua,system-ui,sans-serif;font-weight:400;letter-spacing:-.01em}
+.wrap{max-width:1040px;margin:0 auto;padding:clamp(20px,4vw,48px) max(5vw,16px)}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-family:Jua,sans-serif;font-size:26px}
+.wallet{background:var(--panel);border-radius:999px;padding:8px 16px;font-size:15px;box-shadow:0 2px 0 rgba(0,0,0,.08)}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.08;margin:28px 0 8px;text-wrap:balance}
+.lead{color:var(--soft);margin:0 0 24px}
+.machine{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:start}
+@media(max-width:760px){.machine{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border-radius:24px;padding:22px;box-shadow:0 6px 0 rgba(74,44,23,.12)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
+.chip{border:2px solid transparent;background:light-dark(#ffe7b8,#4a3828);color:var(--ink);border-radius:999px;padding:10px 14px;font:inherit;font-size:16px;cursor:pointer;min-height:44px}
+.chip[aria-pressed=true]{border-color:var(--coral);background:light-dark(#ffd9cc,#5a3326)}
+label{font-size:15px;color:var(--soft)}
+input{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:14px;border:2px solid light-dark(#f0d9a8,#5a4532);background:var(--bg);color:var(--ink)}
+input:focus-visible,button:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+.go{display:block;width:100%;margin-top:18px;border:0;border-radius:22px;background:var(--coral);color:#fff;font-family:Jua,sans-serif;font-size:30px;padding:18px;cursor:pointer;box-shadow:0 8px 0 var(--coral-d);transition:transform .08s,box-shadow .08s}
+.go:active{transform:translateY(6px);box-shadow:0 2px 0 var(--coral-d)}
+.go:disabled{opacity:.55;cursor:wait}
+.note{font-size:14px;color:var(--soft);margin:12px 0 0}
+.screen{aspect-ratio:9/14;max-height:78vh;width:100%;border-radius:24px;background:light-dark(#fde3a7,#1d150f);overflow:hidden;position:relative;display:grid;place-items:center;box-shadow:inset 0 0 0 6px light-dark(#f3c96b,#4a3828)}
+.screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+.idle{text-align:center;padding:24px}
+.idle .big{font-size:28px}
+.bar{height:12px;border-radius:99px;background:light-dark(#f6d48a,#4a3828);overflow:hidden;margin:14px auto 0;width:min(260px,80%)}
+.bar i{display:block;height:100%;width:0;background:var(--coral);transition:width .6s}
+.screen .test{z-index:0;filter:blur(5px) saturate(1.1);opacity:.55;pointer-events:none}
+.screen .over{position:absolute;inset:0;z-index:1;display:grid;place-items:center;background:light-dark(rgba(253,227,167,.55),rgba(29,21,15,.6))}
+.tip{min-height:1.6em;transition:opacity .4s}
+.ai-tag{position:absolute;right:10px;bottom:10px;font-size:11px;padding:2px 8px;border-radius:99px;background:rgba(0,0,0,.45);color:#fff;pointer-events:none}
+.after{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.btn{border:0;border-radius:14px;padding:12px 16px;font:inherit;font-size:16px;background:var(--panel);color:var(--ink);cursor:pointer;min-height:44px;box-shadow:0 3px 0 rgba(0,0,0,.1)}
+.mine{margin-top:36px}
+.mine ul{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:8px}
+.mine li{display:flex;gap:8px;align-items:stretch}.mine li .del{flex:none;width:auto;padding:12px 14px;font-size:14px;color:var(--soft)}.mine li .del.sure{background:var(--coral);color:#fff}
+.mine li button{width:100%;text-align:start;border:0;border-radius:16px;padding:12px 16px;background:var(--panel);color:var(--ink);font:inherit;cursor:pointer;min-height:44px}
+.mine small{color:var(--soft)}
+.modal{position:fixed;inset:0;background:rgba(40,25,10,.5);display:none;place-items:center;padding:16px}
+.modal.on{display:grid}
+.modal .card{max-width:420px}
+footer{font-size:13px;color:var(--soft);margin-top:40px}
+@media(prefers-reduced-motion:reduce){.go,.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="logo" href="#" style="text-decoration:none;color:inherit">🐾 딸깍 게임 공장</a>
+    <div class="wallet" id="wallet" hidden></div>
+  </header>
+  <h1>버튼 한 번이면,<br>내 게임이 완성</h1>
+  <p class="lead">주제만 고르고 딸깍. 몇 분 뒤 바로 플레이할 수 있어요.</p>
+
+  <div class="machine">
+    <div class="card">
+      <h2 style="margin:0;font-size:24px">어떤 게임을 만들까요?</h2>
+      <div class="chips" id="chips"></div>
+      <label for="custom">직접 써도 돼요</label>
+      <input id="custom" maxlength="40" placeholder="예: 출근길에 커피 지키기">
+      <button class="go" id="go">딸깍!</button>
+      <p class="note" id="msg"></p>
+    </div>
+    <div>
+      <div class="screen" id="screen">
+        <div class="idle" id="idle"><div class="big">🎁 여기서 게임이 나와요</div><p class="note">왼쪽에서 주제를 고르고 딸깍을 눌러보세요</p></div>
+      </div>
+      <div class="after" id="after" hidden>
+        <button class="btn" id="full">크게 보기</button>
+        <button class="btn" id="down" hidden>파일로 받기 (코인 1개)</button>
+        <button class="btn" id="again">하나 더 만들기</button>
+      </div>
+    </div>
+  </div>
+
+  <section class="mine" id="mine" hidden>
+    <h2 style="font-size:24px;margin:0">내가 만든 게임</h2>
+    <ul id="list"></ul>
+  </section>
+
+  <footer>안내: 딸깍 게임 공장은 생성형 AI 기술로 게임을 만들고, 만들어진 게임은 AI 생성물이에요. 가끔 어설플 수 있어요. · 스튜디오 풍년</footer>
+</div>
+
+<div class="modal" id="coin">
+  <div class="card">
+    <h2 style="margin:0 0 6px;font-size:26px">체험 3개를 다 썼어요</h2>
+    <p>체험판은 여기까지예요. 만든 게임은 아래 "내가 만든 게임"에서 계속 할 수 있어요. 정식 오픈 때 다시 만나요!</p>
+    <button class="btn" id="close">닫기</button>
+  </div>
+</div>
+
+<script>
+{
+const API = window.DDK_API || "https://guwnuaeainixryxdxids.supabase.co/functions/v1/ddk-game";
+const THEMES = ["고양이", "출근길 지하철", "편의점 알바", "떡볶이", "강아지 산책", "라면 끓이기", "우주 택배", "눈사람"];
+const $ = (id) => document.getElementById(id);
+let theme = THEMES[0], current = null, timer = null;
+
+let dev;
+const uuid = () => (crypto.randomUUID ? crypto.randomUUID() : "d" + Date.now().toString(36) + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2));
+try { dev = localStorage.getItem("ddk_dev"); if (!dev) { dev = uuid(); localStorage.setItem("ddk_dev", dev); } }
+catch { dev = uuid(); }
+
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+function drawChips() {
+  $("chips").innerHTML = THEMES.map((t) => `<button class="chip" aria-pressed="${t === theme && !$("custom").value}">${esc(t)}</button>`).join("");
+  [...$("chips").children].forEach((b, i) => b.onclick = () => { theme = THEMES[i]; $("custom").value = ""; drawChips(); });
+}
+$("custom").oninput = drawChips;
+
+async function call(body) {
+  try {
+    const r = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...body, device_id: dev }) });
+    const d = await r.json().catch(() => ({}));
+    return { ok: r.ok, status: r.status, d };
+  } catch { return { ok: false, status: 0, d: { error: "인터넷 연결을 확인해 주세요" } }; }
+}
+
+async function refresh() {
+  const { ok, d } = await call({ action: "me" });
+  if (!ok) return;
+  const games = (d.games || []).filter((g) => g.status === "done");
+  $("mine").hidden = !games.length;
+  $("list").innerHTML = games.map((g) => `<li><button class="open" data-id="${esc(g.id)}"><b>${esc(g.title || g.theme)}</b><br><small>${esc(g.one_line || "")}</small></button><button class="del" data-id="${esc(g.id)}" aria-label="지우기">지우기</button></li>`).join("");
+  [...$("list").querySelectorAll(".open")].forEach((b) => b.onclick = () => open(b.dataset.id));
+  [...$("list").querySelectorAll(".del")].forEach((b) => b.onclick = async () => {
+    if (!b.classList.contains("sure")) { b.classList.add("sure"); b.textContent = "정말 지울까요?"; setTimeout(() => { b.classList.remove("sure"); b.textContent = "지우기"; }, 3000); return; }
+    b.disabled = true;
+    const { ok } = await call({ action: "delete", id: b.dataset.id });
+    if (ok && current && current.id === b.dataset.id) { current = null; idle(`<div class="big">🗑️ 지웠어요</div>`); }
+    refresh();
+  });
+}
+
+function idle(html, pct) {
+  $("screen").innerHTML = `<div class="idle">${html}${pct != null ? `<div class="bar"><i style="width:${pct}%"></i></div>` : ""}</div>`;
+  $("after").hidden = true;
+}
+
+function show(g) {
+  current = g;
+  $("screen").innerHTML = "";
+  const f = document.createElement("iframe");
+  f.setAttribute("sandbox", "allow-scripts");
+  f.setAttribute("title", g.title || "게임");
+  f.srcdoc = g.html;
+  $("screen").appendChild(f);
+  const tag = document.createElement("span"); tag.className = "ai-tag"; tag.textContent = "AI 생성"; $("screen").appendChild(tag);
+  $("after").hidden = false;
+  $("msg").textContent = `「${g.title}」 완성! ${g.how_to_play || ""}`;
+}
+
+async function open(id) {
+  const { ok, d } = await call({ action: "get", id });
+  if (ok && d.status === "done") show({ ...d, id });
+}
+
+// 완성 전에 브라우저에서 한 판 자동으로 돌려보는 검사 (게임 안에 넣어서 실행)
+const PROBE = "(function(){\n  var errs=[],texts=[],tStart=0,out={problems:[],errors:errs,shots:[]};\n  function add(a,s){s=String(s).slice(0,200);if(a.indexOf(s)<0&&a.length<8)a.push(s)}\n  window.addEventListener('error',function(e){add(errs,(e.message||'오류')+(e.lineno?' (줄 '+e.lineno+')':''))});\n  window.addEventListener('unhandledrejection',function(e){add(errs,'Promise 오류: '+(e.reason&&e.reason.message||e.reason))});\n  var ce=console.error;console.error=function(){add(errs,[].slice.call(arguments).join(' '));try{ce.apply(console,arguments)}catch(_){}};\n  window.alert=window.confirm=window.prompt=function(){add(errs,'alert/confirm/prompt 사용')};\n  try{var ft=CanvasRenderingContext2D.prototype.fillText;CanvasRenderingContext2D.prototype.fillText=function(s){if(texts.length<4000)texts.push([performance.now(),String(s)]);return ft.apply(this,arguments)}}catch(_){}\n  var OVER=/게임\\s*오버|game\\s*over|다시\\s*하기|다시\\s*도전|다시\\s*시작|재도전|한\\s*판\\s*더/i;\n  function canv(){var c=[].slice.call(document.querySelectorAll('canvas'));c.sort(function(a,b){return b.width*b.height-a.width*a.height});return c[0]}\n  function snap(){var c=canv();if(!c||!c.width)return '';try{var w=200,h=Math.max(1,Math.round(w*c.height/c.width));if(h>420){h=420;w=Math.round(h*c.width/c.height)}var s=document.createElement('canvas');s.width=w;s.height=h;var x=s.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(c,0,0,w,h);return s.toDataURL('image/jpeg',0.7)}catch(_){return ''}}\n  function visible(el){var r=el.getBoundingClientRect();if(r.width<4||r.height<4)return false;var s=getComputedStyle(el);return s.display!=='none'&&s.visibility!=='hidden'&&+s.opacity>0.05}\n  function domText(re){var els=document.querySelectorAll('button,a,div,span,p,h1,h2,h3');for(var i=0;i<els.length;i++){var e=els[i];if(e.children.length>2)continue;var t=(e.innerText||'').trim();if(t&&t.length<40&&re.test(t)&&visible(e))return e}return null}\n  function fire(target,x,y){var o={bubbles:true,cancelable:true,clientX:x,clientY:y,pointerId:1,pointerType:'touch',isPrimary:true,buttons:1,button:0};\n    try{target.dispatchEvent(new PointerEvent('pointerdown',o))}catch(_){}target.dispatchEvent(new MouseEvent('mousedown',o));\n    try{var tt=new Touch({identifier:1,target:target,clientX:x,clientY:y});target.dispatchEvent(new TouchEvent('touchstart',{bubbles:true,cancelable:true,touches:[tt],targetTouches:[tt],changedTouches:[tt]}));target.dispatchEvent(new TouchEvent('touchend',{bubbles:true,cancelable:true,touches:[],targetTouches:[],changedTouches:[tt]}))}catch(_){}\n    o.buttons=0;try{target.dispatchEvent(new PointerEvent('pointerup',o))}catch(_){}target.dispatchEvent(new MouseEvent('mouseup',o));target.dispatchEvent(new MouseEvent('click',o))}\n  function key(k,code,up){var o={key:k,code:code,bubbles:true,cancelable:true};[window,document,document.body].forEach(function(t){if(t)t.dispatchEvent(new KeyboardEvent(up?'keyup':'keydown',o))})}\n  function tapAt(fx,fy){var x=innerWidth*fx,y=innerHeight*fy;var t=document.elementFromPoint(x,y)||canv()||document.body;fire(t,x,y)}\n  var wait=function(ms){return new Promise(function(r){setTimeout(r,ms)})};\n  async function run(){\n    await wait(1200);\n    var a=snap();out.shots.push(a);\n    if(!canv())add(out.problems,'canvas가 없음');\n    // 시작 누르기: 글자 버튼이 있으면 그걸, 없으면 화면 여러 곳 탭\n    var b=domText(/시작|start|play|플레이/i);\n    if(b){var r=b.getBoundingClientRect();fire(b,r.left+r.width/2,r.top+r.height/2)}\n    else{var st=null;for(var i=texts.length-1;i>=0;i--){if(/시작|start|play|플레이/i.test(texts[i][1])){st=texts[i];break}}\n      tapAt(.5,.5);tapAt(.5,.75);tapAt(.5,.62)}\n    key(' ','Space');key(' ','Space',true);key('Enter','Enter');key('Enter','Enter',true);\n    tStart=performance.now();\n    await wait(2000);var b2=snap();out.shots.push(b2);\n    await wait(700);var b3=snap();\n    if(a&&b2&&a===b2&&b2===b3)add(out.problems,'시작 버튼을 눌러도 화면이 그대로임 (시작이 안 되거나 그림이 멈춤). 시작 화면에서는 화면 아무 곳이나 탭하거나 스페이스를 눌러도 시작되게 할 것');\n    await wait(3300);\n    // 아무 조작 없이 6초: 그 안에 끝나면 너무 어려움\n    var early=texts.some(function(t){return t[0]>tStart+300&&OVER.test(t[1])})||!!domText(OVER);\n    if(early)add(out.problems,'시작하고 아무 조작을 안 했는데 6초 안에 게임오버가 됨. 처음 10초는 아무것도 안 해도 절대 끝나지 않게(실수해도 목숨이 줄지 않게) 해야 함');\n    if(!early){var keys=[['ArrowLeft','ArrowLeft'],['ArrowRight','ArrowRight'],[' ','Space']];\n      for(var j=0;j<10;j++){tapAt(j%2?.3:.7,.7);var k=keys[j%3];key(k[0],k[1]);await wait(160);key(k[0],k[1],true);await wait(100)}\n      out.shots.push(snap())}\n    out.problems=out.problems.concat([]);\n    parent.postMessage({ddkProbe:out},'*');\n  }\n  if(document.readyState==='complete')run();else addEventListener('load',run);\n})();";
+let testing = null;  // "id:round"
+function runTest(id, html, round) {
+  const key = id + ":" + round;
+  if (testing === key) return;
+  testing = key;
+  const f = document.createElement("iframe");
+  f.className = "test";
+  f.setAttribute("sandbox", "allow-scripts");
+  f.setAttribute("aria-hidden", "true");
+  f.tabIndex = -1;
+  f.srcdoc = html.replace(/<head[^>]*>/i, (m) => m + "<script>" + PROBE + "<\/script>");
+  $("screen").querySelector(".test")?.remove();
+  $("screen").prepend(f);
+  let done = false;
+  const finish = (r) => {
+    if (done) return; done = true;
+    removeEventListener("message", onMsg);
+    call({ action: "report", id, round, problems: r.problems || [], errors: r.errors || [], shots: (r.shots || []).filter(Boolean) });
+  };
+  const onMsg = (e) => { if (e.source === f.contentWindow && e.data && e.data.ddkProbe) finish(e.data.ddkProbe); };
+  addEventListener("message", onMsg);
+  setTimeout(() => finish({ problems: ["자동 검사가 25초 안에 끝나지 않음 (게임이 멈췄거나 너무 무거움)"] }), 25000);
+}
+
+const TIPS = ["🎨 색칠하는 중", "🔊 효과음 만드는 중", "🐞 벌레 잡는 중", "🧮 점수판 다는 중", "🧸 귀여움 한 스푼 넣는 중", "🎚️ 난이도 맞추는 중"];
+function wait(html, pct, tip) {
+  let over = $("screen").querySelector(".over");
+  if (!over) { $("screen").innerHTML = `<div class="over"></div>`; over = $("screen").querySelector(".over"); }
+  over.innerHTML = `<div class="idle">${html}<p class="note tip">${tip || ""}</p><div class="bar"><i style="width:${pct}%"></i></div></div>`;
+  $("after").hidden = true;
+}
+
+function watch(id) {
+  const t0 = Date.now();
+  let n = 0;
+  testing = null;
+  clearInterval(timer);
+  const tick = async () => {
+    const sec = (Date.now() - t0) / 1000;
+    const tip = TIPS[Math.floor(n++ / 2) % TIPS.length];
+    const { ok, d } = await call({ action: "get", id });
+    if (!ok) return;
+    const name = d.title ? `「${esc(d.title)}」` : "";
+    if (d.status === "done") { clearInterval(timer); $("go").disabled = false; show({ ...d, id }); refresh(); return; }
+    if (d.status === "failed") { clearInterval(timer); $("go").disabled = false; idle(`<div class="big">😿 이번엔 잘 안 됐어요</div><p class="note">다시 딸깍 해주세요. 이번 건 횟수에서 빼지 않았어요.</p>`); refresh(); return; }
+    if (d.status === "check") {
+      wait(`<div class="big">🎮 ${name} ${d.fix_round ? "다시" : "미리"} 한 판 해보는 중</div>`, Math.min(96, 78 + d.fix_round * 8), "제대로 되는지 직접 확인하고 있어요");
+      runTest(id, d.html, d.fix_round);
+      return;
+    }
+    if (d.status === "fixing") {
+      wait(`<div class="big">🔧 ${name} 다듬는 중</div>`, Math.min(96, 82 + d.fix_round * 8), "어색한 곳을 고치고 있어요");
+      return;
+    }
+    const step = d.title ? `🛠️ ${name} 만드는 중` : "💡 아이디어 떠올리는 중";
+    idle(`<div class="big">${step}</div><p class="note">${esc(d.one_line || "잠깐만 기다려 주세요")}</p><p class="note tip">${d.title ? tip : ""}</p>`, Math.min(75, 75 * (1 - Math.exp(-sec / 150))));
+  };
+  timer = setInterval(tick, 3000);
+}
+
+$("go").onclick = async () => {
+  const t = $("custom").value.trim() || theme;
+  $("go").disabled = true;
+  idle(`<div class="big">💡 아이디어 떠올리는 중</div>`, 2);
+  const { ok, status, d } = await call({ action: "make", theme: t });
+  if (!ok) {
+    $("go").disabled = false;
+    if (status === 402) { $("coin").classList.add("on"); idle(`<div class="big">🎁 여기서 게임이 나와요</div>`); }
+    else idle(`<div class="big">😿 ${esc(d.error || "연결이 안 돼요")}</div>`);
+    return;
+  }
+  refresh();
+  watch(d.id);
+};
+$("again").onclick = () => { idle(`<div class="big">🎁 다음 게임은 뭘로 할까요?</div>`); window.scrollTo({ top: 0, behavior: "smooth" }); };
+$("full").onclick = () => { const f = $("screen").querySelector("iframe"); f?.requestFullscreen?.().catch(() => {}); };
+$("down").onclick = async () => {
+  if (!current) return;
+  $("down").disabled = true;
+  const { ok, status, d } = await call({ action: "download", id: current.id });
+  $("down").disabled = false;
+  if (!ok) { if (status === 402) $("coin").classList.add("on"); else $("msg").textContent = d.error || "받기에 실패했어요"; return; }
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([d.html], { type: "text/html" }));
+  a.download = d.filename;
+  a.click();
+};
+$("close").onclick = () => $("coin").classList.remove("on");
+drawChips();
+refresh();
+}
+</script>
+</body>
+</html>
