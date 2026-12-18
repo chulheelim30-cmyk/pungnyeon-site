@@ -1,11 +1,12 @@
 /* ONESTORE_BRIDGE_V1 (2026-12-18) — 원스토어 원플레이용. 게임 엔진의 window.__AIT__ 자리에 원스토어 H5 SDK(v1.2.0)를 연결.
    광고 지면 ID는 원콘솔에서 받은 뒤 아래 OS_CFG에 넣고 다시 빌드. 비어 있으면 광고 없이 보상 지급(토스판과 같은 규칙). */
 (function(w){
+  w.__pkEvtShown = 1;   /* 친구 겨루기 팝업 안 띄움 */
   var OS_CFG = w.OS_CFG || { rewarded: '', interstitial: '' };
   var sdk = null, info = null;
   var ready = (async function(){
     try{
-      var m = await import('https://h5sdk.onestore.net/lib/1.2.0/onestore-h5-sdk.min.js');
+      var m = await import('https://h5sdk.onestore.net/lib/v1.2.0/onestore-h5-sdk.min.js');
       sdk = m.createSDK();
       sdk.on && sdk.on('exit', function(){ try{ w.dispatchEvent(new Event('pagehide')) }catch(e){} });
       sdk.onBackPressed && sdk.onBackPressed(function(){ return false });
@@ -48,6 +49,6 @@
   }, true);
   var wo = w.open; w.open = function(u){ return allowed(String(u||'')) ? wo.apply(w, arguments) : null };
   var st = document.createElement('style');
-  st.textContent = 'a[href*="play.google"],a[href*="youtube"],a[href*="youtu.be"],a[href="https://pungnyeon.kr"],a[href*="pungnyeon.kr/i/"],#pk-evt-go,[data-pk="games"],[data-pk="inv"],#pr-invite,#pr-web{display:none!important}';
+  st.textContent = '#pk-evt,#pr-nudge,a[href*="play.google"],a[href*="youtube"],a[href*="youtu.be"],a[href="https://pungnyeon.kr"],a[href*="pungnyeon.kr/i/"],#pk-evt-go,[data-pk="games"],[data-pk="inv"],#pr-invite,#pr-web{display:none!important}';
   (document.head || document.documentElement).appendChild(st);
 })(window);
