@@ -503,17 +503,18 @@ $('share').onclick=function(){
  if(navigator.share)navigator.share({title:'or not',text:txt,url:link()}).catch(function(e){if(!e||e.name!=='AbortError')copyBox(all)});
  else copyBox(all);
 };
-function saveCard(H){
+function saveCard(H){if(!last)return;var im=new Image();im.onload=im.onerror=function(){saveCard2(H,im)};im.src='img/type-'+last.t+'.webp?v=3'}
+function saveCard2(H,im){
  if(!last)return;var Y=TY[last.t],W=1080,c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d');
  x.fillStyle='#FFFDF7';x.fillRect(0,0,W,H);x.translate(0,(H-1350)/2);
  x.fillStyle='#FACC15';x.strokeStyle='#121212';x.lineWidth=12;x.beginPath();x.roundRect?x.roundRect(70,150,940,1080,56):x.rect(70,150,940,1080);x.fill();x.stroke();
  x.fillStyle='#121212';x.textAlign='center';x.font="84px 'Black Han Sans','Arial Black',sans-serif";x.fillText('or not',W/2,115);
  x.font="bold 46px 'Noto Sans KR',sans-serif";x.fillText(L('card1'),W/2,260);
- x.font="170px serif";x.fillText(Y.e,W/2,455);
- x.font="96px 'Black Han Sans','Arial Black',sans-serif";x.fillStyle=Y.c;x.fillText(tn(last.t),W/2,600);
- x.fillStyle='#121212';x.font="bold 52px 'Noto Sans KR',sans-serif";x.fillText((LANG==='ko'?'먹는다 ':'Eat it ')+picks.length+' / '+R.length,W/2,700);
- x.font="bold 40px 'Noto Sans KR',sans-serif";x.fillText(L('card2'),W/2,810);
- x.font="42px 'Noto Sans KR',sans-serif";last.bites.forEach(function(k,i){x.fillText(F[k].e+'  '+nm(F[k])+'  '+sub(F[k]),W/2,890+i*72)});
+ if(im.naturalWidth){x.save();x.beginPath();x.roundRect?x.roundRect(W/2-150,290,300,300,36):x.rect(W/2-150,290,300,300);x.clip();x.drawImage(im,W/2-150,290,300,300);x.restore();x.lineWidth=6;x.strokeStyle='#121212';x.beginPath();x.roundRect?x.roundRect(W/2-150,290,300,300,36):x.rect(W/2-150,290,300,300);x.stroke();x.lineWidth=12}else{x.font="170px serif";x.fillText(Y.e,W/2,455)}
+ x.font="96px 'Black Han Sans','Arial Black',sans-serif";x.fillStyle=Y.c;x.fillText(tn(last.t),W/2,690);
+ x.fillStyle='#121212';x.font="bold 52px 'Noto Sans KR',sans-serif";x.fillText((LANG==='ko'?'먹는다 ':'Eat it ')+picks.length+' / '+R.length,W/2,775);
+ x.font="bold 40px 'Noto Sans KR',sans-serif";x.fillText(L('card2'),W/2,860);
+ x.font="42px 'Noto Sans KR',sans-serif";last.bites.forEach(function(k,i){x.fillText(F[k].e+'  '+nm(F[k])+'  '+sub(F[k]),W/2,930+i*72)});
  x.font="34px 'Noto Sans KR',sans-serif";x.fillStyle='#555';x.fillText('pungnyeon.kr/ornot',W/2,1300);
  c.toBlob(function(bl){var f=new File([bl],'ornot.png',{type:'image/png'});
   var show=function(){sheet('<p class="sht">'+L('holdT')+'</p><img src="'+c.toDataURL('image/png')+'" style="width:100%;border-radius:12px;border:2px solid #121212">')};
