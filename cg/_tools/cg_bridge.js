@@ -17,7 +17,7 @@
   var xo = XMLHttpRequest.prototype.open;
   XMLHttpRequest.prototype.open = function(m,u){ if (/^https?:/i.test(String(u)) && String(u).indexOf(location.origin) !== 0) { this.send = function(){ var x=this; setTimeout(function(){ x.onerror && x.onerror(new Event('error')); },0); }; } return xo.apply(this, arguments); };
   var st = document.createElement('style');
-  st.textContent = '#pk-evt,#pr-nudge,#pk-evt-go,[data-pk="games"],[data-pk="inv"],[data-pk="share"],.pk-brag,#pr-invite,#pr-web,.lb-fb,a[href]{display:none!important}'
+  st.textContent = '.je-btn.ad::before{display:none!important}#pk-evt,#pr-nudge,#pk-evt-go,[data-pk="games"],[data-pk="inv"],[data-pk="share"],.pk-brag,#pr-invite,#pr-web,.lb-fb,a[href]{display:none!important}'
    + 'html,body{background:#2b1f33}';
   (document.head || document.documentElement).appendChild(st);
   /* hide the ranking button (web ranking needs a server + nicknames) */
