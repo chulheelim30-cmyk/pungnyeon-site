@@ -62,8 +62,8 @@ h1 em{font-style:normal;background:var(--lemon);padding:0 .12em;border:3px solid
 .meter .m{height:12px;border:2px solid var(--ink);border-radius:99px;background:#fff;overflow:hidden}
 .meter .m i{display:block;height:100%}
 .meter .mh{display:block;grid-column:1/-1;font-size:12px;color:#555;margin:-2px 0 4px;line-height:1.4}
-.grid15{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:0 0 6px}
-.grid15 div{position:relative;text-align:center;font-size:11px;line-height:1.2;font-weight:700}
+.grid15{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:0 0 6px}
+.grid15 div{position:relative;min-width:0;overflow-wrap:anywhere;text-align:center;font-size:11px;line-height:1.2;font-weight:700}
 .grid15 img{width:100%;aspect-ratio:1;border-radius:12px;border:2px solid var(--ink);background:#fff;display:block;margin-bottom:3px}
 .grid15 .no img{filter:grayscale(1);opacity:.45}
 .grid15 .no{color:#888}
