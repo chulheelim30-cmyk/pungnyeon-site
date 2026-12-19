@@ -3304,9 +3304,7 @@ function drawItems(c) { /*ITEMUI_V136*/
     if (live) {
       for (let k = 0; k < 3; k++) { c.fillStyle = k < G.autoPerf ? col : '#eadfca'; c.beginPath(); c.arc(tx + 5 + k * 12, iy + 9, 4, 0, Math.PI * 2); c.fill(); }
     } else if (adOk) {
-      c.fillStyle = '#2b2b2b'; JE.roundRect(c, tx, iy + 3, 20, 13, 4); c.fill();
-      c.fillStyle = '#fff'; c.font = `800 9px ${JE.FONT}`; c.fillText('AD', tx + 3.5, iy + 10);
-      c.fillStyle = SUB; c.font = `700 11px ${JE.FONT}`; c.fillText(__t('광고로 받기'), tx + 25, iy + 10);
+      c.fillStyle = SUB; c.font = `700 11px ${JE.FONT}`; c.fillText(__t('눌러서 쓰기'), tx, iy + 10);
     } else {
       c.fillStyle = SUB; c.font = `700 11px ${JE.FONT}`; c.fillText(n > 0 ? __t('눌러서 쓰기') : __t('10단마다 생겨요'), tx, iy + 10);
     }
