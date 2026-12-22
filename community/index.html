@@ -166,11 +166,10 @@ Object.assign(EN,{'카카오로 3초 만에 시작':'Continue with Kakao','Googl
 var SOC={kakao:false,google:false},PN={kakao:'카카오',google:'Google'};
 fetch(SB+'/auth/v1/settings',{headers:{apikey:KEY}}).then(function(r){return r.json()}).then(function(j){var x=(j&&j.external)||{};SOC.kakao=!!x.kakao;SOC.google=!!x.google;if((SOC.kakao||SOC.google)&&(location.hash||'')==='#connect')route()}).catch(function(){});
 /* 구글은 Supabase 주소를 거치지 않고 pungnyeon.kr로 바로 돌아옴(구글 화면에 우리 주소·이름 표시). 받은 ID 토큰을 Supabase에서 확인 */
-var G2=/[?&]g2=1/.test(location.search); /* 새 방식은 구글 설정 적용 확인 전까지 ?g2=1 에서만 */
 var GCID='1023223916572-992asva5hr168cjknpc3hiq7ojtugkgd.apps.googleusercontent.com';
 function sha(x){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(x)).then(function(b){return Array.prototype.map.call(new Uint8Array(b),function(c){return('0'+c.toString(16)).slice(-2)}).join('')})}
 function socGo(prov,mode){var it={mode:mode||'login',back:back||'#write'};
-  if(prov==='google'&&G2){it.nonce=rnd(24);it.state=rnd(16);s('pc_soc',JSON.stringify(it));
+  if(prov==='google'){it.nonce=rnd(24);it.state=rnd(16);s('pc_soc',JSON.stringify(it));
     sha(it.nonce).then(function(h){location.href='https://accounts.google.com/o/oauth2/v2/auth?client_id='+GCID+'&response_type=id_token&scope='+encodeURIComponent('openid email profile')+'&prompt=select_account&nonce='+h+'&state='+it.state+'&redirect_uri='+encodeURIComponent(location.origin+'/community/')}).catch(fail);return}
   s('pc_soc',JSON.stringify(it));location.href=SB+'/auth/v1/authorize?provider='+prov+'&redirect_to='+encodeURIComponent(location.origin+location.pathname)}
 function socBtns(mode){var h='';if(SOC.kakao)h+='<button class="soc kakao" data-p="kakao" type="button"><i>💬</i>'+t('카카오로 3초 만에 시작')+'</button>';if(SOC.google)h+='<button class="soc google" data-p="google" type="button"><i style="color:#4285F4">G</i>'+t('Google로 시작')+'</button>';return h}
