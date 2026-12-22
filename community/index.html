@@ -117,6 +117,12 @@ footer a{margin-right:10px}
 #toast.on{opacity:1}
 @media(min-width:760px){h1.d{font-size:34px}}
 @media(max-width:380px){.mb{min-width:0;padding:0 10px;font-size:12px;height:34px}.logo span{display:none}}
+.soc{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:3px solid var(--ink);border-radius:99px;font-weight:900;font-size:15px;padding:12px;margin-top:10px;cursor:pointer;box-shadow:3px 3px 0 var(--ink);color:#191919}
+.soc.kakao{background:#FEE500}.soc.google{background:#fff}
+.soc i{font-style:normal;font-weight:900;width:20px;text-align:center}
+.or{display:flex;align-items:center;gap:8px;margin:16px 0 4px;color:#777;font-size:13px}.or:before,.or:after{content:"";flex:1;border-top:2px dashed #ccc}
+.ck{display:flex;gap:8px;align-items:flex-start;margin-top:12px;font-size:14px;line-height:1.4}.ck input{width:18px;height:18px;margin-top:1px;flex:none}
+.lnk{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px dashed #ddd;font-size:14px}
 </style>
 <meta name="google-adsense-account" content="ca-pub-6292017808830647">
 </head>
@@ -156,13 +162,20 @@ var RULES_KO=['욕설·비하·성적인 글, 남을 괴롭히는 글은 지워�
 var RULES_EN=['Insults, hate, sexual content and harassment are removed.','Do not post phone numbers, addresses or real names — not even your own.','Ads, gambling and illegal links are removed; repeat offenders lose posting rights.','You must be 14 or older to post or comment.','Member posts are hidden after 3 reports, guest posts after 2, then reviewed by staff.','Email us about rights violations; we hide the post until reviewed.','Members: 5 posts and 30 comments a day. Guests: 3 posts and 15 comments.','Guest posts can only be deleted with their password. Email us if you forget it.','No cash or prizes for events — we credit your name when we use your idea instead.'];
 var TAGS=[['free','자유'],['tip','공략·팁'],['bug','버그·건의'],['brag','내 기록 자랑']],TAGN={free:'자유',tip:'공략·팁',bug:'버그·건의',brag:'내 기록 자랑',notice:'공지'},STN={got:'받았어요',doing:'만드는 중',done:'고쳤어요'};
 var lang='ko',app=document.getElementById('app'),L=window.localStorage;
+Object.assign(EN,{'카카오로 3초 만에 시작':'Continue with Kakao','Google로 시작':'Continue with Google','또는 닉네임으로':'or with a nickname','비밀번호 없이 로그인돼요. 처음이면 닉네임만 정하면 끝':'No password needed. First time? Just pick a nickname','닉네임 정하기':'Pick a nickname','거의 다 됐어요! 커뮤니티와 게임 랭킹에서 쓸 이름을 정해 주세요':'Almost done! Pick the name you will use in the community and game rankings','만 14세 이상이에요 (필수)':'I am 14 or older (required)','새 게임·이벤트 소식을 이메일로 받을게요 (선택)':'Email me about new games and events (optional)','언제든 내 정보에서 끌 수 있어요. 밤 9시~아침 8시에는 보내지 않아요.':'Turn it off anytime in My account. We never send between 9pm and 8am.','시작하기':'Start','만 14세 이상만 가입할 수 있어요':'You must be 14 or older to join','계정 연결':'Linked accounts','연결하기 →':'Link →','연결 해제':'Unlink','연결을 해제할까요?':'Unlink this account?','연결됐어요':'Linked','소식 메일 받기':'Get news emails','에 소식 메일 수신에 동의했어요 (보낸 곳: 스튜디오 풍년)':': you agreed to news emails (from Studio Pungnyeon)','에 소식 메일 수신을 거부했어요 (보낸 곳: 스튜디오 풍년)':': you unsubscribed from news emails (from Studio Pungnyeon)','카카오':'Kakao','연결해 두면 다른 기기에서도 버튼 하나로 로그인돼요':'Link one to log in with one tap on any device','로그인 중…':'Logging in…','카카오·구글 로그인이 취소됐어요':'Kakao/Google login was cancelled','닉네임 가입은 이메일·전화번호를 받지 않아요. 비밀번호를 잊으면 찾을 수 없으니 꼭 적어 두세요.':"Nickname sign-up takes no email or phone. If you forget the password it can't be recovered, so write it down."});
+var SOC={kakao:false,google:false},PN={kakao:'카카오',google:'Google'};
+fetch(SB+'/auth/v1/settings',{headers:{apikey:KEY}}).then(function(r){return r.json()}).then(function(j){var x=(j&&j.external)||{};SOC.kakao=!!x.kakao;SOC.google=!!x.google;if((SOC.kakao||SOC.google)&&(location.hash||'')==='#connect')route()}).catch(function(){});
+function socGo(prov,mode){s('pc_soc',JSON.stringify({mode:mode||'login',back:back||'#write'}));location.href=SB+'/auth/v1/authorize?provider='+prov+'&redirect_to='+encodeURIComponent(location.origin+location.pathname)}
+function socBtns(mode){var h='';if(SOC.kakao)h+='<button class="soc kakao" data-p="kakao" type="button"><i>💬</i>'+t('카카오로 3초 만에 시작')+'</button>';if(SOC.google)h+='<button class="soc google" data-p="google" type="button"><i style="color:#4285F4">G</i>'+t('Google로 시작')+'</button>';return h}
+function socBind(mode){app.querySelectorAll('.soc').forEach(function(b){b.onclick=function(){socGo(b.dataset.p,mode)}})}
+var socTok=null;
 function g(k){try{return L.getItem(k)}catch(e){return null}}function s(k,v){try{v===null?L.removeItem(k):L.setItem(k,v)}catch(e){}}
 function t(k){return lang==='en'&&EN[k]!==undefined?EN[k]:k}
 function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function rnd(n){var a=new Uint8Array(n);crypto.getRandomValues(a);return Array.prototype.map.call(a,function(b){return('0'+b.toString(16)).slice(-2)}).join('')}
 var dev=g('pc_dev');if(!dev){dev=rnd(16);s('pc_dev',dev)}
 var me=null;try{me=JSON.parse(g('pc_auth')||'null')}catch(e){}
-function rpc(fn,args){return fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+KEY},body:JSON.stringify(args||{})}).then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json()})}
+function rpc(fn,args,tok){return fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+(tok||KEY)},body:JSON.stringify(args||{})}).then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json()})}
 function toast(m){var e=document.getElementById('toast');e.textContent=m;e.className='on';clearTimeout(toast.h);toast.h=setTimeout(function(){e.className=''},2400)}
 function ago(iso){var d=(Date.now()-new Date(iso).getTime())/60000;if(d<1)return t('방금');if(d<60)return Math.floor(d)+t('분 전');if(d<1440)return Math.floor(d/60)+t('시간 전');var x=new Date(iso);return (x.getMonth()+1)+'.'+x.getDate()}
 function tag(k){return '<span class="chip t-'+k+'">'+esc(t(TAGN[k]||k))+'</span>'}
@@ -251,25 +264,44 @@ function age(){return '<label class="ck"><input type="checkbox" id="ag"'+(g('pc_
 /* ---------- connect (가입 / 로그인) ---------- */
 var back=null;
 function need(fn){if(me)return fn();back=location.hash||'#';location.hash='#connect'}
-function perks(){return '<div class="card"><b>'+t('회원가입하면')+'</b><div class="perk">✔ '+t('이름 옆 ✔ 표시, 남이 같은 이름을 못 써요')+'<br>✔ '+t('좋아요·신고, 글 하루 5개까지')+'<br>✔ '+t('의견이 반영되면 이름을 불러 드려요')+'</div><div class="warn">'+t('이메일·전화번호는 받지 않아요. 비밀번호를 잊으면 찾을 수 없으니 꼭 적어 두세요.')+'</div></div>'}
+function perks(){return '<div class="card"><b>'+t('회원가입하면')+'</b><div class="perk">✔ '+t('이름 옆 ✔ 표시, 남이 같은 이름을 못 써요')+'<br>✔ '+t('좋아요·신고, 글 하루 5개까지')+'<br>✔ '+t('의견이 반영되면 이름을 불러 드려요')+'</div><div class="warn">'+t('닉네임 가입은 이메일·전화번호를 받지 않아요. 비밀번호를 잊으면 찾을 수 없으니 꼭 적어 두세요.')+'</div></div>'}
 function vConnect(mode){mode=mode||'have';
   if(me){app.innerHTML='<h1 class="d" style="font-size:24px">'+t('내 정보')+'</h1><div class="whoami"><span><b>'+esc(me.nick)+'</b><span class="fx">✔</span>'+t('님으로 로그인 중')+'</span><button class="lk" id="lo">'+t('로그아웃')+'</button></div><a class="go" href="#write" style="text-align:center;text-decoration:none">'+t('글쓰기')+'</a>'+
-    '<div class="card" style="margin-top:20px"><b>'+t('닉네임 바꾸기')+'</b><label class="f">'+t('새 닉네임 (2~10자)')+'</label><input class="in" id="rn" maxlength="10" autocomplete="off"><p class="hint">'+t('바꾸면 30일 동안 다시 못 바꿔요. 지난 글·댓글과 게임 랭킹에도 새 이름이 보여요.')+'</p><div class="err" id="re"></div><button class="sbtn" id="rb" style="margin-top:6px">'+t('바꾸기')+'</button></div>';
-    document.getElementById('lo').onclick=function(){me=null;s('pc_auth',null);authBtn();vConnect()};
+    ((SOC.kakao||SOC.google)?'<div class="card" style="margin-top:20px" id="lc"><b>'+t('계정 연결')+'</b><p class="hint">'+t('연결해 두면 다른 기기에서도 버튼 하나로 로그인돼요')+'</p><div id="ll"></div></div>':'')+'<div class="card" style="margin-top:20px"><b>'+t('닉네임 바꾸기')+'</b><label class="f">'+t('새 닉네임 (2~10자)')+'</label><input class="in" id="rn" maxlength="10" autocomplete="off"><p class="hint">'+t('바꾸면 30일 동안 다시 못 바꿔요. 지난 글·댓글과 게임 랭킹에도 새 이름이 보여요.')+'</p><div class="err" id="re"></div><button class="sbtn" id="rb" style="margin-top:6px">'+t('바꾸기')+'</button></div>';
+    document.getElementById('lo').onclick=function(){me=null;s('pc_auth',null);authBtn();vConnect()};if(SOC.kakao||SOC.google)vLinks();
     document.getElementById('rb').onclick=function(){var b=this,e=document.getElementById('re'),n=document.getElementById('rn').value.trim();if(n.length<2){e.textContent=t('새 닉네임 (2~10자)');return}
       if(!confirm(t('닉네임을 바꿀까요? 30일 동안 다시 못 바꿔요.')))return;b.disabled=true;
       rpc('pung_c_rename',{p_id:me.id,p_secret:me.secret,p_nick:n}).then(function(r){b.disabled=false;if(authFail(r))return vConnect();if(r.error){e.textContent=r.error;return}
         me.nick=r.nickname;s('pc_auth',JSON.stringify(me));authBtn();toast(t('닉네임을 바꿨어요'));vConnect()}).catch(function(){b.disabled=false;fail()})};return}
-  app.innerHTML='<h1 class="d" style="font-size:24px">'+t('가입 / 로그인')+'</h1><p class="sub">'+t('게임 랭킹 닉네임이 있으면 그대로 로그인돼요')+'</p><div class="card conn" style="margin-top:12px"><div class="seg" style="margin-top:0"><button data-m="have"'+(mode==='have'?' class="on"':'')+'>'+t('로그인')+'</button><button data-m="new"'+(mode==='new'?' class="on"':'')+'>'+t('회원가입')+'</button></div>'+
+  app.innerHTML='<h1 class="d" style="font-size:24px">'+t('가입 / 로그인')+'</h1>'+((SOC.kakao||SOC.google)?'<p class="sub">'+t('비밀번호 없이 로그인돼요. 처음이면 닉네임만 정하면 끝')+'</p>'+socBtns('login')+'<div class="or">'+t('또는 닉네임으로')+'</div>':'')+'<p class="sub">'+t('게임 랭킹 닉네임이 있으면 그대로 로그인돼요')+'</p><div class="card conn" style="margin-top:12px"><div class="seg" style="margin-top:0"><button data-m="have"'+(mode==='have'?' class="on"':'')+'>'+t('로그인')+'</button><button data-m="new"'+(mode==='new'?' class="on"':'')+'>'+t('회원가입')+'</button></div>'+
     '<label class="f">'+t(mode==='have'?'닉네임':'닉네임 (2~10자)')+'</label><input class="in" id="nk" maxlength="10" autocomplete="username">'+
     '<label class="f">'+t(mode==='have'?'비밀번호':'비밀번호 정하기 (4~12자)')+'</label><input class="in" id="pn" type="password" maxlength="12" autocomplete="'+(mode==='have'?'current-password':'new-password')+'">'+
     '<p class="hint">'+t(mode==='have'?'게임 랭킹에서 정한 복구 비밀번호도 그대로 돼요':'다른 기기에서도 이 닉네임으로 쓰려면 꼭 기억해 두세요')+'</p><div class="err" id="ce"></div><button class="go" id="go">'+t(mode==='have'?'로그인':'가입하기')+'</button></div>'+perks();
-  app.querySelectorAll('.seg button').forEach(function(b){b.onclick=function(){vConnect(b.dataset.m)}});
+  app.querySelectorAll('.seg button').forEach(function(b){b.onclick=function(){vConnect(b.dataset.m)}});socBind('login');
   document.getElementById('go').onclick=function(){var b=this,e=document.getElementById('ce'),n=document.getElementById('nk').value.trim(),pin=document.getElementById('pn').value;
     if(n.length<2){e.textContent=t(mode==='have'?'닉네임':'닉네임 (2~10자)');return}if(pin.length<4){e.textContent=t('비밀번호 정하기 (4~12자)');return}
     var sec=rnd(24);b.disabled=true;
     rpc(mode==='have'?'pung_recover':'pung_register',{p_secret:sec,p_nick:n,p_pin:pin}).then(function(r){b.disabled=false;if(r.error){e.textContent=r.error;return}
       me={id:r.id,secret:sec,nick:r.nickname};s('pc_auth',JSON.stringify(me));authBtn();toast(t('로그인됐어요'));var bk=back;back=null;location.hash=bk||'#write'}).catch(function(){b.disabled=false;fail()})}}
+
+function vLinks(){var box=document.getElementById('ll');if(!box)return;rpc('pung_social_me',{p_id:me.id,p_secret:me.secret}).then(function(r){if(authFail(r))return;var ls=r.links||[],has={},em=false,mk=false,h='';
+  ls.forEach(function(x){has[x.provider]=1;if(x.email)em=true;if(x.marketing)mk=true;h+='<div class="lnk"><span><b>'+esc(t(PN[x.provider]||x.provider))+'</b> '+esc(x.email||'')+'</span><button class="sbtn" data-u="'+esc(x.provider)+'">'+t('연결 해제')+'</button></div>'});
+  ['kakao','google'].forEach(function(p){if(SOC[p]&&!has[p])h+='<div class="lnk"><span>'+esc(t(PN[p]))+'</span><button class="sbtn" data-l="'+p+'">'+t('연결하기 →')+'</button></div>'});
+  if(em)h+='<label class="ck"><input type="checkbox" id="mk"'+(mk?' checked':'')+'><span>'+t('소식 메일 받기')+'<br><small style="color:#777">'+t('언제든 내 정보에서 끌 수 있어요. 밤 9시~아침 8시에는 보내지 않아요.')+'</small></span></label>';
+  box.innerHTML=h;
+  box.querySelectorAll('[data-l]').forEach(function(b){b.onclick=function(){socGo(b.dataset.l,'link')}});
+  box.querySelectorAll('[data-u]').forEach(function(b){b.onclick=function(){if(!confirm(t('연결을 해제할까요?')))return;rpc('pung_social_unlink',{p_id:me.id,p_secret:me.secret,p_provider:b.dataset.u}).then(function(){vLinks()}).catch(fail)}});
+  var c=document.getElementById('mk');if(c)c.onchange=function(){var on=c.checked;rpc('pung_social_mkt',{p_id:me.id,p_secret:me.secret,p_on:on}).then(function(r){if(r.error){c.checked=!on;return toast(r.error)}toast(r.date+t(on?'에 소식 메일 수신에 동의했어요 (보낸 곳: 스튜디오 풍년)':'에 소식 메일 수신을 거부했어요 (보낸 곳: 스튜디오 풍년)'))}).catch(function(){c.checked=!on;fail()})}}).catch(function(){})}
+function socDone(r,sec,it){me={id:r.id,secret:sec,nick:r.nickname};s('pc_auth',JSON.stringify(me));s('pc_soc',null);socTok=null;authBtn();
+  toast(r.marketing_at?r.marketing_at+t('에 소식 메일 수신에 동의했어요 (보낸 곳: 스튜디오 풍년)'):t(r.linked?'연결됐어요':'로그인됐어요'));location.hash=it.mode==='link'?'#connect':(it.back||'#write');if(it.mode==='link')route()}
+function socLogin(tok){socTok=tok;var it={};try{it=JSON.parse(g('pc_soc')||'{}')||{}}catch(e){}var sec=rnd(24),a={p_secret:sec};
+  if(it.mode==='link'&&me){a.p_id=me.id;a.p_old_secret=me.secret}
+  app.innerHTML='<p class="sub" style="margin-top:40px;text-align:center">'+t('로그인 중…')+'</p>';
+  rpc('pung_social_login',a,tok).then(function(r){if(r.need_nick)return vSocNick(tok,it);if(r.error){toast(r.error);s('pc_soc',null);location.hash='#connect';return route()}socDone(r,sec,it)}).catch(function(){fail();location.hash='#connect';route()})}
+function vSocNick(tok,it){app.innerHTML='<h1 class="d" style="font-size:24px">'+t('닉네임 정하기')+'</h1><p class="sub">'+t('거의 다 됐어요! 커뮤니티와 게임 랭킹에서 쓸 이름을 정해 주세요')+'</p><div class="card" style="margin-top:12px"><label class="f">'+t('닉네임 (2~10자)')+'</label><input class="in" id="sn" maxlength="10" autocomplete="off">'+
+  '<label class="ck"><input type="checkbox" id="a14"><span>'+t('만 14세 이상이에요 (필수)')+'</span></label><label class="ck"><input type="checkbox" id="smk"><span>'+t('새 게임·이벤트 소식을 이메일로 받을게요 (선택)')+'<br><small style="color:#777">'+t('언제든 내 정보에서 끌 수 있어요. 밤 9시~아침 8시에는 보내지 않아요.')+'</small></span></label><div class="err" id="se"></div><button class="go" id="sg">'+t('시작하기')+'</button></div>';
+  document.getElementById('sg').onclick=function(){var b=this,e=document.getElementById('se'),n=document.getElementById('sn').value.trim();if(n.length<2){e.textContent=t('닉네임 (2~10자)');return}if(!document.getElementById('a14').checked){e.textContent=t('만 14세 이상만 가입할 수 있어요');return}
+    var sec=rnd(24);b.disabled=true;rpc('pung_social_login',{p_secret:sec,p_nick:n,p_age14:true,p_mkt:document.getElementById('smk').checked},tok).then(function(r){b.disabled=false;if(r.error){e.textContent=r.error;return}socDone(r,sec,it)}).catch(function(){b.disabled=false;fail()})}}
 
 /* ---------- write (회원 / 비회원) ---------- */
 var wtag='bug';
@@ -301,7 +333,8 @@ function chrome(){document.documentElement.lang=lang;document.title=lang==='en'?
   document.querySelector('.logo span').textContent=t('커뮤니티')}
 document.getElementById('lg').onclick=function(){lang=lang==='ko'?'en':'ko';s('pl',lang);chrome();route()};
 var q=new URLSearchParams(location.search).get('lang'),sv=g('pl');if(q==='ko'||q==='en')sv=q;lang=sv==='en'?'en':(sv==='ko'?'ko':((navigator.language||'ko').slice(0,2)==='ko'?'ko':'en'));
-chrome();window.addEventListener('hashchange',route);route();
+var oh=location.hash||'',otok=null;if(/access_token=/.test(oh)){otok=new URLSearchParams(oh.slice(1)).get('access_token');history.replaceState(null,'',location.pathname+location.search)}else if(/error=/.test(oh)&&g('pc_soc')){history.replaceState(null,'',location.pathname+location.search+'#connect');s('pc_soc',null);setTimeout(function(){toast(t('카카오·구글 로그인이 취소됐어요'))},300)}
+chrome();window.addEventListener('hashchange',route);if(otok)socLogin(otok);else route();
 if(me)rpc('pung_c_me',{p_id:me.id,p_secret:me.secret}).then(function(r){if(r.error){me=null;s('pc_auth',null)}else if(r.nickname!==me.nick){me.nick=r.nickname;s('pc_auth',JSON.stringify(me))}authBtn();}).catch(function(){});
 })();
 </script>
