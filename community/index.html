@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>커뮤니티 | 스튜디오 풍년</title>
-<meta name="description" content="풍년 게임 이야기, 공략, 버그·건의를 나누는 곳. 의견이 어디까지 반영됐는지, 다음에 뭘 만들지 같이 정해요.">
+<meta name="description" content="풍년 게임 버그·건의를 남기는 곳. 의견이 어디까지 반영됐는지 보드에서 볼 수 있어요.">
 <meta property="og:title" content="풍년 커뮤니티 — 같이 만드는 풍년">
 <meta property="og:description" content="의견 주시면 진짜로 고쳐요. 버그·건의 게시판과 의견 반영 보드.">
 <meta property="og:image" content="https://pungnyeon.kr/img/og.jpg">
@@ -39,15 +39,6 @@ h1.d{font-size:28px;margin-bottom:4px}
 .chip{display:inline-flex;align-items:center;border:2px solid var(--ink);border-radius:99px;padding:1px 9px;font-size:11px;font-weight:800;white-space:nowrap;background:#fff;line-height:1.6}
 .t-free{background:var(--lime)}.t-tip{background:var(--blue);color:#fff}.t-bug{background:var(--coral);color:#fff}.t-brag{background:var(--lemon)}.t-notice{background:var(--ink);color:#fff}
 .s-got{background:var(--soft)}.s-doing{background:var(--lemon)}.s-done{background:var(--lime)}
-/* vote */
-.vote{background:var(--lemon)}
-.vote h2{font-size:20px;margin:2px 0 10px}
-.opt{position:relative;display:flex;justify-content:space-between;align-items:center;width:100%;border:2px solid var(--ink);border-radius:10px;background:#fff;height:42px;padding:0 12px;margin-top:8px;overflow:hidden;cursor:pointer;font-weight:800;font-size:14px;text-align:left}
-.opt i{position:absolute;left:0;top:0;bottom:0;background:var(--lime);transition:width .4s}
-.opt.me i{background:var(--coral)}
-.opt span{position:relative}
-.opt[disabled]{cursor:default}
-.vnote{font-size:12px;margin-top:8px}
 /* board */
 .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
 .col{border:2px solid var(--ink);border-radius:10px;padding:8px}
@@ -195,19 +186,6 @@ function gdel(kind,id,done){var pw=prompt(t('글 비밀번호를 넣어 주세�
 function fail(){toast(t('잠시 후 다시 해 주세요'))}
 function loading(){app.innerHTML='<p class="sub">'+t('불러오는 중…')+'</p>'}
 
-/* ---------- vote ---------- */
-function voteHTML(p,compact){
-  if(!p)return '<div class="card vote"><div class="kick">'+t('다음에 뭐 만들까 · 투표')+'</div><h2 class="d">'+t('다음 투표를 준비하고 있어요')+'</h2></div>';
-  var tot=p.total||0,c=p.counts||{},done=!!p.mine||p.closed,q=lang==='en'&&p.question_en?p.question_en:p.question;
-  var h='<div class="card vote" data-poll="'+p.id+'"><div class="kick">'+t('다음에 뭐 만들까 · 투표')+'</div><h2 class="d">'+esc(q)+'</h2>';
-  p.options.forEach(function(o){var n=c[o.k]||0,pct=tot?Math.round(n*100/tot):0,lab=lang==='en'&&o.label_en?o.label_en:o.label;
-    h+='<button class="opt'+(p.mine===o.k?' me':'')+'" data-k="'+esc(o.k)+'"'+(done?' disabled':'')+'><i style="width:'+(done?pct:0)+'%"></i><span>'+esc(lab)+(p.mine===o.k?' ✓':'')+'</span><span>'+(done?pct+'%':'')+'</span></button>'});
-  h+='<div class="vnote">'+(p.closed?t('투표가 끝났어요')+' · ':'')+t('한 사람 한 번')+' · '+tot+t('명 참여')+(p.ends_at&&!p.closed?' · '+(new Date(p.ends_at).getMonth()+1)+'/'+new Date(p.ends_at).getDate()+' '+t('마감'):'')+'</div></div>';
-  return h}
-function bindVote(root,p,again){root.querySelectorAll('.opt:not([disabled])').forEach(function(b){b.onclick=function(){
-  root.querySelectorAll('.opt').forEach(function(x){x.disabled=true});
-  rpc('pung_c_vote',{p_poll:p.id,p_dev:dev,p_option:b.dataset.k,p_id:me?me.id:null,p_secret:me?me.secret:null}).then(function(r){if(r&&r.error){toast(r.error);}again()}).catch(function(){fail();again()})}})}
-
 /* ---------- board ---------- */
 function boardHTML(b,full){
   var c=b.counts||{},h='<div class="card"><div class="kick">'+t('의견 반영 보드')+'</div><h2 class="d" style="font-size:18px;margin-top:2px">'+t('여러분 의견, 여기까지 왔어요')+'</h2><div class="cols">';
@@ -239,7 +217,6 @@ function vBoard(){
     if(r.length===20){var last=r.filter(function(x){return !x.pinned}).pop();pl.insertAdjacentHTML('beforeend','<button class="sbtn more">'+t('더 보기')+'</button>');pl.querySelector('.more').onclick=function(){load(last.id)}}}).catch(fail)}
   load()}
 function vFix(){app.innerHTML=tabs('fix')+'<div id="bx" style="margin-top:16px"></div>';rpc('pung_c_board').then(function(b){document.getElementById('bx').innerHTML=boardHTML(b,true)}).catch(fail)}
-function vVote(){app.innerHTML=tabs('vote')+'<div id="vx" style="margin-top:16px"></div>';rpc('pung_c_poll',{p_dev:dev}).then(function(p){var x=document.getElementById('vx');x.innerHTML=voteHTML(p);bindVote(x,p||{},vVote)}).catch(fail)}
 function vPost(id){loading();
   rpc('pung_c_get',{p_post:+id,p_id:me?me.id:null}).then(function(p){
     if(!p){app.innerHTML='<div class="empty">'+t('없는 글이거나 숨겨진 글이에요')+'</div><a class="lk" href="#board" style="display:block;margin-top:12px">← '+t('목록으로')+'</a>';return}
