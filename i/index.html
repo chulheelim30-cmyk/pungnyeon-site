@@ -38,15 +38,21 @@
   var g = (q.get('g') || 'pungnyeon').replace(/[^a-z0-9]/gi, '');
   var inv = (q.get('inv') || '').toUpperCase();
   if (!/^[A-Z0-9]{6,12}$/.test(inv)) inv = '';
+  var en = q.get('lang') === 'en' || (q.get('lang') !== 'ko' && !/^ko/i.test(navigator.language || 'ko')); /*INVEN_1225*/
   var WEB = 'https://chulheelim30-cmyk.github.io/play/' + g + '/';
   var isAndroid = /Android/i.test(navigator.userAgent);
   var go = document.getElementById('go'), web = document.getElementById('web'), msg = document.getElementById('msg');
 
+  if (en) {
+    document.documentElement.lang = 'en'; document.title = "You're invited to Poong's Adventure";
+    document.querySelector('h1').textContent = 'Your friend invited you!'; document.querySelector('img').alt = "Poong's Adventure";
+    msg.textContent = 'One moment, taking you to the game…'; go.textContent = "Play Poong's Adventure"; web.textContent = 'Play on the web instead';
+  }
   function webURL(force) { var u = WEB + (inv ? '?inv=' + inv : ''); if (force) u += (inv ? '&' : '?') + 'web=1'; return u; }
   function show(href, label, webHref) {
     go.href = href; go.textContent = label; go.classList.remove('hide');
     if (webHref) { web.href = webHref; web.classList.remove('hide'); }
-    msg.textContent = '자동으로 안 넘어가면 아래 버튼을 눌러 주세요';
+    msg.textContent = en ? 'If nothing happens, tap the button below' : '자동으로 안 넘어가면 아래 버튼을 눌러 주세요';
   }
 
   function decide(gate) {
@@ -57,11 +63,11 @@
       var https = 'https://play.google.com/store/apps/details?id=' + app.pkg + '&referrer=' + ref;
       var intent = 'intent://details?id=' + app.pkg + '&referrer=' + ref +
         '#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=' + encodeURIComponent(https) + ';end';
-      show(https, '플레이 스토어에서 받기', webURL(true));
+      show(https, en ? 'Get it on Google Play' : '플레이 스토어에서 받기', webURL(true));
       location.href = intent;
     } else {
       var u = webURL(!!(gate && gate.on)); // 출시 후엔 웹 차단 화면을 건너뛰도록 web=1
-      show(u, '풍년이의 모험 하러 가기');
+      show(u, en ? "Play Poong's Adventure" : '풍년이의 모험 하러 가기');
       location.replace(u);
     }
   }
