@@ -1,0 +1,13 @@
+:root{--bg:#FFFDF7;--ink:#121212;--coral:#FF5A36;--lemon:#FACC15;--lime:#D9F99D}
+@font-face{font-family:Paperlogy;src:url(/fonts/Paperlogy-8ExtraBold.woff2) format('woff2');font-display:swap}
+*{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--ink);font:17px/1.7 Pretendard,'Noto Sans KR',system-ui,sans-serif;overflow-wrap:break-word}
+h1,h2,h3{font-family:Paperlogy,'Noto Sans KR',sans-serif;line-height:1.2;text-wrap:balance}h1{font-size:clamp(30px,6vw,46px);margin:14px 0 8px}h2{font-size:24px;margin:34px 0 8px}
+p{margin:0 0 14px;text-wrap:pretty}a{color:inherit}.wrap{max-width:760px;margin:0 auto;padding:0 18px}.wide{max-width:1040px}
+header{border-bottom:3px solid var(--ink)}header .wrap{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding-block:12px}header a{text-decoration:none;font-weight:700;font-size:15px;padding:6px 0}header .l{font:800 21px Paperlogy,sans-serif;margin-right:auto}
+.crumb{font-size:14px;margin-top:20px;color:#555}.lead{font-size:19px}.ko{font-weight:700;color:#555}
+.pic{display:block;width:100%;max-width:360px;height:auto;border:3px solid var(--ink);border-radius:18px;margin:18px 0 6px}.cap{font-size:13px;color:#666}
+.dare{display:inline-block;border:3px solid var(--ink);border-radius:99px;background:var(--lemon);padding:4px 14px;font-weight:700;font-size:15px}
+.btn{display:inline-block;border:3px solid var(--ink);border-radius:99px;background:var(--lemon);box-shadow:3px 3px 0 var(--ink);padding:11px 22px;font-weight:700;text-decoration:none;margin:10px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin:14px 0 26px;padding:0;list-style:none}.grid a{display:block;height:100%;border:3px solid var(--ink);border-radius:16px;overflow:hidden;background:#fff;text-decoration:none}.grid img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}.grid span{display:block;padding:9px 11px 12px;font-weight:700;line-height:1.35}.grid small{display:block;font-weight:400;color:#555}
+.gl{padding:0;list-style:none}.gl li{border:3px solid var(--ink);border-radius:16px;background:var(--lime);padding:14px 18px;margin:12px 0}.gl a{font-weight:700;font-size:19px}
+footer{border-top:3px solid var(--ink);margin-top:44px;padding:22px 0 44px;font-size:14px}footer a{margin-right:14px;display:inline-block;padding:4px 0}
