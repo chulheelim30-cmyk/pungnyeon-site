@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>친구가 미끌풍에 초대했어요</title>
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="친구가 미끌풍에 초대했어요 🏆">
+<meta property="og:description" content="링크를 누르면 친구 랭킹에 바로 들어와요">
+<meta property="og:image" content="https://pungnyeon.kr/img/i/miklpung.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<link rel="icon" href="/favicon.svg">
+<style>
+  /* INVLINK_V1 초대 링크 중간 페이지: 안드로이드+출시 후 → 플레이 스토어(초대 코드 전달), 그 밖 → 웹 게임 */
+  html,body{margin:0;height:100%;background:#fff6e3;color:#3b2a1e;font-family:Pretendard,'Noto Sans KR',sans-serif}
+  main{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;box-sizing:border-box;text-align:center}
+  img{width:120px;height:120px;border-radius:28px;border:3px solid #3b2a1e;box-shadow:4px 5px 0 #3b2a1e}
+  h1{font-size:22px;margin:6px 0 0}
+  p{margin:0;font-size:15px;line-height:1.5}
+  a.btn{display:block;width:260px;padding:15px 0;border:3px solid #3b2a1e;border-radius:18px;background:#ffd65a;color:#3b2a1e;font-weight:800;font-size:17px;text-decoration:none;box-shadow:3px 4px 0 #3b2a1e}
+  a.sub{color:#7a5a3c;font-size:14px}
+  .hide{display:none}
+</style>
+</head>
+<body>
+<main>
+  <img src="/img/i/miklpung.png" alt="미끌풍">
+  <h1>친구가 초대했어요!</h1>
+  <p id="msg">잠시만요, 게임으로 데려다 드릴게요…</p>
+  <a id="go" class="btn hide" href="#">미끌풍 하러 가기</a>
+  <a id="web" class="sub hide" href="#">설치 없이 웹으로 할래요</a>
+</main>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var g = 'miklpung';
+  var inv = (q.get('inv') || '').toUpperCase();
+  if (!/^[A-Z0-9]{6,12}$/.test(inv)) inv = '';
+  var en = q.get('lang') === 'en' || (q.get('lang') !== 'ko' && !/^ko/i.test(navigator.language || 'ko')); /*INVEN_1225*/
+  var WEB = 'https://chulheelim30-cmyk.github.io/play/' + g + '/';
+  var isAndroid = /Android/i.test(navigator.userAgent);
+  var go = document.getElementById('go'), web = document.getElementById('web'), msg = document.getElementById('msg');
+
+  if (en) {
+    document.documentElement.lang = 'en'; document.title = "You're invited to Mikl Poong";
+    document.querySelector('h1').textContent = 'Your friend invited you!'; document.querySelector('img').alt = "Mikl Poong";
+    msg.textContent = 'One moment, taking you to the game…'; go.textContent = "Play Mikl Poong"; web.textContent = 'Play on the web instead';
+  }
+  function webURL(force) { var u = WEB + (inv ? '?inv=' + inv : ''); if (force) u += (inv ? '&' : '?') + 'web=1'; return u; }
+  function show(href, label, webHref) {
+    go.href = href; go.textContent = label; go.classList.remove('hide');
+    if (webHref) { web.href = webHref; web.classList.remove('hide'); }
+    msg.textContent = en ? 'If nothing happens, tap the button below' : '자동으로 안 넘어가면 아래 버튼을 눌러 주세요';
+  }
+
+  function decide(gate) {
+    var app = gate && gate.apps && gate.apps[g];
+    var live = !!(gate && gate.on && app && app.live) || q.get('app') === '1'; // app=1: 출시 전 테스터 확인용
+    if (isAndroid && live && app && app.pkg) {
+      var ref = encodeURIComponent('inv=' + inv + '&utm_source=invite');
+      var https = 'https://play.google.com/store/apps/details?id=' + app.pkg + '&referrer=' + ref;
+      var intent = 'intent://details?id=' + app.pkg + '&referrer=' + ref +
+        '#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=' + encodeURIComponent(https) + ';end';
+      show(https, en ? 'Get it on Google Play' : '플레이 스토어에서 받기', webURL(true));
+      location.href = intent;
+    } else {
+      var u = webURL(!!(gate && gate.on)); // 출시 후엔 웹 차단 화면을 건너뛰도록 web=1
+      show(u, en ? "Play Mikl Poong" : '미끌풍 하러 가기');
+      location.replace(u);
+    }
+  }
+
+  var done = false;
+  function once(gate) { if (done) return; done = true; decide(gate); }
+  setTimeout(function () { once(null); }, 2500);
+  fetch('https://chulheelim30-cmyk.github.io/play/gate.json?t=' + Date.now(), { cache: 'no-store' })
+    .then(function (r) { return r.json(); }).then(once).catch(function () { once(null); });
+})();
+</script>
+</body>
+</html>
