@@ -518,7 +518,7 @@ loadAds();
 function adThen(name,fn){if(!CFG.adClient||!CFG.againAd||!window.adBreak){fn();return}var d=false,t=setTimeout(go,2000);function go(){clearTimeout(t);if(!d){d=true;fn()}}try{adBreak({type:'next',name:name,beforeAd:function(){clearTimeout(t)},adBreakDone:go})}catch(e){go()}}
 function showAd(){if(!CFG.adClient||!CFG.adSlot)return;var b=$('adRes');b.classList.remove('hide');loadAds();
  b.innerHTML='<small>'+L('adL')+'</small><ins class="adsbygoogle" style="display:block" data-ad-client="'+CFG.adClient+'" data-ad-slot="'+CFG.adSlot+'" data-ad-format="auto" data-full-width-responsive="true"></ins>';try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}}
-$('lang').onclick=function(){LANG=LANG==='ko'?'en':'ko';try{localStorage.setItem('pl',LANG)}catch(e){}paint()};
+$('lang').onclick=function(){LANG=LANG==='ko'?'en':'ko';try{localStorage.setItem('pl',LANG);localStorage.setItem('plc','1')}catch(e){}paint()};
 function link(){return 'https://pungnyeon.kr/ornot/?t='+(last?last.t:'')+(LANG==='ko'?'&lang=ko':'')}
 function sheet(html){var o=$('sheet');o.querySelector('.in').innerHTML=html+'<button class="btn w" id="shx">'+L('close')+'</button>';o.classList.remove('hide');$('shx').onclick=function(){o.classList.add('hide')}}
 function copyBox(txt){

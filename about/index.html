@@ -274,8 +274,8 @@ h1,h2,h3,.disp,.vm,.big,.nm,.sign,.logo,.marq,#ov a,.cover .lab,#fb h3{font-fami
 function walk(n,f){var w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT);var t;while(t=w.nextNode())f(t)}
 function apply(l){lang=l;document.documentElement.lang=l;walk(document.body,function(t){var o=orig.get(t);if(o===undefined){o=t.nodeValue;orig.set(t,o)}var k=o.trim();if(l==='en'&&EN[k]!==undefined){t.nodeValue=o.replace(k,EN[k])}else{t.nodeValue=o}});
 document.title=l==='en'?EN_T:KO_T;document.getElementById('lg').textContent=l==='en'?'KO':'EN';try{localStorage.setItem('pl',l)}catch(e){}}
-document.getElementById('lg').onclick=function(){apply(lang==='ko'?'en':'ko')};
-var q=new URLSearchParams(location.search).get('lang'),s=null;try{s=localStorage.getItem('pl')}catch(e){}if(q==='ko'||q==='en')s=q;if(s!=='ko'&&s!=='en')s='en';apply(s)})();
+document.getElementById('lg').onclick=function(){apply(lang==='ko'?'en':'ko');try{localStorage.setItem('plc','1')}catch(e){}};
+var q=new URLSearchParams(location.search).get('lang'),s=null,c=null;try{s=localStorage.getItem('pl');c=localStorage.getItem('plc')}catch(e){}if(q==='ko'||q==='en')s=q;else if((s!=='ko'&&s!=='en')||(s==='en'&&c!=='1'))s=/^ko/i.test((navigator.languages&&navigator.languages[0])||navigator.language||'ko')?'ko':'en';apply(s)})();
 </script>
 </body>
 </html>
