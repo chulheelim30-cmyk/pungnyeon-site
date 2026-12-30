@@ -1,6 +1,11 @@
 <!DOCTYPE html>
 <html lang="ko">
-<head><meta name="robots" content="noindex"><script>window.OS_CFG={rewarded:'',interstitial:''};</script><script>/* ONESTORE_BRIDGE_V1 (2026-12-18) — 원스토어 원플레이용. 게임 엔진의 window.__AIT__ 자리에 원스토어 H5 SDK(v1.2.0)를 연결.
+<head><meta name="robots" content="noindex"><script>/*FITPOP_V1 큰 글자를 화면 폭에 맞춤*/(function(){var mc; window.__fitPop = function (text, o, W, x, d) {
+    var z = o.size || d; try { mc = mc || document.createElement('canvas').getContext('2d'); mc.font = '900 ' + z + 'px "Noto Sans KR",system-ui,sans-serif';
+    var w = mc.measureText(text).width, m = W * 0.76; if (w > m) { z *= m / w; w = m; } if (W > w) x = Math.max(w / 2 + 8, Math.min(W - w / 2 - 8, x)); } catch (e) {}
+    return [Object.assign({}, o, { size: z }), x];
+  };})();</script>
+<script>window.OS_CFG={rewarded:'',interstitial:''};</script><script>/* ONESTORE_BRIDGE_V1 (2026-12-18) — 원스토어 원플레이용. 게임 엔진의 window.__AIT__ 자리에 원스토어 H5 SDK(v1.2.0)를 연결.
    광고 지면 ID는 원콘솔에서 받은 뒤 아래 OS_CFG에 넣고 다시 빌드. 비어 있으면 광고 없이 보상 지급(토스판과 같은 규칙). */
 (function(w){
   w.__pkEvtShown = 1;   /* 친구 겨루기 팝업 안 띄움 */
@@ -2485,6 +2490,7 @@ JE.art.add('blk_f5','data:image/webp;base64,UklGRgYeAABXRUJQVlA4WAoAAAAQAAAAzgAA
   K.clearFx = () => { if (K.thrill) { K.thrill.d = 0; K.thrill.run = null; } FX.pops = []; FX.conf = []; FX.flash = 0; JE.fx.parts = []; JE.fx.texts = []; JE.fx.rings = []; };
   /** 큰 팝 글자 (굵은 외곽선 + 위→아래 그라데이션) */
   K.pop = function (text, x, y, o = {}) {
+    [o, x] = window.__fitPop(text, o, JE.W, x, 34); /*FITPOP_V1*/
     FX.pops.push({ text, x, y, size: o.size || 34, c1: o.c1 || '#fff6b0', c2: o.c2 || '#ffb21f', life: o.life || 1.0, t: -(o.delay || 0), rise: o.rise != null ? o.rise : 40 });
     // 11-24 풍년이 반응 (JE.sketch, 4초에 한 번만): 아주 큰 축하(40+)=아래를 달려감, 큰 축하(30+)=구석 응원, 큰 빨간 글자(실패)=어리둥절
     const SK = JE.sketch, sz = o.size || 34, red = /ff5d7a/i.test(o.c2 || '');
@@ -3012,6 +3018,7 @@ function fxConfetti(n) { for (let i = 0; i < n; i++) addPart({ k: 'conf', x: rnd
 function fxRing(x, y, col, r, w = 10, life = 0.45) { FX.rings.push({ x, y, col, r, w, t: 0, life }); }
 function fxFlash(a, rgb = '255,255,255') { a = JE.motion.k(a); if (a >= FX.flash) { FX.flash = a; FX.flashCol = rgb; } }
 function fxPop(text, x, y, o = {}) {
+  [o, x] = window.__fitPop(text, o, L.W, x, 36); /*FITPOP_V1*/
   const size = o.size || 36;
   let t0 = -(o.delay || 0);
   for (const q of FX.pops) if (q.t < 0.55 && Math.abs(q.y - y) < (q.size + size) * 0.5 && Math.abs(q.x - x) < L.W * 0.4) y = q.y - (q.size + size) * 0.55;
