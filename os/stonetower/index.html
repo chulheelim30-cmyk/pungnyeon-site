@@ -28,7 +28,7 @@
   });
   function rid(){ return 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2,10) }
   w.__AIT__ = Object.assign(w.__AIT__ || {}, {
-    isOneStore: true,
+    isOneStore: true, noAds: !OS_CFG.rewarded, /*NOADLIM_V1*/
     safeArea: function(){ var s = info && info.safeArea; return (s && typeof s.top === 'number') ? s : null },
     showRewardedAd: async function(){
       var ok = await ready;
@@ -2070,7 +2070,7 @@ JE.art.add('slab_yellow','data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUQAAABh
   const JE = window.JE, B = JE.brand, C = B.C;
   const K = {}; JE.kit = K;
   // 11-24 사용자: 한 판에 광고 보고 이어하기 '5번까지' → '일단 무제한'. 숫자로 바꾸면 그 횟수까지만 + 남은 횟수 표시
-  K.CONT_MAX = Infinity;
+  K.CONT_MAX = (window.__AIT__ || {}).noAds ? 1 : Infinity; /*NOADLIM_V1 광고가 없는 동안은 한 판에 1번*/
   K.contLeft = used => K.CONT_MAX === Infinity ? ((used | 0) ? `(이번 판 이어하기 ${(used | 0) + 1}번째 · 횟수 제한 없음)` : '(횟수 제한 없이 이어할 수 있어요)') : `(이어하기 남은 기회 <b>${K.CONT_MAX - (used | 0)}</b>/${K.CONT_MAX}번)`;
   const rnd = (a, b) => a + Math.random() * (b - a);
   K.rnd = rnd;
