@@ -28,7 +28,7 @@
   });
   function rid(){ return 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2,10) }
   w.__AIT__ = Object.assign(w.__AIT__ || {}, {
-    isOneStore: true,
+    isOneStore: true, noAds: !OS_CFG.rewarded, /*NOADLIM_V1*/
     safeArea: function(){ var s = info && info.safeArea; return (s && typeof s.top === 'number') ? s : null },
     showRewardedAd: async function(){
       var ok = await ready;
@@ -2065,7 +2065,7 @@ JE.art.add('tteok_wild','data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJYAAACWC
   const JE = window.JE, B = JE.brand, C = B.C;
   const K = {}; JE.kit = K;
   // 11-24 사용자: 한 판에 광고 보고 이어하기 '5번까지' → '일단 무제한'. 숫자로 바꾸면 그 횟수까지만 + 남은 횟수 표시
-  K.CONT_MAX = Infinity;
+  K.CONT_MAX = (window.__AIT__ || {}).noAds ? 1 : Infinity; /*NOADLIM_V1 광고가 없는 동안은 한 판에 1번*/
   K.contLeft = used => K.CONT_MAX === Infinity ? ((used | 0) ? `(이번 판 이어하기 ${(used | 0) + 1}번째 · 횟수 제한 없음)` : '(횟수 제한 없이 이어할 수 있어요)') : `(이어하기 남은 기회 <b>${K.CONT_MAX - (used | 0)}</b>/${K.CONT_MAX}번)`;
   const rnd = (a, b) => a + Math.random() * (b - a);
   K.rnd = rnd;
@@ -3339,7 +3339,7 @@ function msMap() {
   m.el.querySelectorAll('.ms-c[data-lv]').forEach(el => { const n = +el.dataset.lv; if (n && n !== cur) el.onclick = () => { m.close(); msStart(n); }; });
   const nowEl = m.el.querySelector('.ms-c.now'); if (nowEl && nowEl.scrollIntoView) setTimeout(() => nowEl.scrollIntoView({ block: 'center' }), 30);
 }
-function msStart(n) {
+function msStart(n) { MS.freeUsed = false;
   MS.on = true; MS.lv = n; MS.goal = msGoal(n); MS.limit = MS.goal.limit; MS.bonus = 0; MS.adUsed = false; MS.done = false;
   F.start();
   K.pop(`Lv.${n}`, L.W / 2, L.by + L.bh * 0.32, { size: 40, life: 1.6 });
@@ -3376,8 +3376,9 @@ function msFail(title) {
   const left = MS.goal.type === 'tier' ? `목표: ${TT[MS.goal.T].n} (지금 ${TT[G.maxLv].n})` : `${a.toLocaleString()} / ${b.toLocaleString()}`;
   setTimeout(() => {
     const btns = [];
-    if (full) btns.push({ label: '광고 보고 이어하기', cls: 'ad', onClick: async () => { if (await JE.ads.rewarded('continue')) { MS.done = false; F.state = 'play'; JE.sfx.coin(); revive(); } else msFail(title); } });
-    else btns.push({ label: '광고 보고 +5번', cls: 'ad', onClick: async () => { if (await JE.ads.rewarded('moves')) { MS.adUsed = true; MS.bonus += 5; MS.done = false; F.state = 'play'; JE.sfx.coin(); K.pop('+5번!', L.W / 2, L.by + L.bh * 0.4, { size: 34 }); } else msFail(title); } });
+    const lim = (window.__AIT__ || {}).noAds && MS.freeUsed; /*NOADLIM_V1*/
+    if (lim) {} else if (full) btns.push({ label: '광고 보고 이어하기', cls: 'ad', onClick: async () => { if (await JE.ads.rewarded('continue')) { MS.freeUsed = true; MS.done = false; F.state = 'play'; JE.sfx.coin(); revive(); } else msFail(title); } });
+    else btns.push({ label: '광고 보고 +5번', cls: 'ad', onClick: async () => { if (await JE.ads.rewarded('moves')) { MS.freeUsed = true; MS.adUsed = true; MS.bonus += 5; MS.done = false; F.state = 'play'; JE.sfx.coin(); K.pop('+5번!', L.W / 2, L.by + L.bh * 0.4, { size: 34 }); } else msFail(title); } });
     if (full && window.PungRank && PungRank.friendContBtns) PungRank.friendContBtns(() => { MS.done = false; F.state = 'play'; JE.sfx.coin(); revive(); }).forEach(b => btns.push(b));
     btns.push({ label: '다시 하기', onClick: () => msStart(MS.lv) });
     btns.push({ label: '레벨 지도', cls: 'ghost', onClick: () => { MS.on = false; msMap(); } });
