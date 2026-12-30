@@ -3,7 +3,7 @@ src,app=sys.argv[1:3];out='dist'
 shutil.rmtree(out,ignore_errors=True);os.makedirs(out)
 h=open(src+'/index.html',encoding='utf-8').read();b=open('bridge.min.js',encoding='utf-8').read().replace('</script','<\\/script')
 if '--ads' not in sys.argv: # 광고 그룹 ID가 없을 때(500명 전)는 '광고' 문구를 빼서 실제와 맞춤
-    for a,c in ((' <small style="opacity:.7">(광고 후 시작)</small>',''),('광고 보고 ',''),('광고를 보면 ',''),('더 돌리려면 광고를 봐요','더 돌리려면 블록을 눌러요')): h=h.replace(a,c)
+    for a,c in ((' <small style="opacity:.7">(광고 후 시작)</small>',''),('광고 보고 ',''),('광고를 보면 ',''),('광고를 보고 ',''),('더 돌리려면 광고를 봐요','더 돌리려면 블록을 눌러요')): h=h.replace(a,c)
 n0=h.count('PungRank.friendContBtns'); h=h.replace('PungRank.friendContBtns','PungRank.offInToss') # 친구 초대로 이어하기: 홈페이지 주소를 보내므로 토스판에서 뺌
 n1=h.count('M.shareUrl = function () {'); h=h.replace('M.shareUrl = function () {',"M.shareUrl = function () { if ((window.__AIT__ || {}).isToss) return '';") # 스토어·홈페이지 주소 안 나가게
 n2=h.count('링크를 누르면 친구 랭킹에 바로 들어와요.'); h=h.replace('링크를 누르면 친구 랭킹에 바로 들어와요.','토스에서 설치 없이 바로 할 수 있어요.') # 토스 링크에는 초대 코드가 없음
