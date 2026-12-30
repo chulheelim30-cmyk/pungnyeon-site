@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>풍년게임즈 게임 받기</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg">
+<style>
+  /* CARDQR_V1 (12/30): 홈 게임 카드 QR이 여는 화면. 주소 /q/?게임. 스토어가 늘면 아래 G에 링크만 추가 */
+  html,body{margin:0;height:100%;background:#fff6e3;color:#3b2a1e;font-family:Pretendard,'Noto Sans KR',sans-serif}
+  main{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;box-sizing:border-box;text-align:center}
+  img{width:120px;height:120px;border-radius:28px;border:3px solid #3b2a1e;box-shadow:4px 5px 0 #3b2a1e;background:#fff}
+  h1{font-size:24px;margin:6px 0 0}
+  p{margin:0;font-size:15px;line-height:1.5;word-break:keep-all}
+  #b{display:flex;flex-direction:column;gap:12px;width:100%;max-width:290px}
+  a.btn{display:block;padding:15px 0;border:3px solid #3b2a1e;border-radius:18px;background:#fff;color:#3b2a1e;font-weight:800;font-size:17px;text-decoration:none;box-shadow:3px 4px 0 #3b2a1e}
+  a.btn:first-child{background:#ffd65a}
+  a.sub{color:#7a5a3c;font-size:14px;padding:8px}
+</style>
+</head>
+<body>
+<main>
+  <img id="im" src="/img/pungnyeon.webp" alt="">
+  <h1 id="h">풍년게임즈</h1>
+  <p id="p">받을 곳을 골라 주세요</p>
+  <div id="b"></div>
+  <a class="sub" id="home" href="/">홈페이지 보기</a>
+</main>
+<script>
+(function () {
+  var G = {
+    pungnyeon:   { ko: '풍년이의 모험', en: "Poong's Adventure", pkg: 'kr.pungnyeon.pungadventure' },
+    dessertpung: { ko: '디저트풍', en: 'DessertPung', pkg: 'kr.pungnyeon.dessertpung', one: '0001015358', toss: 'Jgcnczzc' },
+    stonetower:  { ko: '소원 돌탑', en: 'Wish Stone Tower', pkg: 'kr.pungnyeon.stonetower', one: '0001015357', toss: 'RPZ6fEX3' },
+    hapchyeoten: { ko: '텐풍', en: 'Ten Poong', pkg: 'kr.pungnyeon.hapchyeoten' },
+    blockpung:   { ko: '블락풍', en: 'BlockPung', pkg: 'kr.pungnyeon.blockpung', one: '0001015861' }
+  };
+  var $ = function (i) { return document.getElementById(i); };
+  var k = (location.search.match(/^\?([a-z]+)/) || [])[1], a = Object.prototype.hasOwnProperty.call(G, k) ? G[k] : null;
+  if (!a) { location.replace('/#games'); return; }
+  var en = !/^ko/i.test(navigator.language || 'ko'), ua = navigator.userAgent;
+  var ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var play = 'https://play.google.com/store/apps/details?id=' + a.pkg + '&referrer=' + encodeURIComponent('utm_source=home_card_qr&utm_medium=qr');
+  $('im').src = '/img/' + k + '.webp'; $('im').alt = $('h').textContent = en ? a.en : a.ko; document.title = en ? a.en : a.ko;
+  if (en) { document.documentElement.lang = 'en'; $('p').textContent = 'Choose where to get it'; $('home').textContent = 'Visit our site'; }
+  var L = [];
+  if (!ios) L.push([play, 'Google Play']);
+  if (!ios && a.one) L.push(['https://onesto.re/oneplay/' + a.one, en ? 'ONE store' : '원스토어']);
+  if (a.toss) L.push(['https://tossminiapp.com/s/' + a.toss, en ? 'Toss' : '토스에서 바로 하기']);
+  L.forEach(function (x) { var e = document.createElement('a'); e.className = 'btn'; e.href = x[0]; e.textContent = x[1]; $('b').appendChild(e); });
+  if (!L.length) $('p').textContent = en ? 'The iPhone version is on the way. Available on Android now.' : '아이폰은 준비 중이에요. 지금은 안드로이드에서 만나요.';
+  else if (L.length === 1 && /Android/i.test(ua)) location.replace(play); // 받을 곳이 하나면 바로 이동
+})();
+</script>
+</body>
+</html>
