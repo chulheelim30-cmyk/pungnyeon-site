@@ -247,7 +247,12 @@ if(q.get('me')==='1')L.setItem('pl_me','1');if(L.getItem('pl_me')==='1'||navigat
 var src=q.get('src');if(!(src&&/^[a-z0-9_-]{1,20}$/i.test(src))){var r=document.referrer;src=r?(function(){try{var h=new URL(r).hostname;return h===location.hostname?'internal':h}catch(e){return 'direct'}})():'direct'}
 var vid=L.getItem('pl_vid'),n=0;if(!vid){vid=Math.random().toString(36).slice(2)+Date.now().toString(36);L.setItem('pl_vid',vid);n=1}
 var meta={g:'home',p:location.pathname,n:n};if(q.get('pe')==='test')meta.test=1;
-fetch('https://guwnuaeainixryxdxids.supabase.co/rest/v1/page_events',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',apikey:'sb_publishable_hv3vbXs_oAme0P-Dbcus2Q_1p5u90SN',Prefer:'return=minimal'},body:JSON.stringify({site:'pung',event:'visit',vid:vid,src:src,mobile:/Mobi|Android/i.test(navigator.userAgent),meta:meta})}).catch(function(){}).then(pungHits);sent=true}catch(e){if(!sent)pungHits()}})();
+fetch('https://guwnuaeainixryxdxids.supabase.co/rest/v1/page_events',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',apikey:'sb_publishable_hv3vbXs_oAme0P-Dbcus2Q_1p5u90SN',Prefer:'return=minimal'},body:JSON.stringify({site:'pung',event:'visit',vid:vid,src:src,mobile:/Mobi|Android/i.test(navigator.userAgent),meta:meta})}).catch(function(){}).then(pungHits);sent=true;
+/* 머문 시간(STAY_1231): event='stay'. a=실제로 본 초(60초 동안 손을 안 대면 멈춤), o=화면을 켜 둔 초. 같은 방문은 v로 묶고, 화면을 벗어날 때마다 늘어난 만큼만 보냄 */
+var A=0,O=0,la=Date.now(),v=Math.random().toString(36).slice(2,8),tk=Date.now();['pointerdown','scroll','keydown','touchstart','mousemove'].forEach(function(k){addEventListener(k,function(){la=Date.now()},{passive:true})});
+function tick(){var t=Date.now(),d=Math.min(5,(t-tk)/1000);tk=t;O+=d;if(t-la<60000)A+=d}setInterval(function(){if(!document.hidden)tick()},1000);
+function flush(){tick();var o=Math.round(O),a=Math.round(A);if(o<1)return;O=0;A=0;var m={g:'home',v:v,a:a,o:o};if(meta.test)m.test=1;fetch('https://guwnuaeainixryxdxids.supabase.co/rest/v1/page_events',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',apikey:'sb_publishable_hv3vbXs_oAme0P-Dbcus2Q_1p5u90SN',Prefer:'return=minimal'},body:JSON.stringify({site:'pung',event:'stay',vid:vid,src:src,mobile:/Mobi|Android/i.test(navigator.userAgent),meta:m})}).catch(function(){})}
+document.addEventListener('visibilitychange',function(){if(document.hidden)flush();else{tk=la=Date.now()}})}catch(e){if(!sent)pungHits()}})();
 </script>
 <script>
 /* 유입 출처 이어주기: 홈 주소의 ?src=(tt·yt·ig 등)를 게임 링크에 붙여 게임 쪽 유입 집계로 넘김 */
