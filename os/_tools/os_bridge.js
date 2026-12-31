@@ -1,9 +1,13 @@
-/* ONESTORE_BRIDGE_V1 (2026-12-18) — 원스토어 원플레이용. 게임 엔진의 window.__AIT__ 자리에 원스토어 H5 SDK(v1.2.0)를 연결.
-   광고 지면 ID는 원콘솔에서 받은 뒤 아래 OS_CFG에 넣고 다시 빌드. 비어 있으면 광고 없이 보상 지급(토스판과 같은 규칙). */
+/* ONESTORE_BRIDGE_V2 (2026-12-31) — 원스토어 원플레이용. window.__AIT__ 자리에 원스토어 H5 SDK(v1.2.0)를 연결. 광고 규칙은 ad_policy.js.
+   보상은 원스토어 서버가 시청을 확인한 뒤에만 준다(getRewardStatusAsync, 2초 간격 최대 30초). 광고가 없으면 보상 없음.
+   이 파일을 고치면 apply_ads.py 로 os/<게임>/index.html 에 다시 넣을 것. */
 (function(w){
   w.__pkEvtShown = 1;   /* 친구 겨루기 팝업 안 띄움 */
   var OS_CFG = w.OS_CFG || { rewarded: '', interstitial: '' };
-  var sdk = null, info = null;
+  var sdk = null, info = null, can = { rewarded: false, interstitial: false };
+  var A = w.__AIT__ = w.__AIT__ || {};
+  function sup(k){ try{ return sdk.ads.isSupported(k) !== false }catch(e){ return false } }
+  function load(k){ try{ var p = sdk.ads[k === 'rewarded' ? 'loadRewarded' : 'loadInterstitial']({ placementId: OS_CFG[k] }); p && p.catch && p.catch(function(){}) }catch(e){} }
   var ready = (async function(){
     try{
       var m = await import('https://h5sdk.onestore.net/lib/v1.2.0/onestore-h5-sdk.min.js');
@@ -12,6 +16,10 @@
       sdk.onBackPressed && sdk.onBackPressed(function(){ return false });
       info = await sdk.initializeAsync();
       if (info && info.err) { sdk = null; return false; }   // 원스토어 앱 밖(일반 브라우저)
+      can.rewarded = !!OS_CFG.rewarded && sup('rewarded') && sup('getRewardStatus');
+      can.interstitial = !!OS_CFG.interstitial && sup('interstitial');
+      if (can.rewarded) load('rewarded'); if (can.interstitial) load('interstitial');
+      A.adSync && A.adSync();
       return true;
     }catch(e){ sdk = null; return false; }
   })();
@@ -20,27 +28,27 @@
     ready.then(function(ok){ if(!ok) return; try{ sdk.setLoadingProgress(100) }catch(e){} sdk.startGameAsync().catch(function(){}) });
   });
   function rid(){ return 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2,10) }
-  w.__AIT__ = Object.assign(w.__AIT__ || {}, {
-    isOneStore: true,
-    safeArea: function(){ var s = info && info.safeArea; return (s && typeof s.top === 'number') ? s : null },
-    showRewardedAd: async function(){
-      var ok = await ready;
-      if (!ok || !OS_CFG.rewarded) return true;              // 지면 ID 전: 광고 없이 보상
-      var r = await sdk.ads.showRewardedAsync({ placementId: OS_CFG.rewarded, requestId: rid() });
-      if (r && r.status === 'rewarded') { try{ sdk.ads.loadRewarded({ placementId: OS_CFG.rewarded }) }catch(e){} return true }
-      if (r && r.status === 'failed') return true;            // 광고 못 불러오면 게임 막지 않음
-      return false;                                           // 중간에 닫음
-    },
-    showInterstitialAd: async function(){
-      var ok = await ready;
-      if (!ok || !OS_CFG.interstitial) return;
-      try{ await sdk.ads.showInterstitialAsync({ placementId: OS_CFG.interstitial }) }catch(e){}
-      try{ sdk.ads.loadInterstitial({ placementId: OS_CFG.interstitial }) }catch(e){}
+  function wait(ms){ return new Promise(function(r){ setTimeout(r, ms) }) }
+  A.isOneStore = true;
+  A.safeArea = function(){ var s = info && info.safeArea; return (s && typeof s.top === 'number') ? s : null };
+  w.__AD_POLICY__(A, {
+    hasRewarded: function(){ return can.rewarded },
+    hasInterstitial: function(){ return can.interstitial },
+    interstitialReady: async function(){ var ok = await sdk.ads.isReadyAsync('interstitial', OS_CFG.interstitial); if (!ok) load('interstitial'); return ok },
+    interstitial: async function(){ var r = await sdk.ads.showInterstitialAsync({ placementId: OS_CFG.interstitial }); load('interstitial'); return !!r && r.status === 'completed' },
+    rewarded: async function(say){
+      var id = rid(), r = await sdk.ads.showRewardedAsync({ placementId: OS_CFG.rewarded, requestId: id });
+      load('rewarded');
+      if (!r || r.status === 'failed') return 'nofill';
+      if (r.status !== 'rewarded') return 'closed';
+      say('보상을 확인하고 있어요');
+      for (var end = Date.now() + 30000; Date.now() < end; await wait(2000)) {
+        var s = await sdk.ads.getRewardStatusAsync(id);
+        if (s && s.status === 'received') return 'ok';
+      }
+      return 'unverified';
     }
   });
-  ready.then(function(ok){ if(!ok) return;
-    try{ OS_CFG.rewarded && sdk.ads.loadRewarded({ placementId: OS_CFG.rewarded }) }catch(e){}
-    try{ OS_CFG.interstitial && sdk.ads.loadInterstitial({ placementId: OS_CFG.interstitial }) }catch(e){} });
   /* 외부 이동 막기: 개인정보처리방침만 허용 (스토어 밖 설치·사이트 유도 방지) */
   function allowed(h){ return !h || h.charAt(0)==='#' || /pungnyeon\.kr\/privacy/.test(h) || h.indexOf('javascript:')===0 }
   document.addEventListener('click', function(e){
