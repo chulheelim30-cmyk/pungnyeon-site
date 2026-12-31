@@ -39,7 +39,7 @@ for k in drop:
     h,c=re.subn(r'"%s":\s*\{"src":\s*"data:[^"]*"[^{}]*\},?\s*'%k,'',h); 
     if not c and k not in('cv4','cv9'): print('그림 없음',k)
 # 4) 이어 달리기: 광고가 없는 동안(500명 전)은 한 판에 한 번 그냥
-r("const REVIVE_MAX = Infinity;","const REVIVE_MAX = TS.noAds ? 1 : Infinity;")
+r("const REVIVE_MAX = Infinity;","const REVIVE_MAX = TS.noAds ? 1 : (TS.contMax || Infinity);")
 r("function reviveAd() {\n","function reviveAd() {\n  if (TS.noAds) { rvStop(); doRevive(); return; }\n")
 r("__T`남은 기회 ${REVIVE_MAX - (G.revived | 0)}/${REVIVE_MAX}번`","''")
 r('<div class="sub">광고를 보면 이어 달릴 수 있어요<b id="rv-left"></b></div>','<div class="sub">한 판에 한 번, 이어 달릴 수 있어요<b id="rv-left"></b></div>')

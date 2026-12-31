@@ -36,5 +36,5 @@ h=h[:a]+"""  const plus = () => { G.mallet = Math.min(FORK_MAX, G.mallet + 1); G
   JE.ui.modal(`<h2>포크가 없어요</h2><p>${left > 0 ? (TS.noAds ? '이번 판에 한 번 그냥 드려요.' : '광고를 보면 포크 1개를 받아요.<br>이번 판 ' + left + '번 남음') : '친구에게 알리면 하루 한 번 포크를 드려요.'}</p>`, btns);
 }"""+h[b:]
 r("if ((G.forkAds | 0) >= FORK_AD_MAX) { JE.ui.toast(","if ((G.forkAds | 0) >= FORK_AD_MAX && !tsCan()) { JE.ui.toast(")
-r("(G.forkAds | 0) >= FORK_AD_MAX ? `포크 ${G.mallet}개` : '광고 보고 포크')","((G.forkAds | 0) >= FORK_AD_MAX && !tsCan()) ? `포크 ${G.mallet}개` : (TS.noAds ? '포크 받기' : '광고 보고 포크'))")
+r("(G.forkAds | 0) >= FORK_AD_MAX ? `포크 ${G.mallet}개` : ((window.__AIT__ || {}).noAds ? '포크 받기' : '광고 보고 포크'))","((G.forkAds | 0) >= FORK_AD_MAX && !tsCan()) ? `포크 ${G.mallet}개` : (TS.noAds ? '포크 받기' : '광고 보고 포크'))")
 open(p,'w',encoding='utf-8').write(h); print('patched')

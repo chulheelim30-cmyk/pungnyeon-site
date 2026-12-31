@@ -2,6 +2,6 @@
 import re,sys,os,shutil
 s,o=sys.argv[1:3]; shutil.rmtree(o,ignore_errors=True); shutil.copytree(s,o)
 p=o+'/index.html'; h=open(p,encoding='utf-8').read()
-h,n=re.subn(r'<meta name="robots" content="noindex">(<script>/\*FITPOP_V1.*?</script>\s*)?<script>window\.OS_CFG=.*?</script><script>/\* ONESTORE_BRIDGE.*?</script>',lambda m:m.group(1) or '',h,count=1,flags=re.S)
+h,n=re.subn(r'<meta name="robots" content="noindex">(<script>/\*FITPOP_V1.*?</script>\s*)?<script>window\.OS_CFG=.*?</script><script>/\* (?:ONESTORE_BRIDGE|AD_POLICY).*?</script>',lambda m:m.group(1) or '',h,count=1,flags=re.S)
 assert n==1 and 'onestore' not in h.lower(), (n,[m.start() for m in re.finditer('onestore',h.lower())][:5])
 open(p,'w',encoding='utf-8').write(h); print('ok',len(h))

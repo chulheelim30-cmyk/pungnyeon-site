@@ -1,5 +1,8 @@
 import sys,os,shutil,json
 src,app=sys.argv[1:3];out='dist'
+# 광고: --ads <보상형ID> <전면ID>. 'ait-ad-test-' 로 시작하는 시험 ID는 --test 를 함께 줘야 함(시험 ID로 출시하지 않게)
+ads=sys.argv[sys.argv.index('--ads')+1:][:2] if '--ads' in sys.argv else ['','']; assert len(ads)==2
+assert '--test' in sys.argv or not any(x.startswith('ait-ad-test') for x in ads),'시험 광고 ID'
 shutil.rmtree(out,ignore_errors=True);os.makedirs(out)
 h=open(src+'/index.html',encoding='utf-8').read();b=open('bridge.min.js',encoding='utf-8').read().replace('</script','<\\/script')
 if '--ads' not in sys.argv: # 광고 그룹 ID가 없을 때(500명 전)는 '광고' 문구를 빼서 실제와 맞춤
@@ -11,7 +14,7 @@ print('초대 이어하기 막음',n0,'공유 주소 막음',n1,'랭킹 문구 �
 br=sys.argv[3] if len(sys.argv)>3 and sys.argv[3].endswith('.js') else 'bridge.min.js'
 b=open(br,encoding='utf-8').read().replace('</script','<\\/script')
 assert h.count('<head>')==1
-h=h.replace('<head>','<head><script>window.TOSS_CFG=%s;</script><script>%s</script>'%(json.dumps({'appName':app}),b),1)
+h=h.replace('<head>','<head><script>window.TOSS_CFG=%s;</script><script>%s</script>'%(json.dumps({'appName':app,'rewarded':ads[0],'interstitial':ads[1]}),b),1)
 open(out+'/index.html','w',encoding='utf-8').write(h)
 for r in os.listdir(src):
     if r=='index.html':continue
