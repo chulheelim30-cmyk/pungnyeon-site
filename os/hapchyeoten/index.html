@@ -1641,24 +1641,29 @@ JE.art.add('tile_k','data:image/webp;base64,UklGRgIUAABXRUJQVlA4WAoAAAAQAAAAzwAA
   async function newRun() { runTok = null; try { const r = await rpc('pung_run', {}); runTok = (r && r.run) || null; } catch (e) { runTok = null; } }
   newRun();               // 지난 제출(또는 시작) 시각 → 플레이 시간 추정
   const me = () => LS.get('me', null);  // {id, secret, nick}
-  function pendSet(game, s, dur, run) { const p = LS.get('pend', {}); if (!p[game] || s > p[game].s) { p[game] = { s, dur, run }; LS.set('pend', p); } }
+  function pendSet(game, s, dur, run, c) { const p = LS.get('pend', {}); if (!p[game] || s > p[game].s) { p[game] = { s, dur, run, c }; LS.set('pend', p); } }
+  /* RANKFAIR_1231: 랭킹 점수는 이어하기 3번까지. 4번째를 누른 순간의 점수에서 멈춤 */
+  const capS0 = v => Number(v).toLocaleString();
+  const RANK_CONT = 3; let capS = null, conts = 0, capTold = false;
+  const SRC = () => { const A = global.__AIT__ || {}, C = global.Capacitor; return A.isToss ? 'toss' : A.isOneStore ? 'os' : C && C.isNativePlatform && C.isNativePlatform() ? (C.getPlatform() === 'ios' ? 'ios' : 'gp') : 'web'; };
 
-  async function send(game, s, dur, run) {
+  async function send(game, s, dur, run, c) {
     const m = me(); if (!m) return { queued: true };
-    if (navigator.onLine === false) { pendSet(game, s, dur, run); return { queued: true }; }
+    if (navigator.onLine === false) { pendSet(game, s, dur, run, c); return { queued: true }; }
     try {
-      const r = await rpc('pung_submit2', { p_id: m.id, p_secret: m.secret, p_game: game, p_score: Math.floor(s), p_run: run || null });
-      if (r && r.error === 'rate') { pendSet(game, s, dur, run); return r; }
+      const q = { p_id: m.id, p_secret: m.secret, p_game: game, p_score: Math.floor(s), p_run: run || null };
+      const r = await rpc('pung_submit2', Object.assign({ p_src: SRC(), p_cont: c | 0 }, q)).catch(e => { if (e && e.status === 404) return rpc('pung_submit2', q); throw e; });
+      if (r && r.error === 'rate') { pendSet(game, s, dur, run, c); return r; }
       const p = LS.get('pend', {}); if (p[game] && p[game].s <= s) { delete p[game]; LS.set('pend', p); }
       return r || {};
     } catch (e) {
-      pendSet(game, s, dur, run); return { queued: true };
+      pendSet(game, s, dur, run, c); return { queued: true };
     }
   }
   async function flush() {
     const m = me(); if (!m) return;
     const p = LS.get('pend', {});
-    for (const g of Object.keys(p)) await send(g, p[g].s, p[g].dur, p[g].run);
+    for (const g of Object.keys(p)) await send(g, p[g].s, p[g].dur, p[g].run, p[g].c);
     await applyInvite();
   }
 
@@ -1667,14 +1672,19 @@ JE.art.add('tile_k','data:image/webp;base64,UklGRgIUAABXRUJQVlA4WAoAAAAQAAAAzwAA
     me,
     /** 한 판 끝날 때 점수 제출. durMs 를 모르면 지난 제출부터 지난 시간으로 추정 */
     submit(game, score, durMs) {
-      score = Math.floor(Number(score) || 0);
+      score = Math.floor(Number(score) || 0); const c = conts;
+      if (capS != null && score > capS) { score = capS; if (!capTold && me() && score > 0) { capTold = true; setTimeout(() => toast('랭킹에는 이어하기 3번까지의 점수로 올라가요: ' + capS0(score), 3800), 2600); } }
       const now = Date.now(), dur = durMs != null ? durMs : now - markT; markT = now; const run = runTok; newRun();
       if (!game || score <= 0) return Promise.resolve({});
-      if (!me()) { pendSet(game, score, dur, run); return Promise.resolve({ queued: true }); }
-      return send(game, score, dur, run);
+      if (!me()) { pendSet(game, score, dur, run, c); return Promise.resolve({ queued: true }); }
+      return send(game, score, dur, run, c);
     },
     /** 한 판 시작 시각 표시(선택) */
-    start() { markT = Date.now(); newRun(); },
+    start() { markT = Date.now(); newRun(); capS = null; conts = 0; capTold = false; },
+    /** 이어하기를 쓸 때마다: n = 이번 판 몇 번째, score = 그때 점수 */
+    cont(n, score) { conts = n | 0; if (conts > RANK_CONT && capS == null) capS = Math.max(0, Math.floor(Number(score) || 0)); },
+    capGet() { return capS; },
+    capSet(n, score, cap) { conts = n | 0; capS = cap != null ? cap : conts > RANK_CONT ? Math.max(0, Math.floor(Number(score) || 0)) : null; },
     /** 이 기기에 남은 예전 최고점(랭킹 전 기록)도 참가할 때 올리기 */
     legacy(game, best) { best = Math.floor(Number(best) || 0); if (!game || best <= 0 || LS.get('legacy:' + game)) return; LS.set('legacy:' + game, 1); pendSet(game, best, 600000); },
     flush,
@@ -2210,8 +2220,8 @@ JE.art.add('tile_k','data:image/webp;base64,UklGRgIUAABXRUJQVlA4WAoAAAAQAAAAzwAA
       setTimeout(() => {
         if ((F.continued | 0) < K.CONT_MAX && o.onRevive) {
           JE.ui.modal(`<h2>${title}</h2><div class="je-big">${Math.round(o.score()).toLocaleString()}</div><p>${o.continueDesc || '광고를 보면 이어서 할 수 있어요.'}<br>${K.contLeft(F.continued)}</p>`, [
-            { label: '광고 보고 이어하기', cls: 'ad', onClick: async () => { if (await JE.ads.rewarded('continue')) { F.continued = (F.continued | 0) + 1; F.state = 'play'; JE.sfx.coin(); o.onRevive(); } else F.over(); } },
-            ...(window.PungRank && PungRank.friendContBtns ? PungRank.friendContBtns(() => { F.continued = (F.continued | 0) + 1; F.state = 'play'; JE.sfx.coin(); o.onRevive(); }) : []),
+            { label: '광고 보고 이어하기', cls: 'ad', onClick: async () => { if (await JE.ads.rewarded('continue')) { F.continued = (F.continued | 0) + 1; try { PungRank.cont(F.continued, o.score()); } catch (e) {} F.state = 'play'; JE.sfx.coin(); o.onRevive(); } else F.over(); } },
+            ...(window.PungRank && PungRank.friendContBtns ? PungRank.friendContBtns(() => { F.continued = (F.continued | 0) + 1; try { PungRank.cont(F.continued, o.score()); } catch (e) {} F.state = 'play'; JE.sfx.coin(); o.onRevive(); }) : []),
             { label: '결과 보기', cls: 'ghost', onClick: () => F.over() },
           ], { countdown: { sec: 5, idx: -1 } });
         } else F.over();
@@ -3278,10 +3288,10 @@ function timeUp() {
   if ((G.continued | 0) < JE.kit.CONT_MAX) {
     JE.ui.modal(`<h2>시간 끝!</h2><div class="je-big">${G.score.toLocaleString()}</div><p>광고를 보고 ${CONTINUE_SEC}초 더 할까요? ${JE.kit.contLeft(G.continued)}</p>`, [
       { label: `광고 보고 +${CONTINUE_SEC}초`, cls: 'ad', onClick: async () => {
-        if (await JE.ads.rewarded('continue')) { G.continued = (G.continued | 0) + 1; G.time = CONTINUE_SEC; G.state = 'play'; JE.sfx.coin(); JE.ui.toast(`+${CONTINUE_SEC}초! 이어서 해요`); }
+        if (await JE.ads.rewarded('continue')) { G.continued = (G.continued | 0) + 1; try { PungRank.cont(G.continued, G.score); } catch (e) {} G.time = CONTINUE_SEC; G.state = 'play'; JE.sfx.coin(); JE.ui.toast(`+${CONTINUE_SEC}초! 이어서 해요`); }
         else gameOver();
       } },
-      ...(window.PungRank && PungRank.friendContBtns ? PungRank.friendContBtns(() => { G.continued = (G.continued | 0) + 1; G.time = CONTINUE_SEC; G.state = 'play'; JE.sfx.coin(); JE.ui.toast(`+${CONTINUE_SEC}초! 이어서 해요`); }) : []),
+      ...(window.PungRank && PungRank.friendContBtns ? PungRank.friendContBtns(() => { G.continued = (G.continued | 0) + 1; try { PungRank.cont(G.continued, G.score); } catch (e) {} G.time = CONTINUE_SEC; G.state = 'play'; JE.sfx.coin(); JE.ui.toast(`+${CONTINUE_SEC}초! 이어서 해요`); }) : []),
       { label: '결과 보기', cls: 'ghost', onClick: () => gameOver() },
     ], { countdown: { sec: 5, idx: -1 } }); /*CD5_HAP_V14*/
   } else gameOver();
