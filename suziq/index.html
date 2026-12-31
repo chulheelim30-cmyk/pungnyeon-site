@@ -10,14 +10,14 @@
 <meta property="og:site_name" content="스튜디오 풍년">
 <meta property="og:title" content="SuziQ · 시행 실무 10년 경험을 1분으로">
 <meta property="og:description" content="지번만 넣으면 사업수지·공사비·검토 보고서가 바로. 시행사 실무자를 위한 사업성 검토 도구">
-<meta property="og:image" content="https://chulheelim30-cmyk.github.io/suji/og.jpg">
+<meta property="og:image" content="https://suji.pungnyeon.kr/og.jpg">
 <meta property="og:url" content="https://pungnyeon.kr/suziq/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"SoftwareApplication","name":"SuziQ (수지Q)","alternateName":["수지Q","SuziQ 사업수지 계산기"],"applicationCategory":"BusinessApplication","operatingSystem":"Web, Android","url":"https://pungnyeon.kr/suziq/","description":"지번만 넣으면 사업수지표·공사비·필요 분양가·검토 보고서를 1분 만에 만들어 주는 시행사·개발 실무자용 사업성 검토 도구","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"publisher":{"@type":"Organization","name":"스튜디오 풍년","url":"https://pungnyeon.kr/"}},
+{"@type":"SoftwareApplication","name":"SuziQ (수지Q)","alternateName":["수지Q","SuziQ 사업수지 계산기"],"applicationCategory":"BusinessApplication","operatingSystem":"Web, Android","installUrl":"https://play.google.com/store/apps/details?id=kr.pungnyeon.sujiq","url":"https://pungnyeon.kr/suziq/","description":"지번만 넣으면 사업수지표·공사비·필요 분양가·검토 보고서를 1분 만에 만들어 주는 시행사·개발 실무자용 사업성 검토 도구","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"publisher":{"@type":"Organization","name":"스튜디오 풍년","url":"https://pungnyeon.kr/"}},
 {"@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"SuziQ는 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"시행사·개발 실무자가 토지를 검토할 때 엑셀을 열기 전에 사업성을 먼저 보는 사업수지 계산 도구입니다. 지번을 넣으면 면적·용도지역을 불러오고 사업수지표, 필요 분양가, 손익분기 분양가, 민감도, 검토 보고서를 만듭니다."}},
 {"@type":"Question","name":"분양가를 몰라도 계산할 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"네. 분양가를 비워 두면 목표 이익률에 필요한 분양가를 거꾸로 계산합니다."}},
@@ -39,6 +39,8 @@ header a{text-decoration:none;font-weight:700}
 .hero h1 b{color:var(--em)}
 .hero p{color:var(--sub);margin-top:14px;font-size:17px}
 .cta{display:inline-block;margin-top:24px;background:var(--em);color:#06261A;font-weight:800;text-decoration:none;padding:14px 26px;border-radius:14px}
+.cta.sub{background:transparent;color:var(--em);box-shadow:inset 0 0 0 2px var(--em)}.cta{margin-right:8px}
+.hero .os{font-size:14px;margin-top:12px}
 h2{font-size:22px;margin:44px 0 14px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
 .card{background:var(--card);border-radius:16px;padding:18px}
@@ -53,12 +55,14 @@ footer{color:var(--sub);font-size:13px;padding:48px 0 32px}
 <link rel="icon" href="/img/favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"></head>
 <body>
 <div class="wrap">
-<header><a href="/">스튜디오 풍년</a><a href="https://chulheelim30-cmyk.github.io/suji/">앱 열기 →</a></header>
+<header><a href="/">스튜디오 풍년</a><a href="https://suji.pungnyeon.kr/">앱 열기 →</a></header>
 
 <section class="hero">
 <h1>사업수지 계산, <b>지번 하나로 1분</b>.<br>SuziQ 수지Q</h1>
 <p>지번만 넣으면 사업수지표·공사비·필요 분양가·검토 보고서가 바로 나옵니다. 시행사·개발 실무자가 엑셀을 열기 전에 "될 땅인지" 먼저 보는 사업성 검토 도구입니다.</p>
-<a class="cta" href="https://chulheelim30-cmyk.github.io/suji/">무료로 사업수지 계산하기</a>
+<a class="cta" href="https://suji.pungnyeon.kr/">무료로 사업수지 계산하기</a>
+<a class="cta sub" href="https://play.google.com/store/apps/details?id=kr.pungnyeon.sujiq&amp;referrer=utm_source%3Dsite%26utm_medium%3Dsuziq" rel="noopener">Google Play에서 앱 받기</a>
+<p class="os">안드로이드는 앱으로, 아이폰과 PC는 웹으로 바로 쓸 수 있어요.</p>
 </section>
 
 <h2>4단계로 끝나는 사업성 검토</h2>
@@ -79,15 +83,16 @@ footer{color:var(--sub);font-size:13px;padding:48px 0 32px}
 
 <h2>자주 묻는 질문</h2>
 <dl>
-<dt>SuziQ는 무엇인가요?</dt><dd>시행사·개발 실무자를 위한 사업수지 계산·사업성 검토 도구입니다. 웹과 안드로이드 앱에서 씁니다.</dd>
+<dt>SuziQ는 무엇인가요?</dt><dd>시행사·개발 실무자를 위한 사업수지 계산·사업성 검토 도구입니다. 웹과 안드로이드 앱(Google Play)에서 씁니다.</dd>
 <dt>분양가를 몰라도 계산할 수 있나요?</dt><dd>네. 비워 두면 목표 이익률에 필요한 분양가를 거꾸로 계산합니다.</dd>
 <dt>공사비와 부담금은 어떤 기준인가요?</dt><dd>공사비는 건설공사비지수, 부담금·취득세는 법령 기준이며 모든 기본값에 [공공]·[실사업]·[추정] 등급을 표시합니다.</dd>
 <dt>결과를 그대로 믿어도 되나요?</dt><dd>SuziQ는 정답지가 아니라 검토를 빠르게 시작하게 해 주는 도구입니다. 결과는 참고용 추정치이며 투자·법률·세무 자문이 아닙니다.</dd>
 </dl>
 
-<a class="cta" href="https://chulheelim30-cmyk.github.io/suji/">SuziQ 시작하기</a>
+<a class="cta" href="https://suji.pungnyeon.kr/">SuziQ 시작하기</a>
+<a class="cta sub" href="https://play.google.com/store/apps/details?id=kr.pungnyeon.sujiq&amp;referrer=utm_source%3Dsite%26utm_medium%3Dsuziq" rel="noopener">Google Play에서 앱 받기</a>
 
-<footer>© 스튜디오 풍년 · <a href="/">pungnyeon.kr</a> · <a href="https://chulheelim30-cmyk.github.io/suji/privacy.html">개인정보처리방침</a></footer>
+<footer>© 스튜디오 풍년 · <a href="/">pungnyeon.kr</a> · <a href="https://suji.pungnyeon.kr/privacy.html">개인정보처리방침</a></footer>
 </div>
 </body>
 </html>

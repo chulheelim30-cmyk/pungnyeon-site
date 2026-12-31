@@ -34,7 +34,8 @@
     dessertpung: { ko: '디저트풍', en: 'DessertPung', pkg: 'kr.pungnyeon.dessertpung', one: '0001015358', toss: 'Jgcnczzc' },
     stonetower:  { ko: '소원 돌탑', en: 'Wish Stone Tower', pkg: 'kr.pungnyeon.stonetower', one: '0001015357', toss: 'RPZ6fEX3' },
     hapchyeoten: { ko: '텐풍', en: 'Ten Poong', pkg: 'kr.pungnyeon.hapchyeoten', one: '0001015859' },
-    blockpung:   { ko: '블락풍', en: 'BlockPung', pkg: 'kr.pungnyeon.blockpung', one: '0001015861' }
+    blockpung:   { ko: '블락풍', en: 'BlockPung', pkg: 'kr.pungnyeon.blockpung', one: '0001015861' },
+    suziq:       { ko: 'SuziQ 수지Q', en: 'SuziQ', pkg: 'kr.pungnyeon.sujiq', img: 'suji', web: 'https://suji.pungnyeon.kr/' }
   };
   var $ = function (i) { return document.getElementById(i); };
   var k = (location.search.match(/^\?([a-z]+)/) || [])[1], a = Object.prototype.hasOwnProperty.call(G, k) ? G[k] : null;
@@ -42,12 +43,13 @@
   var en = !/^ko/i.test(navigator.language || 'ko'), ua = navigator.userAgent;
   var ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
   var play = 'https://play.google.com/store/apps/details?id=' + a.pkg + '&referrer=' + encodeURIComponent('utm_source=home_card_qr&utm_medium=qr');
-  $('im').src = '/img/' + k + '.webp'; $('im').alt = $('h').textContent = en ? a.en : a.ko; document.title = en ? a.en : a.ko;
+  $('im').src = '/img/' + (a.img || k) + '.webp'; $('im').alt = $('h').textContent = en ? a.en : a.ko; document.title = en ? a.en : a.ko;
   if (en) { document.documentElement.lang = 'en'; $('p').textContent = 'Choose where to get it'; $('home').textContent = 'Visit our site'; }
   var L = [];
   if (!ios) L.push([play, 'Google Play']);
   if (!ios && a.one) L.push(['https://onesto.re/oneplay/' + a.one, en ? 'ONE store' : '원스토어']);
   if (a.toss) L.push(['https://tossminiapp.com/s/' + a.toss, en ? 'Toss' : '토스에서 바로 하기']);
+  if (a.web && ios) L.push([a.web, en ? 'Open on the web' : '웹에서 바로 쓰기']);
   L.forEach(function (x) { var e = document.createElement('a'); e.className = 'btn'; e.href = x[0]; e.textContent = x[1]; $('b').appendChild(e); });
   if (!L.length) $('p').textContent = en ? 'The iPhone version is on the way. Available on Android now.' : '아이폰은 준비 중이에요. 지금은 안드로이드에서 만나요.';
   else if (L.length === 1 && /Android/i.test(ua)) location.replace(play); // 받을 곳이 하나면 바로 이동
