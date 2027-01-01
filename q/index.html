@@ -42,7 +42,7 @@
   if (!a) { location.replace('/#games'); return; }
   var en = !/^ko/i.test(navigator.language || 'ko'), ua = navigator.userAgent;
   var ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
-  var play = 'https://play.google.com/store/apps/details?id=' + a.pkg + '&referrer=' + encodeURIComponent('utm_source=home_card_qr&utm_medium=qr');
+  var play = 'https://play.google.com/store/apps/details?id=' + a.pkg + '&referrer=' + encodeURIComponent(/[?&]src=room\b/.test(location.search) ? 'utm_source=room_poster&utm_medium=room' : 'utm_source=home_card_qr&utm_medium=qr');
   $('im').src = '/img/' + (a.img || k) + '.webp'; $('im').alt = $('h').textContent = en ? a.en : a.ko; document.title = en ? a.en : a.ko;
   if (en) { document.documentElement.lang = 'en'; $('p').textContent = 'Choose where to get it'; $('home').textContent = 'Visit our site'; }
   var L = [];
