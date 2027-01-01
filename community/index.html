@@ -275,7 +275,7 @@ function vLinks(){var box=document.getElementById('ll');if(!box)return;rpc('pung
   box.querySelectorAll('[data-u]').forEach(function(b){b.onclick=function(){if(!confirm(t('연결을 해제할까요?')))return;rpc('pung_social_unlink',{p_id:me.id,p_secret:me.secret,p_provider:b.dataset.u}).then(function(){vLinks()}).catch(fail)}});
   var c=document.getElementById('mk');if(c)c.onchange=function(){var on=c.checked;rpc('pung_social_mkt',{p_id:me.id,p_secret:me.secret,p_on:on}).then(function(r){if(r.error){c.checked=!on;return toast(r.error)}toast(r.date+t(on?'에 소식 메일 수신에 동의했어요 (보낸 곳: 스튜디오 풍년)':'에 소식 메일 수신을 거부했어요 (보낸 곳: 스튜디오 풍년)'))}).catch(function(){c.checked=!on;fail()})}}).catch(function(){})}
 function socDone(r,sec,it){me={id:r.id,secret:sec,nick:r.nickname};s('pc_auth',JSON.stringify(me));s('pc_soc',null);socTok=null;authBtn();
-  toast(r.marketing_at?r.marketing_at+t('에 소식 메일 수신에 동의했어요 (보낸 곳: 스튜디오 풍년)'):t(r.linked?'연결됐어요':'로그인됐어요'));if(it.to==='/room/'){setTimeout(function(){location.replace('/room/')},r.marketing_at?2600:300);return}location.hash=it.mode==='link'?'#connect':(it.back||'#write');if(it.mode==='link')route()}
+  toast(r.marketing_at?r.marketing_at+t('에 소식 메일 수신에 동의했어요 (보낸 곳: 스튜디오 풍년)'):t(r.linked?'연결됐어요':'로그인됐어요'));if(it.to==='/room/'||it.to==='/?in=1'){setTimeout(function(){location.replace(it.to)},r.marketing_at?2600:300);return}location.hash=it.mode==='link'?'#connect':(it.back||'#write');if(it.mode==='link')route()}
 function socGoogle(idt,st){var it={};try{it=JSON.parse(g('pc_soc')||'{}')||{}}catch(e){}
   function bad(){s('pc_soc',null);location.hash='#connect';route();toast(t('로그인하지 못했어요. 다시 해 주세요'))}
   if(!it.nonce||!it.state||st!==it.state)return bad();
