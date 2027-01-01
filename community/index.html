@@ -143,7 +143,7 @@ var EN={'커뮤니티':'Community','글쓰기':'Write','홈':'Home','같이 만�
 '첫 댓글을 남겨 주세요':'Leave the first comment','글 쓰려면 먼저 연결해 주세요':'Connect first to write','님 의견':"'s idea",'불러오는 중…':'Loading…',
 '가입 / 로그인':'Sign up / Log in','가입 / 로그인 →':'Sign up / Log in →','로그인':'Log in','회원가입':'Sign up','가입하기':'Sign up','로그아웃':'Log out','닉네임':'Nickname','비밀번호':'Password','비밀번호 정하기 (4~12자)':'Choose a password (4–12 chars)',
 '게임 랭킹 닉네임이 있으면 그대로 로그인돼요':'Your game ranking nickname works here too','게임 랭킹에서 정한 복구 비밀번호도 그대로 돼요':'Your game ranking recovery password works too',
-'회원가입하면':'Members get','이름 옆 ✔ 표시, 남이 같은 이름을 못 써요':'A ✔ by your name — nobody else can use it','좋아요·신고, 글 하루 5개까지':'Likes, reports, up to 5 posts a day','의견이 반영되면 이름을 불러 드려요':'Your name credited when we use your idea',
+'회원가입하면':'Members get','내 방 가기':'Go to my room','나만의 도트 방이 생겨요':'Your own pixel room','이름 옆 ✔ 표시, 남이 같은 이름을 못 써요':'A ✔ by your name — nobody else can use it','좋아요·신고, 글 하루 5개까지':'Likes, reports, up to 5 posts a day','의견이 반영되면 이름을 불러 드려요':'Your name credited when we use your idea',
 '이메일·전화번호는 받지 않아요. 비밀번호를 잊으면 찾을 수 없으니 꼭 적어 두세요.':"We don't collect email or phone numbers. Write your password down — it can't be recovered.",
 '님으로 로그인 중':' — logged in','로그인됐어요':'Logged in','로그인이 풀렸어요. 다시 로그인해 주세요':'You were logged out. Please log in again','회원':'Member',
 '가입하면 내 이름을 지킬 수 있어요':'Sign up to protect your name','이름 옆 ✔ 표시 · 좋아요 · 의견 반영 때 이름 불러 드려요':'✔ by your name · likes · credited when we use your idea',
@@ -246,9 +246,9 @@ function age(){return '<label class="ck"><input type="checkbox" id="ag"'+(g('pc_
 /* ---------- connect (가입 / 로그인) ---------- */
 var back=null;
 function need(fn){if(me)return fn();back=location.hash||'#';location.hash='#connect'}
-function perks(){return '<div class="card"><b>'+t('회원가입하면')+'</b><div class="perk">✔ '+t('이름 옆 ✔ 표시, 남이 같은 이름을 못 써요')+'<br>✔ '+t('좋아요·신고, 글 하루 5개까지')+'<br>✔ '+t('의견이 반영되면 이름을 불러 드려요')+'</div><div class="warn">'+t('닉네임 가입은 이메일·전화번호를 받지 않아요. 비밀번호를 잊으면 찾을 수 없으니 꼭 적어 두세요.')+'</div></div>'}
+function perks(){return '<div class="card"><b>'+t('회원가입하면')+'</b><div class="perk">✔ '+t('나만의 도트 방이 생겨요')+'<br>✔ '+t('이름 옆 ✔ 표시, 남이 같은 이름을 못 써요')+'<br>✔ '+t('좋아요·신고, 글 하루 5개까지')+'<br>✔ '+t('의견이 반영되면 이름을 불러 드려요')+'</div><div class="warn">'+t('닉네임 가입은 이메일·전화번호를 받지 않아요. 비밀번호를 잊으면 찾을 수 없으니 꼭 적어 두세요.')+'</div></div>'}
 function vConnect(mode){mode=mode||'have';
-  if(me){app.innerHTML='<h1 class="d" style="font-size:24px">'+t('내 정보')+'</h1><div class="whoami"><span><b>'+esc(me.nick)+'</b><span class="fx">✔</span>'+t('님으로 로그인 중')+'</span><button class="lk" id="lo">'+t('로그아웃')+'</button></div><a class="go" href="#write" style="text-align:center;text-decoration:none">'+t('글쓰기')+'</a>'+
+  if(me){app.innerHTML='<h1 class="d" style="font-size:24px">'+t('내 정보')+'</h1><div class="whoami"><span><b>'+esc(me.nick)+'</b><span class="fx">✔</span>'+t('님으로 로그인 중')+'</span><button class="lk" id="lo">'+t('로그아웃')+'</button></div><a class="go" href="/room/" style="text-align:center;text-decoration:none">'+t('내 방 가기')+'</a><a class="go" href="#write" style="text-align:center;text-decoration:none;margin-top:10px">'+t('글쓰기')+'</a>'+
     ((SOC.kakao||SOC.google)?'<div class="card" style="margin-top:20px" id="lc"><b>'+t('계정 연결')+'</b><p class="hint">'+t('연결해 두면 다른 기기에서도 버튼 하나로 로그인돼요')+'</p><div id="ll"></div></div>':'')+'<div class="card" style="margin-top:20px"><b>'+t('닉네임 바꾸기')+'</b><label class="f">'+t('새 닉네임 (2~10자)')+'</label><input class="in" id="rn" maxlength="10" autocomplete="off"><p class="hint">'+t('바꾸면 30일 동안 다시 못 바꿔요. 지난 글·댓글과 게임 랭킹에도 새 이름이 보여요.')+'</p><div class="err" id="re"></div><button class="sbtn" id="rb" style="margin-top:6px">'+t('바꾸기')+'</button></div>';
     document.getElementById('lo').onclick=function(){me=null;s('pc_auth',null);authBtn();vConnect()};if(SOC.kakao||SOC.google)vLinks();
     document.getElementById('rb').onclick=function(){var b=this,e=document.getElementById('re'),n=document.getElementById('rn').value.trim();if(n.length<2){e.textContent=t('새 닉네임 (2~10자)');return}
@@ -275,7 +275,7 @@ function vLinks(){var box=document.getElementById('ll');if(!box)return;rpc('pung
   box.querySelectorAll('[data-u]').forEach(function(b){b.onclick=function(){if(!confirm(t('연결을 해제할까요?')))return;rpc('pung_social_unlink',{p_id:me.id,p_secret:me.secret,p_provider:b.dataset.u}).then(function(){vLinks()}).catch(fail)}});
   var c=document.getElementById('mk');if(c)c.onchange=function(){var on=c.checked;rpc('pung_social_mkt',{p_id:me.id,p_secret:me.secret,p_on:on}).then(function(r){if(r.error){c.checked=!on;return toast(r.error)}toast(r.date+t(on?'에 소식 메일 수신에 동의했어요 (보낸 곳: 스튜디오 풍년)':'에 소식 메일 수신을 거부했어요 (보낸 곳: 스튜디오 풍년)'))}).catch(function(){c.checked=!on;fail()})}}).catch(function(){})}
 function socDone(r,sec,it){me={id:r.id,secret:sec,nick:r.nickname};s('pc_auth',JSON.stringify(me));s('pc_soc',null);socTok=null;authBtn();
-  toast(r.marketing_at?r.marketing_at+t('에 소식 메일 수신에 동의했어요 (보낸 곳: 스튜디오 풍년)'):t(r.linked?'연결됐어요':'로그인됐어요'));location.hash=it.mode==='link'?'#connect':(it.back||'#write');if(it.mode==='link')route()}
+  toast(r.marketing_at?r.marketing_at+t('에 소식 메일 수신에 동의했어요 (보낸 곳: 스튜디오 풍년)'):t(r.linked?'연결됐어요':'로그인됐어요'));if(it.to==='/room/'){setTimeout(function(){location.replace('/room/')},r.marketing_at?2600:300);return}location.hash=it.mode==='link'?'#connect':(it.back||'#write');if(it.mode==='link')route()}
 function socGoogle(idt,st){var it={};try{it=JSON.parse(g('pc_soc')||'{}')||{}}catch(e){}
   function bad(){s('pc_soc',null);location.hash='#connect';route();toast(t('로그인하지 못했어요. 다시 해 주세요'))}
   if(!it.nonce||!it.state||st!==it.state)return bad();
